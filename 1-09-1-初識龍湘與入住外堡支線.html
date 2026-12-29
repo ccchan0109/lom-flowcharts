@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初識龍湘＆入住外堡支線（四師兄抓公差 → 龍湘遭竊入住外堡 → 姜記肉包） — 活俠傳互動事件流程圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --background: #111214;
+      --foreground: #f3f4f6;
+      --card: #1b1d21;
+      --card-border: #2e3138;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body.standalone-page {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    #lom-sticky-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--background) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+    }
+    .lom-sticky-tabs {
+      position: sticky;
+      top: var(--lom-topbar-h, 48px);
+      z-index: 35;
+      background: color-mix(in srgb, var(--background) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem !important;
+      margin-top: -0.5rem;
+      box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      *::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--card) 55%, transparent);
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border));
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground));
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 42%, var(--card-border)) transparent;
+      }
+    }
+    /* 同子事件跨階段跳轉按鈕 & 候選 1 金黃底色＋徽章點亮彈跳 */
+    .sec-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sec-card > .sec-card-head {
+      margin: -0.85rem -1rem 0.7rem !important;
+      padding: 0.65rem 1rem 0.6rem !important;
+      border-radius: 0.8rem 0.8rem 0 0;
+      transition: background-color 0.2s ease;
+    }
+    .stage-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 52%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stage-jump-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 20%, var(--card));
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .stage-jump-btn:active {
+      transform: translateY(0);
+    }
+    .stage-jump-btn.stage-jump-sm {
+      padding: 1px 7px;
+      font-size: 12px;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    @keyframes lom-hl-amber-card {
+      0% {
+        background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+        border-color: var(--warning);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+      }
+      70% {
+        background-color: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 75%, var(--card-border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 16%, transparent);
+      }
+      100% {
+        background-color: color-mix(in srgb, var(--card) 58%, transparent);
+        border-color: var(--card-border);
+        box-shadow: none;
+      }
+    }
+    @keyframes lom-hl-amber-head {
+      0%, 100% { background-color: transparent; }
+      18%, 68% { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
+    }
+    @keyframes lom-hl-amber-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      22% {
+        transform: scale(1.1);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+      65% {
+        transform: scale(1.04);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+    }
+    .lom-stage-hl-c {
+      animation: lom-hl-amber-card 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head {
+      animation: lom-hl-amber-head 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head > .sec-badge {
+      animation: lom-hl-amber-badge 1.65s ease forwards;
+    }
+
+
+    .lom-ui {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.48;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sec-card {
+      background: color-mix(in srgb, var(--card) 58%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: 0.85rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .sec-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px dashed var(--card-border);
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--primary) 16%, var(--card));
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--card-border));
+    }
+    .sec-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--card-border));
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 8%, var(--card));
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .sec-link:hover {
+      background: color-mix(in srgb, var(--primary) 18%, var(--card));
+    }
+    .sec-highlight {
+      border-color: color-mix(in srgb, var(--success) 55%, var(--card-border));
+      background: color-mix(in srgb, var(--success) 6%, var(--card));
+    }
+    .sec-highlight .sec-badge {
+      background: color-mix(in srgb, var(--success) 18%, var(--card));
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 50%, var(--card-border));
+    }
+    .info-bar {
+      background: color-mix(in srgb, var(--foreground) 4%, var(--card));
+      border: 1px solid var(--card-border);
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      margin-bottom: 0.65rem;
+      line-height: 1.52;
+    }
+    .track-flow {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      padding: 4px 2px;
+    }
+    .node-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.55rem;
+      padding: 0.36rem 0.66rem;
+      line-height: 1.44;
+      max-width: 320px;
+      font-weight: 450;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: border-color 0.15s ease;
+    }
+    .node-box.wide { max-width: 410px; }
+    .node-box:hover { border-color: var(--primary); }
+    .node-badend { border-color: var(--error); background: color-mix(in srgb, var(--error) 11%, var(--card)); }
+    .node-flag { border-color: var(--success); background: color-mix(in srgb, var(--success) 11%, var(--card)); }
+    .node-dice { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 11%, var(--card)); }
+    .node-battle { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 11%, var(--card)); }
+
+    .stem-h { width: 12px; height: 1.5px; background: var(--card-border); flex-shrink: 0; }
+    .arrow-h { color: var(--muted-foreground); padding: 0 4px; user-select: none; flex-shrink: 0; line-height: 1; font-size: 14px; }
+    .fork-col { display: flex; flex-direction: column; gap: 6px; position: relative; flex-shrink: 0; }
+    .fork-item { display: flex; align-items: center; position: relative; padding-left: 14px; }
+    .fork-item::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; border-top: 1.5px solid var(--card-border); }
+    .fork-item::after { content: ''; position: absolute; left: 0; top: -3px; bottom: -3px; border-left: 1.5px solid var(--card-border); }
+    .fork-item:first-child::after { top: 50%; bottom: -3px; }
+    .fork-item:last-child::after { top: -3px; bottom: 50%; }
+    .fork-item:only-child::after { display: none; }
+
+    .merge-item { display: flex; align-items: center; position: relative; width: 100%; }
+    .merge-item > .cond-pill { margin-right: 6px; }
+    .merge-item > .node-box { flex: 1 0 auto !important; }
+    .merge-item::before { content: ''; order: 99; flex: 1 0 14px; min-width: 14px; height: 1.5px; background: var(--card-border); }
+    .merge-item::after { content: ''; position: absolute; right: 0; top: -3px; bottom: -3px; border-left: 1.5px solid var(--card-border); }
+    .fork-item:first-child > .merge-item::after { top: 50%; bottom: -3px; }
+    .fork-item:last-child > .merge-item::after { top: -3px; bottom: 50%; }
+
+    .cond-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 9999px;
+      border: 1px solid var(--card-border); background: var(--card); color: var(--muted-foreground);
+      font-size: 12.5px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+    }
+    .cond-dice { border-color: color-mix(in srgb, var(--warning) 55%, var(--card-border)); color: var(--warning); }
+    .cond-win { border-color: color-mix(in srgb, var(--success) 55%, var(--card-border)); color: var(--success); }
+    .cond-lose { border-color: color-mix(in srgb, var(--error) 55%, var(--card-border)); color: var(--error); }
+
+    .stat-tag {
+      display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 5px;
+      background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+      color: var(--muted-foreground); font-size: 12.2px; font-weight: 500; font-variant-numeric: tabular-nums;
+    }
+    .sub-note { font-size: 12.2px; color: var(--muted-foreground); margin-top: 0.22rem; }
+  
+  </style>
+  <script>
+    try { if (localStorage.getItem('lom_theme_v1') === 'light') document.documentElement.classList.add('light'); } catch (_) {}
+    function toggleLomTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('lom_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
+    }
+  </script>
+</head>
+<body class="standalone-page antialiased m-0 p-0">
+  <!-- Sticky Top Breadcrumb & Theme Bar -->
+  <div id="lom-sticky-topbar" class="px-4 md:px-7 py-2">
+    <div class="max-w-[96vw] xl:max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-[13px] text-[var(--muted-foreground)] flex-wrap flex-1 min-w-0">
+        <a id="lom-back-index" href="index.html" class="hover:underline text-[var(--primary)] font-semibold shrink-0">← 返回互動流程圖總覽</a>
+        <a id="lom-back-books" href="sys-07-全武學秘笈與技能互動圖鑑.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📖 ← 返回武學秘笈圖鑑</a>
+        <a id="lom-back-train" href="sys-03-養成指令收益與隨機事件速查圖.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📅 ← 返回養成指令圖鑑</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-lom-open-search title="全域全文搜尋 (Ctrl+K)" aria-label="全域全文搜尋 (Ctrl+K)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🔍
+        </button>
+        <button onclick="toggleLomTheme()" title="切換深色／淺色主題" aria-label="切換深色／淺色主題" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🌗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[96vw] xl:max-w-7xl mx-auto px-4 md:px-7 pt-4 pb-7 space-y-4">
+    <!-- Standalone Header -->
+    <div class="pb-3.5 border-b border-[var(--card-border)] space-y-1.5">
+      <h1 class="text-xl md:text-2xl font-bold tracking-tight">初識龍湘＆入住外堡支線</h1>
+      <div class="text-[14.5px] font-medium leading-snug" style="color:color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));">四師兄抓公差 → 龍湘遭竊入住外堡 → 姜記肉包</div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <span class="text-[13.5px] font-medium text-[var(--muted-foreground)] mr-1.5">🕒 第一年四月下旬～第二年五月下旬（龍湘第一年連鎖事件）</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">龍湘</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">四師兄抓公差</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">盲劍客</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">龍湘遭竊</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">姜記肉包</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">南宮風流扇</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">龍吟功</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">生死簿</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書17</span>
+      </div>
+    </div>
+
+    <!-- Flowchart Card Wrapper -->
+    <div class="p-4 md:p-6 rounded-xl border border-[var(--card-border)] bg-[var(--background)] shadow-sm">
+<div class="lom-ui py-2 space-y-3">
+    <!-- Top 4-Stage Stepper Navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-1.5 flex-wrap" id="tabs">
+        <button class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer" data-step="0" type="button">① 🍗 初識龍湘＆盲劍客</button>
+        <span class="text-[var(--muted-foreground)]">→</span>
+        <button class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer" data-step="1" type="button">② 👊 四師兄抓公差</button>
+        <span class="text-[var(--muted-foreground)]">→</span>
+        <button class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer" data-step="2" type="button">③ 👛 龍湘遭竊</button>
+        <span class="text-[var(--muted-foreground)]">→</span>
+        <button class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer" data-step="3" type="button">④ 🥟 姜記肉包</button>
+      </div>
+      <span class="text-[13px] text-[var(--muted-foreground)]">🕒 1年4月下～2年5月下｜初識龍湘＆入住外堡支線</span>
+    </div>
+
+    <!-- ==================== Stage 0: 初識龍湘＆盲劍客 ==================== -->
+    <div class="stage-panel" id="stage-0">
+      <!-- 階段 1: 開局天運 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 1</span>
+          <span>🌤️ 1年9月上《初識龍湘》開場：🎲 天運「今天天氣很好」（全分支結算後接 <button type="button" class="stage-jump-btn stage-jump-sm" data-jump-stage="2">階段2 ⤵</button>）</span>
+        </div>
+        <!-- Row 1: < 50 炒菜 -->
+        <div class="track-flow mb-2">
+          <div class="node-box node-dice shrink-0 font-semibold">🎲 &lt; 50 炒菜<div class="sub-note">9月上自動觸發</div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill">葉雲裳不在</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box shrink-0">伙房炒菜 <span class="stat-tag">唐惟元+1</span></div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box shrink-0">葉雲裳在 <span class="stat-tag">葉雲裳+1</span><div class="sub-note">心上雲裳有差分</div></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="node-box shrink-0">👉「投餵」<span class="stat-tag">唐惟元+1</span></div></div>
+                <div class="fork-item"><div class="node-box node-flag shrink-0 wide">👉「拒絕投餵」<span class="stat-tag">惟元-1 / 雲裳+2 / 變心-2</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Row 2: >= 50 練功 -->
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box node-flag shrink-0 font-semibold"><div>🎲 ≧ 50 練功</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5 font-normal"><div>• 先拿 <b>武學+5</b></div><div>• 華仙兒問話</div></div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="node-box node-flag shrink-0 wide">👉「沒幹嘛，散步而已(隱瞞)」<span class="stat-tag">銀兩+1000</span></div></div>
+            <div class="fork-item">
+              <div class="node-box node-battle shrink-0">👉「我在練功」<span class="stat-tag">處+1 / 性-1</span><br />🆚 師姐對練（華仙兒）</div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill cond-win">勝</span><span class="arrow-h">→</span><div class="node-box shrink-0">武學+2（共+7）<div class="sub-note">心+10 / 向-2 / 貢-10</div></div></div>
+                <div class="fork-item"><span class="cond-pill cond-lose">敗</span><span class="arrow-h">→</span><div class="node-box shrink-0">武學+2（共+7）<div class="sub-note">心相-10</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 2: 破廟抓雞與幫兇支線 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 2</span>
+          <span>🍗 破廟避雨抓雞：👉「烤雞」vs 👉「不烤雞」＆公子俠幫兇支線（💀 生死簿 47・48）</span>
+        </div>
+        <!-- Row 1: 烤雞 -->
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold"><div>👉「烤雞」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5 font-normal"><div>• 性情+1</div><div>• 姦夫淫婦</div></div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="node-box node-flag shrink-0">👉「小道長，我來助你！」<span class="stat-tag">性+1</span></div>
+              <span class="arrow-h">→</span>
+              <button type="button" class="stage-jump-btn" data-jump-stage="3">階段3 ⤵</button>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">道 &lt; 60</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-battle shrink-0">
+                <div>👉「南宮世家？那可得巴結一下！」</div>
+                <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 道-3 / 處-2</div><div>• 🆚 幫兇殺人</div></div>
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">勝</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-flag shrink-0">
+                    <b>武+4 / 📖《南宮風流扇》/ 銀+2000</b>
+                    <div class="sub-note">公子俠買兇(性-1/心-40)結束・<b>不識龍湘</b></div>
+                  </div>
+                </div>
+                <div class="fork-item">
+                  <span class="cond-pill cond-lose">敗</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-badend shrink-0 font-semibold text-[var(--error)]">💀 生死簿 47「為虎作倀」</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: 不烤雞 下毒檢定 -->
+        <div class="track-flow mb-2 pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box shrink-0 font-semibold"><div>👉「不烤雞」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5 font-normal"><div>• 性情-1</div><div>• 下毒檢定</div></div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill">道德 &gt; 40</span><span class="arrow-h">→</span><div class="node-box shrink-0 wide">無下毒選項，直接進下方「全真道士的復仇」</div></div>
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">道德 ≦ 40</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="node-box shrink-0 wide">👉「下毒讓他們腹瀉」<span class="stat-tag">道-2 / 心+20（設下毒）</span></div></div>
+                <div class="fork-item"><div class="node-box shrink-0 wide">👉「算了，大發慈悲放過你們倆」<span class="stat-tag">無變動</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: 全真道士的復仇 (幫公子 vs 幫道士) -->
+        <div class="track-flow mb-2 pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box shrink-0 font-semibold">☯ 全真道士的復仇<div class="sub-note">不烤雞後續站隊</div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="node-box node-battle shrink-0">
+                <div>👉「成全苦命鴛鴦，幫公子」</div>
+                <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 學-1 / 處+1 / 全真-1</div><div>• 🆚 幫兇(自帶毒麻)</div></div>
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">勝</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-flag shrink-0">
+                    <b>武+4 / 📖《龍吟功》/ 銀+1000</b>
+                    <div class="sub-note">公子俠買兇(性-1/心-40)結束・<b>不識龍湘</b></div>
+                  </div>
+                </div>
+                <div class="fork-item">
+                  <span class="cond-pill cond-lose">敗</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-badend shrink-0 font-semibold text-[var(--error)]">💀 生死簿 48「捲入別人的恩怨而死」</div>
+                </div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box node-flag shrink-0 wide"><div>👉「幫道士」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 進入下方<b>「幫忙的理由」</b>三選一</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: 幫道士 -> 幫忙的理由 -->
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box shrink-0 font-semibold">👉「幫道士」<div class="sub-note">幫忙的理由</div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="node-box node-dice shrink-0">
+                👉「因為你們兩個很可疑」<span class="stat-tag">性-2</span>
+                <div class="sub-note">🎲 中毒程度（上限50＋抗毒・抗麻）</div>
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <span class="cond-pill cond-lose">🎲 &lt; 60 中毒</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box shrink-0">心-20 / 抗毒+1 / 抗麻+1<div class="sub-note">🆚 行俠仗義(自帶毒麻)</div></div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="3">階段3 ⤵</button>
+                </div>
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">🎲 ≧ 60 好吃</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box shrink-0">內力+1 / 心相+10<div class="sub-note">🆚 行俠仗義(敵憤怒膽怯)</div></div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="3">階段3 ⤵</button>
+                </div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box node-flag shrink-0">
+                👉「因為你們兩個說話很噁心」
+                <div class="sub-note">處+2 / 道-1 / 嘴+1 / 全真+1</div>
+              </div>
+              <span class="arrow-h">→</span>
+              <button type="button" class="stage-jump-btn" data-jump-stage="3">階段3 ⤵</button>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-dice">有下毒</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-flag shrink-0">
+                👉「我看見英俊公子就萌生殺意」
+                <div class="sub-note">道-1 / 性+1 / 嘴+1（敵腹痛膽怯）</div>
+              </div>
+              <span class="arrow-h">→</span>
+              <button type="button" class="stage-jump-btn" data-jump-stage="3">階段3 ⤵</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 3: 行俠仗義、龍湘斬惡人 & 石灰陰謀 -->
+      <div class="sec-card sec-highlight">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 3</span>
+          <span>⚔️ 龍湘登場斬惡人 ＆ 🎲 公子俠石灰陰謀（📜 汗青書 17《盲劍客》）</span>
+        </div>
+        <div class="info-bar">
+          <b>解除石灰條件（三擇一）：</b>① 秘笈<b>《江湖鬼蜮錄》≧ LV1</b> ｜ ② 技能<b>《醫術》≧ LV1</b> ｜ ③ <b>煉丹獲得點數 ≧ 30</b>（不含開局加成；三項皆未達標即為「解除失敗」）。
+        </div>
+        <!-- Row 1: 行俠仗義 -> 龍湘登場 -> 斬惡人 -->
+        <div class="track-flow mb-2">
+          <div class="node-box node-battle shrink-0 font-semibold">🆚 行俠仗義<div class="sub-note">勝負皆推進</div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="merge-item"><span class="cond-pill cond-win">勝</span><div class="node-box">武學+4</div></div></div>
+            <div class="fork-item"><div class="merge-item"><span class="cond-pill">敗</span><div class="node-box">武學+2</div></div></div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box node-flag shrink-0">
+            <b>☯ 龍湘登場</b> <span class="stat-tag">修-1 / 性+1</span>
+            <div class="sub-note">開啟 📖 龍湘人物列傳</div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box shrink-0">
+            <b>☯ 龍湘斬惡人</b>
+            <div class="sub-note">學問 ≧ 20：武+1 / 刀劍+1</div>
+          </div>
+        </div>
+
+        <!-- Row 2: 公子俠的陰謀 / 你的警覺 -->
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box node-dice shrink-0 font-semibold">
+            🎲 公子俠的陰謀（你的警覺）
+            <div class="sub-note">性情補正：懦-20 / 謹-10<br />勇敢+10 / 莽夫+20</div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-dice">🎲 &lt; 25 擋石灰</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <span class="cond-pill cond-lose">解除失敗</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-flag shrink-0 font-semibold">
+                    📜 汗青書 17《盲劍客》
+                    <div class="sub-note font-normal">無鬼蜮錄＆無醫術＆煉丹點數 &lt; 30</div>
+                  </div>
+                </div>
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">解除成功</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-flag shrink-0">
+                    解除石灰 <span class="stat-tag">龍湘+3</span>
+                    <div class="sub-note">鬼蜮≧1／醫≧1／煉丹≧30</div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="4">階段4 ⤵</button>
+                </div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box shrink-0">
+                <b>🎲 ≧ 25 龍湘中石灰</b>
+                <div class="sub-note">設 <b>🚩龍湘中石灰粉</b></div>
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">解除成功</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-flag shrink-0">
+                    解除石灰 <span class="stat-tag">龍湘+4</span>
+                    <div class="sub-note">💬 破廟閒聊</div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="4">階段4 ⤵</button>
+                </div>
+                <div class="fork-item">
+                  <span class="cond-pill">解除失敗</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box shrink-0">
+                    跳過閒聊與證詞
+                    <div class="sub-note">直入 ☯ 山雞咧收尾</div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="4">階段4 ⤵</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 4: 破廟閒聊、證詞 & 山雞咧收尾 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 4</span>
+          <span>💬 破廟閒聊（設 🚩與龍湘姊弟相稱＋吃烤雞吟詩）、趙活證詞 ＆ ☯ 山雞咧收尾</span>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box wide shrink-0">
+            <b>💬 破廟閒聊選單</b>（成功解除石灰後進入）
+            <div class="sub-note space-y-0.5">
+              <div>• 💬「方才的事」／💬「道士與小娘子」</div>
+              <div>• 💬<b>「稱謂」</b>：外表相貌問答 → 必設 <b>🚩與龍湘姊弟相稱</b></div>
+              <div>• 💬<b>「雞」</b>(烤雞限定)：吃雞（<b>廚≦25:湘+3 / 廚&gt;25:湘+5</b>）→ 吟詩（<b>學&lt;20:學-1 / 學≧20:武+1・刀劍+1</b>）</div>
+            </div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box shrink-0 font-semibold">結束對話<div class="sub-note">趙活的證詞</div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="node-box shrink-0">👉「我大師兄不是淫賊」<span class="stat-tag">無變動</span></div></div>
+            <div class="fork-item">
+              <div class="node-box shrink-0">
+                👉「我大師兄是淫賊，妳一定要殺了他」
+                <div class="sub-note">道-1 / 嘴+1 / 處-1 / 性+1（抓公差差分）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box shrink-0 font-semibold">☯ 山雞咧（事件收尾）<div class="sub-note">閒聊結束或 ≧25 解除失敗合流</div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-win">有烤雞</span>
+              <span class="arrow-h">→</span>
+              <button class="node-box node-flag shrink-0 text-left font-semibold cursor-pointer wide" onclick="setStep(1)" type="button">貢獻+15 / 唐錚+2 / 唐中翎+2（↗ ② 四師兄抓公差）</button>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill">沒烤雞</span>
+              <span class="arrow-h">→</span>
+              <button class="node-box shrink-0 text-left cursor-pointer" onclick="setStep(1)" type="button">心相-30（↗ ② 四師兄抓公差）</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Stage 1: 四師兄抓公差 ==================== -->
+    <div class="stage-panel hidden" id="stage-1">
+      <!-- 階段 5: 抓公差開場 & 龍湘襲來 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 5</span>
+          <span>👊 《四師兄抓公差》開場 ＆ 🆚 龍湘襲來（唐惟元 ≧ 5 自動觸發｜💀 生死簿 53）</span>
+        </div>
+        <div class="info-bar">
+          <div>• <b>觸發時機：</b>唐惟元好感 ≧ 5 自動觸發（<b>最快 1年4月下旬</b>，可早於 9月上《初識龍湘》；若初識曾指認大師兄為淫賊，此處有對話與能力加減差分）。</div>
+          <div>• <b>戰鬥機制：</b>除「備揍」以外行動皆會解除「決戰唐布衣」；若已結識龍湘，第 1 回合嘴攻未造成憤怒不會解除其閒置狀態。</div>
+        </div>
+        <!-- Row 1: 開場選項 -->
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">
+            ☯ 四師兄抓人
+            <div class="sub-note">心-10（抓人再列心-10）</div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="merge-item">
+                <div class="node-box">👉「有話好說」<div class="sub-note">道德+1（已識龍湘：龍湘-1）</div></div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="merge-item">
+                <div class="node-box">👉「我幫妳制住他，快給他兩劍」<div class="sub-note">道-2 / 處+2 / 布衣+?（已識龍湘：龍湘+1）</div></div>
+              </div>
+            </div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box node-battle shrink-0 font-semibold">接下方 🆚 龍湘襲來</div>
+        </div>
+        <!-- Row 2: 龍湘襲來勝負 -->
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box node-battle shrink-0 font-semibold">🆚 龍湘襲來</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">未識龍湘 ＆ 敗</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-badend shrink-0 font-semibold text-[var(--error)]">💀 生死簿 53「高手過招被波及而死」</div>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">勝 (武學+6) ／ 已識龍湘敗</span>
+              <span class="arrow-h">→</span>
+              <button type="button" class="stage-jump-btn" data-jump-stage="6">階段6 ⤵</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 6: 飛行方向意外之吻 & 捕快抓人 -->
+      <div class="sec-card sec-highlight">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 6</span>
+          <span>🎲 飛行方向意外之吻（大師兄應變四選一）＆ 🎲 捕快抓人領賞</span>
+        </div>
+        <!-- Row 1: 你的飛行方向 -->
+        <div class="track-flow mb-2">
+          <div class="node-box node-dice shrink-0 font-semibold">🎲 你的飛行方向<div class="sub-note">決定誰親到龍湘</div></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="node-box shrink-0 font-semibold">🎲 &lt; 50 橫向飛行<div class="sub-note">唐布衣親到龍湘 → 應變</div></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="node-box shrink-0 wide">👉「逃跑，讓他殺你」<span class="stat-tag">嘴力+1 / 道德- / 處世+</span></div></div>
+                <div class="fork-item"><div class="node-box shrink-0">👉「不論怎樣也不能唐突佳人」<span class="stat-tag">道德+ / 處世- / 修養+</span></div></div>
+                <div class="fork-item"><div class="node-box shrink-0 wide">👉「跪地求饒」<span class="stat-tag">道德+ / 性情- / 唐布衣+1</span></div></div>
+                <div class="fork-item"><div class="node-box shrink-0">👉「親她」<span class="stat-tag">道德- / 修養-</span></div></div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">🎲 ≧ 50 一飛衝天</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-flag shrink-0">
+                <b>趙活意外親到龍湘！</b>
+                <div class="sub-note">跳過大師兄應變，直接進入下方捕快抓人<br />（影響 2年12月《大師兄刺金行》對話差分）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: 捕快抓人 -->
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box node-dice shrink-0 font-semibold">
+            🎲 捕快抓人
+            <div class="sub-note">唐布衣好感正向補正<br />道德≦40 有對話差分</div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill">🎲 &lt; 50 抓四師弟</span>
+              <span class="arrow-h">→</span>
+              <button class="node-box shrink-0 text-left cursor-pointer" onclick="setStep(2)" type="button">領賞 <b>銀兩+1000</b>（↗ ③ 龍湘遭竊）</button>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">🎲 ≧ 50 更好人選</span>
+              <span class="arrow-h">→</span>
+              <button class="node-box node-flag shrink-0 text-left font-semibold cursor-pointer" onclick="setStep(2)" type="button">
+                基礎 <b>銀+1000</b>（↗ ③ 龍湘遭竊）
+                <div class="sub-note font-normal">修養&gt;40：再+500＝<b>1500兩</b> ／ 修養≦40：再+1000＝<b>2000兩</b></div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Stage 2: 龍湘遭竊 ==================== -->
+    <div class="stage-panel hidden" id="stage-2">
+      <!-- 階段 7: 乞丐偷錢檢定 & 教訓小偷 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 7</span>
+          <span>👛 大門外出《龍湘遭竊》：🎲 乞丐偷錢檢定 ＆ 🆚 教訓小偷（💀 生死簿 85）</span>
+        </div>
+        <div class="info-bar">
+          <div>• <b>觸發條件：</b>曾觸發《四師兄抓公差》、最晚 <b>2年5月下旬</b>，點選「大門 → 外出」優先隨機觸發（基礎權重 30，<b>一次性事件</b>；未識龍湘亦可觸發但不會結識）。<b>此事件後，龍湘成為外堡租客（設 🚩龍湘在唐門）</b>。</div>
+          <div>• <b>⚠️ 機率稀釋防呆：</b>若<b>李富貴在唐門</b>觸發率明顯下降，<b>福韞也在且道德≦40</b> 降得更低；想刷入住外堡建議先觸發本事件再去男弟子房觸發《丐幫與嵩山打架》。</div>
+        </div>
+        <!-- Row 1: 乞丐偷錢檢定 -->
+        <div class="track-flow mb-2">
+          <div class="node-box node-dice shrink-0 font-semibold">
+            🎲 乞丐偷錢
+            <div class="sub-note">性情：懦+20 / 謹+10 / 勇-10 / 莽-20<br />《鬼蜮錄》≧LV1 察覺降至 ≧20</div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="node-box shrink-0">
+                <b>🎲 &lt; 50 沒察覺</b>（鬼蜮 &lt; 20）
+                <div class="sub-note">名-1 / 道-1 / 處+1 / 福-1 / 嵩-1</div>
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="node-box shrink-0">👉「不關我的事」→ 事件結束</div></div>
+                <div class="fork-item">
+                  <div class="node-box node-flag shrink-0">
+                    👉「跟上」
+                    <div class="sub-note">☯ 守株待兔（無碎銀）</div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="8">階段8 ⤵</button>
+                </div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box node-flag shrink-0">
+                <b>🎲 ≧ 50 察覺行竊</b>（鬼蜮 ≧ 20）
+                <div class="sub-note">名+1 / 道+1 / 性+1 / 福韞+1</div>
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <div class="node-box shrink-0">
+                    👉「算了不關我的事」
+                    <div class="sub-note">道-1 / 性-1 / 處+1 → 事件結束</div>
+                  </div>
+                </div>
+                <div class="fork-item">
+                  <div class="node-box node-battle shrink-0">
+                    👉「追」<span class="stat-tag">道+1 / 性+1</span>
+                    <div class="sub-note">接下方 🆚 教訓小偷</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: 教訓小偷 & 救治乞丐 -->
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box node-battle shrink-0 font-semibold">
+            🆚 教訓小偷
+            <div class="sub-note">3回毒蛇 / 3回末狗<br />5回末樊嘯天助陣</div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">敗</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-badend shrink-0 font-semibold text-[var(--error)]">💀 生死簿 85「被蛇咬死」</div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box node-flag shrink-0">
+                <b>勝：樊嘯天+1・得【龍湘的碎銀】</b>
+                <div class="sub-note">5回內 武+4 ／ 5回後 武+2<br />（碎銀可賣四師兄 5000 兩）</div>
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <div class="node-box shrink-0">
+                    👉「不救」<span class="stat-tag">道-1 / 性-1 / 處+1</span>
+                    <div class="sub-note">☯ 守株待兔（有碎銀）</div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="8">階段8 ⤵</button>
+                </div>
+                <div class="fork-item">
+                  <div class="node-box shrink-0">
+                    <div>👉「救」<span class="text-[12px] text-[var(--muted-foreground)]">（醫術 LV=0）</span></div>
+                    <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 道+1 / 名+1 / 銀+1000 / 宋悲+1 / 丐-1</div></div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="9">階段9 ⤵</button>
+                </div>
+                <div class="fork-item">
+                  <div class="node-box shrink-0">
+                    <div>👉「救」<span class="text-[12px] text-[var(--muted-foreground)]">（醫術 LV1~2）</span></div>
+                    <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 道德+3 / 性情+1</div></div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="9">階段9 ⤵</button>
+                </div>
+                <div class="fork-item">
+                  <div class="node-box node-flag shrink-0">
+                    <div>👉「救」<span class="text-[12px] text-[var(--muted-foreground)]">（醫術 LV≧3）</span></div>
+                    <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 道德+3 / 性情+1</div></div>
+                  </div>
+                  <span class="arrow-h">→</span>
+                  <button type="button" class="stage-jump-btn" data-jump-stage="8">階段8 ⤵</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 8: 靜養療傷(辣眼郎中) & 守株待兔(大師兄召喚術) -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 8</span>
+          <span>💊 醫術≧3《靜養療傷》（稱號【辣眼郎中】）＆ 🍶《守株待兔》大師兄召喚術</span>
+        </div>
+        <!-- Row 1: 靜養療傷 -->
+        <div class="track-flow mb-2">
+          <div class="node-box node-dice shrink-0 font-semibold">
+            🎲 靜養療傷（醫≧3）
+            <div class="sub-note">俠+20 / 好+10 / 中0<br />壞人-10 / 惡棍-20</div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="merge-item">
+                <div class="node-box"><b>🎲 &lt; 33 住客棧</b><div class="sub-note">失去【龍湘的碎銀】</div></div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="merge-item">
+                <div class="node-box"><b>🎲 33～65 打掃環境</b>（保碎銀）<div class="sub-note">道&gt;40:處-1 ／ 道≦40:處+1</div></div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="merge-item">
+                <div class="node-box"><b>🎲 ≧ 66 去醫館</b>：道+1（保碎銀）<div class="sub-note">道&gt;40＆銀≧500 再扣銀-500</div></div>
+              </div>
+            </div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box node-flag shrink-0">
+            <b>☯ 救活乞丐：得【辣眼郎中】</b>
+            <div class="sub-note">名+3 / 唐錚+2 / 中翎+1 / 丐+2<br />• 有碎銀 → <button type="button" class="stage-jump-btn stage-jump-sm" data-jump-stage="9">階段9 ⤵</button> 還龍湘錢<br />• 無碎銀 → 碎銀去向(姊弟:湘+1)</div>
+          </div>
+        </div>
+
+        <!-- Row 2: 守株待兔 & 大師兄召喚術 -->
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box shrink-0 font-semibold">
+            ☯ 守株待兔
+            <div class="sub-note">有【黃酒】失黃酒<br />無酒：銀≧100扣100<br />銀&lt;100：道德-2</div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box node-dice shrink-0 font-semibold">🎲 大師兄<br />召喚術</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-win">🎲 &lt; 80 失敗</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-flag shrink-0 whitespace-nowrap">龍湘+1</div>
+              <span class="arrow-h">→</span>
+              <button type="button" class="stage-jump-btn" data-jump-stage="9">階段9 ⤵</button>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill">🎲 ≧ 80 無碎銀</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box shrink-0">事件結束（跟上線）</div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box node-dice shrink-0">🎲 ≧ 80 有碎銀<div class="sub-note">飛俠現身(不救線)</div></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="node-box shrink-0"><div>👉「私吞」<span class="stat-tag">道-2</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• → 結束(保碎銀)</div></div></div></div>
+                <div class="fork-item">
+                  <div class="node-box node-flag shrink-0">
+                    <div>👉「先收著」</div>
+                    <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 保碎銀・後續可還</div><div>• 曾打架：暗+1/名-1/處+1/福+1/富貴+1/心+30 → 賠禮</div><div>• 未觸發打架：事件結束</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 9: 還龍湘錢 & 龍湘的賠禮 -->
+      <div class="sec-card sec-highlight">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 9</span>
+          <span>💰 《還龍湘錢》請客／私吞 ＆《龍湘的賠禮》（⚠️ 小心變心+8｜設 🚩龍湘在唐門）</span>
+        </div>
+        <div class="track-flow">
+          <div class="node-box shrink-0 font-semibold">👉 還龍湘錢</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-win">曾救乞丐</span>
+              <span class="arrow-h">→</span>
+              <button class="node-box node-flag shrink-0 text-left font-semibold cursor-pointer" onclick="setStep(3)" type="button">
+                👉「還她錢」<span class="stat-tag">龍湘+2</span>
+                <div class="sub-note font-normal">接 ☯龍湘請客 <b>再 龍湘+2（共+4）</b>（↗ ④ 姜記肉包）</div>
+              </button>
+            </div>
+            <div class="fork-item">
+              <div class="fork-col">
+                <div class="fork-item">
+                  <div class="merge-item">
+                    <div class="node-box node-flag">
+                      👉「還她錢」（未救乞丐）
+                      <div class="sub-note">龍湘+3（加召喚失敗共+4）</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="fork-item">
+                  <div class="merge-item">
+                    <div class="node-box">
+                      <div>👉「私吞」<span class="text-[12px] text-[var(--muted-foreground)]">（保碎銀賣5000兩）</span></div>
+                      <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 道德-2 / 性情+1</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="arrow-h">→</span>
+              <div class="node-box shrink-0 font-semibold">👉 龍湘<br />的賠禮</div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <button class="node-box shrink-0 text-left cursor-pointer" onclick="setStep(3)" type="button">
+                    👉「我覺得好像挺好吃的啊」
+                    <div class="sub-note"><b>變心+8</b>（↗ ④ 姜記肉包）</div>
+                  </button>
+                </div>
+                <div class="fork-item">
+                  <button class="node-box node-flag shrink-0 text-left font-semibold cursor-pointer" onclick="setStep(3)" type="button">
+                    👉「這人也太容易上當了」
+                    <div class="sub-note font-normal">無變動・防變心（↗ ④ 姜記肉包）</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Stage 3: 姜記肉包 ==================== -->
+    <div class="stage-panel hidden" id="stage-3">
+      <!-- 階段 10: 姜記肉包 -->
+      <div class="sec-card sec-highlight">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 10</span>
+          <span>🥟 大門外出優先《姜記肉包》（需 🚩龍湘在唐門｜💀 生死簿 86）</span>
+        </div>
+        <div class="info-bar">
+          📌 <b>觸發時機：</b>龍湘入住唐門外堡期間（1年9月起）或 3年10月中《武林大會》收留龍湘且大門開放期間，點選「大門 → 外出」優先隨機觸發（基礎權重 20）。道具<b>【姜記肉包】</b>於休息選飲食效果：<b>心相+80 / 向心-1</b>。
+        </div>
+        <div class="track-flow">
+          <div class="node-box shrink-0 font-semibold">🥟 姜記肉包</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="node-box node-flag shrink-0">
+                <div>👉「排隊買」<span class="text-[12px] text-[var(--muted-foreground)]">（需銀兩 &gt; 500）</span></div>
+                <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 學問-1 / 銀兩-500 / 得【姜記肉包】×1</div></div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box shrink-0">
+                👉「浪費光陰」<span class="stat-tag">設 🚩外出遇到龍湘</span>
+                <div class="sub-note">接續外出選單（當次不再觸發鬧市龍湘事件）</div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">道&lt;40 ＆ 性≧60</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-battle shrink-0">
+                👉<b>「砸店！」</b><span class="stat-tag">道德-2</span><br />🆚 江湖拳師
+              </div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">勝</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box shrink-0">
+                    <b>武+4 / 銀+1000 / 名+2 / 肉包×5</b>
+                    <div class="sub-note">上官螢-3 / 中翎-3 / 宋悲-2 / 丐幫+2</div>
+                  </div>
+                </div>
+                <div class="fork-item">
+                  <span class="cond-pill cond-lose">敗</span>
+                  <span class="arrow-h">→</span>
+                  <div class="node-box node-badend shrink-0 font-semibold text-[var(--error)]">💀 生死簿 86「被肉包噎死」</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 11: 入住外堡解鎖養成互動速覽 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 11</span>
+          <span>🏯 🚩龍湘在唐門 解鎖日常養成互動速覽（備戰 3年9月下錦香宮好感 ≧ 40）</span>
+          <a class="sec-link" href="sys-03-養成指令收益與隨機事件速查圖.html">↗ 養成指令速查圖</a>
+        </div>
+        <div class="info-bar mb-0 space-y-1">
+          <div>• <b>外堡管家（優先，需曾觸發初識福韞）：</b>《龍湘與福韞》選 👉「救不了，但願意共苦」（<b>龍湘+2 / 福韞+1 / 性+1 / 修+1 / 心-5</b>，非心上湘變心+1）；另《打掃環境》《住戶打群架(雲裳在)》各 <b>龍湘+1</b>。</div>
+          <div>• <b>鬧市逛街（當次未設 🚩外出遇到龍湘）：</b>《山賊戰龍湘》（有🚩姊弟相稱：<b>武+1 / 心+6 / 廚+1 / 龍湘+2</b>；無：<b>武+1 / 銀+500 / 體+1 / 龍湘+1</b>）、《女俠戰龍湘》（性-1 / 武+2 / 刀劍+1）、打工闖禍 3 事件（銀≧500 各 銀-500 / <b>龍湘+1</b>）。</div>
+          <div>• <b>茶肆／3年11月收留後：</b>茶肆《龍湘點茶》（學+1 / 修+1 / 名+1 / 資產+20 / <b>龍湘+1</b>）；3年11月中起解鎖後山挑柴《龍湘練劍》（結緣條件 3 入口，詳見 <a class="underline text-[var(--primary)] font-semibold" href="girl8-龍湘結緣攻略.html">↗ 龍湘結緣攻略</a>）＆伙房《貪吃龍湘》（<b>龍湘+2</b>）。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tip & Controls -->
+    <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-[var(--card-border)]">
+      <div class="text-[13.5px] text-[var(--muted-foreground)] leading-snug" id="tip-box"></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer" id="prev-btn" onclick="moveStep(-1)" type="button">← 上一階段</button>
+        <button class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer" id="next-btn" onclick="moveStep(1)" type="button">下一階段 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tips = [
+      '💡 想刷《汗青書17 盲劍客》，9月上前「別練《江湖鬼蜮錄》與《醫術》、且煉丹獲得點數保持＜30」，壓低性情替龍湘擋石灰(＜25)即可直接達成！',
+      '💡 《四師兄抓公差》最快1年4月下(唐惟元≧5)就會觸發；若在結識龍湘前單挑落敗會直入《生死簿53 高手過招被波及而死》，獲勝則現賺武學+6與1000~2000兩！',
+      '💡 李富貴與福韞入住唐門會稀釋《龍湘遭竊》觸發率，建議先刷出遭竊讓龍湘入住外堡；打贏小偷還錢可拿龍湘+4（私吞碎銀可賣四師兄5000兩，賠禮選好吃會變心+8）！',
+      '💡 想刷《生死簿86 被肉包噎死》，需先有 🚩龍湘在唐門，壓低道德＜40、拉高性情≧60，點大門外出抽中《姜記肉包》選「砸店」故意戰敗即可！'
+    ];
+    let currentStep = 0;
+    const maxStep = tips.length - 1;
+
+    function setStep(idx) {
+      currentStep = Math.max(0, Math.min(maxStep, idx));
+      document.querySelectorAll('.stage-panel').forEach((el, i) => el.classList.toggle('hidden', i !== currentStep));
+      document.querySelectorAll('.step-btn').forEach((btn, i) => {
+        if (i === currentStep) {
+          btn.style.background = 'var(--primary)';
+          btn.style.color = 'var(--primary-foreground)';
+        } else {
+          btn.style.background = 'var(--card)';
+          btn.style.color = 'var(--foreground)';
+        }
+      });
+      const tipBox = document.getElementById('tip-box');
+      if (tipBox) tipBox.textContent = tips[currentStep] || '';
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      if (prevBtn) prevBtn.disabled = currentStep === 0;
+      if (nextBtn) nextBtn.disabled = currentStep === maxStep;
+      try { history.replaceState(null, '', '#step=' + currentStep); } catch (_) {}
+    }
+
+    function moveStep(delta) { setStep(currentStep + delta); }
+
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => setStep(Number(btn.dataset.step)));
+    });
+
+    (function initStep() {
+      const m = (location.hash || '').match(/step=(\d+)/);
+      setStep(m ? Number(m[1]) : 0);
+    })();
+  </script>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        const ref = document.referrer ? decodeURIComponent(document.referrer) : '';
+        const backBooks = document.getElementById('lom-back-books');
+        if (backBooks && ref.includes('sys-07-')) backBooks.classList.remove('hidden');
+        const backTrain = document.getElementById('lom-back-train');
+        if (backTrain && ref.includes('sys-03-')) backTrain.classList.remove('hidden');
+      } catch (_) {}
+      const backEl = document.getElementById('lom-back-index');
+      if (!backEl) return;
+      try {
+        let backHash = '';
+        if (document.referrer && document.referrer.includes('index.html') && document.referrer.includes('#')) {
+          backHash = document.referrer.split('#')[1];
+        } else {
+          const raw = sessionStorage.getItem('lom_index_filter_v1') || localStorage.getItem('lom_index_filter_v1');
+          if (raw) {
+            const st = JSON.parse(raw) || {};
+            const p = new URLSearchParams();
+            if (st.view && st.view !== 'cards') p.set('view', st.view);
+            if (st.cat && st.cat !== 'all') p.set('cat', st.cat);
+            if (st.onlyTodo) p.set('todo', '1');
+            if (st.q) p.set('q', st.q);
+            backHash = p.toString();
+          }
+        }
+        const p = new URLSearchParams(backHash);
+        const sraw = sessionStorage.getItem('lom_index_scroll_v1') || localStorage.getItem('lom_index_scroll_v1');
+        if (sraw) {
+          const sc = JSON.parse(sraw) || {};
+          if (sc.y && sc.y > 0) p.set('y', String(Math.round(sc.y)));
+        }
+        const qs = p.toString();
+        if (qs) backEl.href = 'index.html#' + qs;
+      } catch (_) {}
+    })();
+    (function setupStickyBanners() {
+      const topbar = document.getElementById('lom-sticky-topbar');
+      const tabsEl = document.getElementById('tabs');
+      if (tabsEl) {
+        const banner = (tabsEl.parentElement && tabsEl.parentElement.classList.contains('lom-ui'))
+          ? tabsEl
+          : tabsEl.parentElement;
+        if (banner) banner.classList.add('lom-sticky-tabs');
+      }
+      function syncTopbarHeight() {
+        if (!topbar) return;
+        document.documentElement.style.setProperty('--lom-topbar-h', topbar.offsetHeight + 'px');
+      }
+      syncTopbarHeight();
+      window.addEventListener('resize', syncTopbarHeight);
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarHeight).observe(topbar);
+      }
+    })();
+    (function setupStageJump() {
+      let hlTimer = null;
+      let clearTimer = null;
+      function findSecCardByStageNum(root, stageNum) {
+        const numStr = String(stageNum).trim();
+        const re = new RegExp('階段' + numStr + '(?![0-9])');
+        const cards = root.querySelectorAll('.sec-card');
+        for (const card of cards) {
+          const badge = card.querySelector('.sec-badge');
+          if (!badge) continue;
+          const txt = (badge.textContent || '').replace(/[ 　]+/g, '');
+          if (re.test(txt)) return card;
+        }
+        return null;
+      }
+      window.jumpToStage = function(stageNum, triggerEl) {
+        const currentPanel = (triggerEl && triggerEl.closest('.stage-panel'))
+          || document.querySelector('.stage-panel:not(.hidden)')
+          || document;
+        let target = findSecCardByStageNum(currentPanel, stageNum);
+        if (!target) {
+          target = findSecCardByStageNum(document, stageNum);
+          if (target) {
+            const ownerPanel = target.closest('.stage-panel');
+            if (ownerPanel && ownerPanel.classList.contains('hidden') && typeof window.setStep === 'function') {
+              const panels = Array.from(document.querySelectorAll('.stage-panel'));
+              const idx = panels.indexOf(ownerPanel);
+              if (idx >= 0) window.setStep(idx);
+            }
+          }
+        }
+        if (!target) return;
+        const topbar = document.getElementById('lom-sticky-topbar');
+        const stickyTabs = document.querySelector('.lom-sticky-tabs');
+        const stickyBottom = stickyTabs
+          ? stickyTabs.getBoundingClientRect().bottom
+          : (topbar ? topbar.getBoundingClientRect().bottom : 0);
+        const viewTop = stickyBottom + 8;
+        const viewBottom = window.innerHeight - 8;
+        const rect = target.getBoundingClientRect();
+        const isFullyVisible = rect.top >= viewTop && rect.bottom <= viewBottom;
+        const isTallCardAligned = rect.height > (viewBottom - viewTop)
+          && rect.top >= viewTop && rect.top <= viewTop + 48;
+        const needScroll = !(isFullyVisible || isTallCardAligned);
+        if (needScroll) {
+          const targetY = Math.max(0, rect.top + window.scrollY - (stickyBottom + 16));
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.lom-stage-hl-c').forEach(el => el.classList.remove('lom-stage-hl-c'));
+        void target.offsetWidth;
+        clearTimeout(hlTimer);
+        clearTimeout(clearTimer);
+        const triggerHl = () => {
+          target.classList.add('lom-stage-hl-c');
+          clearTimer = setTimeout(() => target.classList.remove('lom-stage-hl-c'), 1850);
+        };
+        if (needScroll) {
+          hlTimer = setTimeout(triggerHl, 220);
+        } else {
+          triggerHl();
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-jump-stage]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        window.jumpToStage(btn.getAttribute('data-jump-stage'), btn);
+      });
+    })();
+  </script>
+  <script src="collection_db.js"></script>
+  <script src="progress_seed.js"></script>
+  <script src="collection_tracker.js"></script>
+  <script src="search_index.js"></script>
+  <script src="global_search.js"></script>
+</body>
+</html>

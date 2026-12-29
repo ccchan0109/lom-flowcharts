@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>武林盟對策＆終章路線總分歧（🗣️ 集思廣益＆西武林門檻 → 🗳️ 投票巡禮 → 🚪 退隱全結局） — 活俠傳互動事件流程圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --background: #111214;
+      --foreground: #f3f4f6;
+      --card: #1b1d21;
+      --card-border: #2e3138;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body.standalone-page {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    #lom-sticky-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--background) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+    }
+    .lom-sticky-tabs {
+      position: sticky;
+      top: var(--lom-topbar-h, 48px);
+      z-index: 35;
+      background: color-mix(in srgb, var(--background) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem !important;
+      margin-top: -0.5rem;
+      box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      *::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--card) 55%, transparent);
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border));
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground));
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 42%, var(--card-border)) transparent;
+      }
+    }
+    /* 同子事件跨階段跳轉按鈕 & 候選 1 金黃底色＋徽章點亮彈跳 */
+    .sec-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sec-card > .sec-card-head {
+      margin: -0.85rem -1rem 0.7rem !important;
+      padding: 0.65rem 1rem 0.6rem !important;
+      border-radius: 0.8rem 0.8rem 0 0;
+      transition: background-color 0.2s ease;
+    }
+    .stage-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 52%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stage-jump-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 20%, var(--card));
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .stage-jump-btn:active {
+      transform: translateY(0);
+    }
+    .stage-jump-btn.stage-jump-sm {
+      padding: 1px 7px;
+      font-size: 12px;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    @keyframes lom-hl-amber-card {
+      0% {
+        background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+        border-color: var(--warning);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+      }
+      70% {
+        background-color: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 75%, var(--card-border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 16%, transparent);
+      }
+      100% {
+        background-color: color-mix(in srgb, var(--card) 58%, transparent);
+        border-color: var(--card-border);
+        box-shadow: none;
+      }
+    }
+    @keyframes lom-hl-amber-head {
+      0%, 100% { background-color: transparent; }
+      18%, 68% { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
+    }
+    @keyframes lom-hl-amber-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      22% {
+        transform: scale(1.1);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+      65% {
+        transform: scale(1.04);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+    }
+    .lom-stage-hl-c {
+      animation: lom-hl-amber-card 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head {
+      animation: lom-hl-amber-head 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head > .sec-badge {
+      animation: lom-hl-amber-badge 1.65s ease forwards;
+    }
+
+
+    .lom-ui {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.48;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sec-card {
+      background: color-mix(in srgb, var(--card) 58%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: 0.85rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .sec-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px dashed var(--card-border);
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--primary) 16%, var(--card));
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--card-border));
+    }
+    .sec-highlight {
+      border-color: color-mix(in srgb, var(--success) 55%, var(--card-border));
+      background: color-mix(in srgb, var(--success) 6%, var(--card));
+    }
+    .sec-highlight .sec-badge {
+      background: color-mix(in srgb, var(--success) 18%, var(--card));
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 50%, var(--card-border));
+    }
+    .info-bar {
+      background: color-mix(in srgb, var(--foreground) 4%, var(--card));
+      border: 1px solid var(--card-border);
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      margin-bottom: 0.65rem;
+      line-height: 1.5;
+    }
+    .track-flow {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      padding: 4px 2px;
+    }
+    .node-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.55rem;
+      padding: 0.38rem 0.68rem;
+      line-height: 1.44;
+      max-width: 345px;
+      font-weight: 450;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: border-color 0.15s ease;
+    }
+    .node-box.wide { max-width: 470px; }
+    .node-box:hover { border-color: var(--primary); }
+    .node-badend { border-color: var(--error); background: color-mix(in srgb, var(--error) 11%, var(--card)); }
+    .node-flag { border-color: var(--success); background: color-mix(in srgb, var(--success) 11%, var(--card)); }
+    .node-dice { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 11%, var(--card)); }
+    .node-battle { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 11%, var(--card)); }
+
+    .stem-h { width: 12px; height: 1.5px; background: var(--card-border); flex-shrink: 0; }
+    .arrow-h { color: var(--muted-foreground); padding: 0 4px; user-select: none; flex-shrink: 0; line-height: 1; font-size: 14px; }
+    .fork-col { display: flex; flex-direction: column; gap: 6px; position: relative; flex-shrink: 0; }
+    .fork-item { display: flex; align-items: center; position: relative; padding-left: 14px; }
+    .fork-item::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; border-top: 1.5px solid var(--card-border); }
+    .fork-item::after { content: ''; position: absolute; left: 0; top: -3px; bottom: -3px; border-left: 1.5px solid var(--card-border); }
+    .fork-item:first-child::after { top: 50%; bottom: -3px; }
+    .fork-item:last-child::after { top: -3px; bottom: 50%; }
+    .fork-item:only-child::after { display: none; }
+
+    .merge-item { display: flex; align-items: center; position: relative; width: 100%; }
+    .merge-item > .cond-pill { margin-right: 6px; }
+    .merge-item > .node-box { flex: 1 0 auto !important; }
+    .merge-item::before { content: ''; order: 99; flex: 1 0 14px; min-width: 14px; height: 1.5px; background: var(--card-border); }
+    .merge-item::after { content: ''; position: absolute; right: 0; top: -3px; bottom: -3px; border-left: 1.5px solid var(--card-border); }
+    .fork-item:first-child > .merge-item::after { top: 50%; bottom: -3px; }
+    .fork-item:last-child > .merge-item::after { top: -3px; bottom: 50%; }
+
+    .cond-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 9999px;
+      border: 1px solid var(--card-border); background: var(--card); color: var(--muted-foreground);
+      font-size: 13px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+    }
+    .cond-dice { border-color: color-mix(in srgb, var(--warning) 55%, var(--card-border)); color: var(--warning); }
+    .cond-win { border-color: color-mix(in srgb, var(--success) 55%, var(--card-border)); color: var(--success); }
+    .cond-lose { border-color: color-mix(in srgb, var(--error) 55%, var(--card-border)); color: var(--error); }
+
+    .stat-tag {
+      display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 5px;
+      background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+      color: var(--muted-foreground); font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums;
+    }
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .vote-cell {
+      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--card-border));
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+    .sub-note { font-size: 12.5px; color: var(--muted-foreground); margin-top: 0.25rem; }
+  
+  </style>
+  <script>
+    try { if (localStorage.getItem('lom_theme_v1') === 'light') document.documentElement.classList.add('light'); } catch (_) {}
+    function toggleLomTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('lom_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
+    }
+  </script>
+</head>
+<body class="standalone-page antialiased m-0 p-0">
+  <!-- Sticky Top Breadcrumb & Theme Bar -->
+  <div id="lom-sticky-topbar" class="px-4 md:px-7 py-2">
+    <div class="max-w-[96vw] xl:max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-[13px] text-[var(--muted-foreground)] flex-wrap flex-1 min-w-0">
+        <a id="lom-back-index" href="index.html" class="hover:underline text-[var(--primary)] font-semibold shrink-0">← 返回互動流程圖總覽</a>
+        <a id="lom-back-books" href="sys-07-全武學秘笈與技能互動圖鑑.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📖 ← 返回武學秘笈圖鑑</a>
+        <a id="lom-back-train" href="sys-03-養成指令收益與隨機事件速查圖.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📅 ← 返回養成指令圖鑑</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-lom-open-search title="全域全文搜尋 (Ctrl+K)" aria-label="全域全文搜尋 (Ctrl+K)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🔍
+        </button>
+        <button onclick="toggleLomTheme()" title="切換深色／淺色主題" aria-label="切換深色／淺色主題" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🌗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[96vw] xl:max-w-7xl mx-auto px-4 md:px-7 pt-4 pb-7 space-y-4">
+    <!-- Standalone Header -->
+    <div class="pb-3.5 border-b border-[var(--card-border)] space-y-1.5">
+      <h1 class="text-xl md:text-2xl font-bold tracking-tight">武林盟對策＆終章路線總分歧</h1>
+      <div class="text-[14.5px] font-medium leading-snug" style="color:color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));">🗣️ 集思廣益＆西武林門檻 → 🗳️ 投票巡禮 → 🚪 退隱全結局</div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <span class="text-[13.5px] font-medium text-[var(--muted-foreground)] mr-1.5">🕒 第三年十二月上旬（全路線共通終章總分歧：西武林線／滅門線／退隱全結局）</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">眾人的決策</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">集思廣益</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">告別唐門</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">李富貴</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">福韞</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">唐陞</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">同舟劍譜</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">完竟劍</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書24</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書25</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書26</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書27</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書28</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書29</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書31</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書63</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書64</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">汗青書65</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">風雲史00</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">風雲史06</span>
+      </div>
+    </div>
+
+    <!-- Flowchart Card Wrapper -->
+    <div class="p-4 md:p-6 rounded-xl border border-[var(--card-border)] bg-[var(--background)] shadow-sm">
+<div class="lom-ui py-2 space-y-3">
+    <!-- Top 3-Stage Stepper Navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-1.5 flex-wrap" id="tabs">
+        <button data-step="0" class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer">① 🗣️ 集思廣益＆西武林門檻</button>
+        <span class="text-[var(--muted-foreground)]">→</span>
+        <button data-step="1" class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer">② 🗳️ 去留投票＆告別唐門巡禮</button>
+        <span class="text-[var(--muted-foreground)]">→</span>
+        <button data-step="2" class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer">③ 🚪 遣散唐門退隱全結局</button>
+      </div>
+      <span class="text-[12.5px] text-[var(--muted-foreground)]">📜 3年12月上旬（全路線終章總分歧＆完整退隱結局）</span>
+    </div>
+
+    <!-- ==================== Stage 0: 集思廣益＆西武林門檻 ==================== -->
+    <div id="stage-0" class="stage-panel">
+      <!-- 階段 1: 武林檄文 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 1（武林檄文）</span>
+          <span>📜 武林盟宣戰＆改日再議（3年12月上旬開場自動觸發）</span>
+        </div>
+        <div class="info-bar space-y-0.5">
+          <div>• <b>共通：</b>設 🚩武林檄文內容＝武林公敵，<b>關閉「大門」指令</b>；結緣上官螢＆四師兄在 <span class="stat-tag">心+20</span></div>
+          <div>• <b>改日再議：</b>性情＜80 <span class="stat-tag">陞+1（四師兄在再 惟+1）</span>｜性情≧80 <span class="stat-tag">修-1 / 處+1</span></div>
+          <div>• <b>後續：</b>未收留葉氏兄妹或有 🚩點蒼劍鬼前提 → 設 🚩狂劍客出沒（雲裳已死時例會多一則閒聊），接《唐門例會》《特訓段考》</div>
+        </div>
+        <div class="track-flow">
+          <div class="node-box shrink-0 font-semibold">四師兄在＆未與飛石幫和解<br>＆未助石幫主夫婦和好</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="node-box shrink-0 wide">👉「怪不得四師兄」<span class="stat-tag">性+1 / 修-1 / 惟+1 / 陞-1</span></div></div>
+            <div class="fork-item"><div class="node-box shrink-0">👉「看你幹的好事」<span class="stat-tag">嘴+1 / 性-1 / 惟-1</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 2: 集思廣益（同門／樊嘯天／雲舟／郁竹） -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 2（集思廣益：同門）</span>
+          <span>☯ 訪問師兄弟、樊嘯天、葉雲舟＆郁竹（3年12月上旬剩 1 次行動時自動觸發）</span>
+        </div>
+        <div class="info-bar space-y-0.5">
+          <div>• <b>閒聊規則：</b>心相＞20 才能選閒聊，每次訪問 <span class="stat-tag">心相-7</span>（訪問小梅另扣 15）；選「回房沉澱思慮」結束 → <button type="button" class="stage-jump-btn stage-jump-sm" data-jump-stage="4">階段4 ⤵</button></div>
+          <div>• <b>登場門檻：</b>葉雲舟（結緣雲裳且無 🚩代表自己出戰）、樊嘯天（🚩加入唐門）、郁竹（在唐門）</div>
+          <div>• <b>無法訪問：</b>上官螢（目前未解鎖）、魏菊（🚧 未實裝）</div>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">訪問<br>師兄弟</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <div class="node-box node-dice shrink-0"><b>結緣默鈴</b> 🎲 小師妹意見<br><span class="text-[12px] text-[var(--muted-foreground)]">上限99，扣默鈴好感、加向心</span></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill cond-win">🎲 ＜30 想退隱</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0"><div>固定 <span class="stat-tag">默+1</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 心上人默鈴：<span class="stat-tag">再 默+3 / 嘴+1</span></div></div></div></div>
+                <div class="fork-item"><span class="cond-pill">🎲 ≧30 越想越氣</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">無數值變化</div></div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill">🚩唐衫加入唐門</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="merge-item"><div class="node-box shrink-0 whitespace-nowrap">👉「請說」</div></div></div>
+                <div class="fork-item"><div class="merge-item"><div class="node-box shrink-0">👉「不能」<span class="stat-tag">修-1 / 道-1 / 處+1</span></div></div></div>
+              </div>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-flag shrink-0 whitespace-nowrap"><span class="stat-tag">向心+1</span></div>
+            </div>
+            <div class="fork-item">
+              <div class="node-box node-dice shrink-0">🎲 同門意見<br><span class="text-[12px] text-[var(--muted-foreground)]">上限60＋名聲＋向心×0.5</span></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill">🎲 ＜33</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">想退隱</div></div>
+                <div class="fork-item"><span class="cond-pill">🎲 33～65</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">不知道</div></div>
+                <div class="fork-item"><span class="cond-pill cond-win">🎲 ≧66</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">想戰他娘親</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">訪問<br>樊嘯天</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill">無🚩樊嘯天拜師夏侯蘭</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap"><span class="stat-tag">樊+2</span></div></div>
+            <div class="fork-item"><span class="cond-pill">有🚩樊嘯天拜師夏侯蘭</span><span class="arrow-h">→</span><div class="node-box shrink-0">
+              <div class="font-semibold">拜師夏侯蘭結算</div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• 結緣蘭：對話差分</div>
+                <div>• 未結緣蘭：<span class="stat-tag">心-20</span></div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">訪問<br>葉雲舟</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="merge-item"><div class="node-box">👉「用嘴說啦」<span class="stat-tag">性-2 / 處+1 / 嘴+1</span></div></div></div>
+            <div class="fork-item"><div class="merge-item"><div class="node-box node-battle">
+              <div>👉「放馬過來」<span class="stat-tag">性+1</span></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• 🆚 葉雲舟（皆 <span class="stat-tag">舟+2</span>）</div>
+                <div>• 勝：<span class="stat-tag">武+4</span></div>
+                <div>• 敗：<span class="stat-tag">武+2</span></div>
+              </div>
+            </div></div></div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box node-flag shrink-0">有 🚩葉雲舟代表唐門出戰<br>得 📖<b>《同舟劍譜》</b>（不論選項）</div>
+        </div>
+        <div class="track-flow">
+          <div class="node-box shrink-0 font-semibold">訪問<br>郁竹</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="node-box wide shrink-0">
+              <div>👉「留下圖紙」<span class="stat-tag">道-2 / 性+2</span></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• 得「連環火箭圖紙」＋「連環火箭」</div>
+                <div>• 非心上人：<span class="stat-tag">竹-2</span></div>
+              </div>
+            </div></div>
+            <div class="fork-item">
+              <div class="node-box shrink-0">👉「銷毀圖紙」<br><span class="stat-tag">道+3 / 性+2 / 體-1 / 竹+5</span></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="node-box node-flag shrink-0">👉「為我造一柄劍吧」設 <b>🚩完竟劍</b></div></div>
+                <div class="fork-item"><div class="node-box node-flag shrink-0">
+                  <div>👉「為妳自己打造兵器吧」</div>
+                  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                    <div>• 教過武功：設 <b>🚩小竹的秘密武器</b></div>
+                    <div>• 沒教過：<span class="stat-tag">鍛+5 / 門人血+30</span></div>
+                  </div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 3: 訪問女角（小梅／夏侯蘭／龍湘） -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 3（集思廣益：女角）</span>
+          <span>💬 訪問虞小梅、夏侯蘭＆龍湘</span>
+        </div>
+        <div class="info-bar">
+          <b>解鎖：</b>小梅需在唐門；夏侯蘭需結緣；龍湘需 🚩唐門收留龍湘。以下增減都要另外扣 <span class="stat-tag">心相-7</span>。
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">訪問<br>小梅</div>
+          <div class="stem-h"></div>
+          <div class="node-box node-dice shrink-0">
+            <div>🎲 意見<span class="text-[12px] text-[var(--muted-foreground)]">（上限50，加道德）</span><span class="stat-tag">心-15</span></div>
+            <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+              <div>• 道≧60：<span class="stat-tag">梅+2</span></div>
+            </div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill cond-win">🎲 ≧60 善良</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0">
+              <div>設 <b>🚩得知小梅村</b> <span class="stat-tag">梅+2</span></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• 心上人小梅再：<span class="stat-tag">心+50 / 梅+3</span></div>
+              </div>
+            </div></div>
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">🎲 ＜60 兇殘</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box shrink-0 whitespace-nowrap">設 <b>🚩小梅提出兇殘意見</b></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill">道≦40</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 whitespace-nowrap"><span class="stat-tag" style="margin-left:0;">梅+3</span> ＋ <b>🚩暗殺武林盟主前置</b></div></div>
+                <div class="fork-item">
+                  <span class="cond-pill">道＞40</span>
+                  <div class="stem-h"></div>
+                  <div class="fork-col">
+                    <div class="fork-item"><span class="cond-pill">性＜40</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap"><span class="stat-tag" style="margin-left:0;">心-20</span></div></div>
+                    <div class="fork-item"><span class="cond-pill">性≧40</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap"><span class="stat-tag" style="margin-left:0;">梅+3</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">訪問<br>夏侯蘭</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="node-box shrink-0">👉「我覺得師父想退隱江湖」<span class="stat-tag">性-1</span></div></div>
+            <div class="fork-item"><div class="node-box shrink-0">👉「我覺得師父想讓武林盟吃土」<span class="stat-tag">性+1</span></div></div>
+          </div>
+        </div>
+        <div class="track-flow">
+          <div class="node-box shrink-0 font-semibold">訪問<br>龍湘</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="merge-item"><div class="node-box">
+              <div>👉「安慰」<span class="stat-tag">修+1</span></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• 嘴≧50＆學≧50：<span class="stat-tag">處-1 / 湘+2</span></div>
+                <div>• 否則：<span class="stat-tag">處+1 / 湘-1</span>（處≧60 再修-1）</div>
+              </div>
+            </div></div></div>
+            <div class="fork-item"><div class="merge-item"><div class="node-box">👉「嘴攻」<span class="stat-tag">嘴+1 / 修-1 / 道-1</span></div></div></div>
+          </div>
+          <span class="arrow-h">→</span>
+          <div class="node-box shrink-0 whitespace-nowrap"><span class="stat-tag">心+20</span></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill">學＜50</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">不吟詩</div></div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">學≧50</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><div class="node-box shrink-0">👉「沒錯，這是我做的詩」<br><span class="stat-tag">道-2 / 性+1 / 修-2 / 嘴+1 / 湘+1</span></div></div>
+                <div class="fork-item"><div class="node-box shrink-0">👉「不是，這是李白的《行路難》」</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sub-note">龍湘收尾檢定（皆會判定）：修＜40 <span class="stat-tag">處+1 / 湘-1</span>｜嘴≧50 <span class="stat-tag">修-1 / 處+1 / 嘴+1</span></div>
+      </div>
+
+      <!-- 階段 4: 回房沉澱思慮＆翌日對策 -->
+      <div class="sec-card sec-highlight">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 4（友人拜訪＆對策）</span>
+          <span>☯ 回房沉澱思慮（當晚友人拜訪）＆翌日《武林盟對策》</span>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">當晚<br>友人拜訪</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-win">李富貴≧20＆丐幫≧2</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-flag shrink-0" style="max-width:560px;">
+                <div><b>途徑 A</b>：設 <b>🚩李富貴加入唐門</b>＋<b>🚩得知王幫主遺策</b>＋<b>🚩可成立西武林盟</b><span class="text-[12px] text-[var(--muted-foreground)]">（提出人＝丐幫）</span></div>
+                <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                  <div>• 福韞未死＆福韞≧20：一併設 <b>🚩福韞加入唐門</b></div>
+                  <div>• 瑞笙≧20：設 <b>🚩和平之路</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">否則：福韞未死＆福韞≧20</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-flag shrink-0"><div>只設 <b>🚩福韞加入唐門</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 不影響能否成立西武林</div><div>• 西武林線：福韞出使峨嵋必支援、會戰十八銅人守山道</div></div></div>
+            </div>
+            <div class="fork-item"><span class="cond-pill">其他</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">無人加入</div></div>
+          </div>
+        </div>
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box shrink-0 font-semibold">翌日<br>你的決策</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-win">途徑 A 已設 🚩可成立西武林盟</span>
+              <span class="arrow-h">→</span>
+              <a href="3-12-2-西武林盟成立與各派結盟.html" class="node-box node-flag wide shrink-0 block hover:underline"><div class="font-semibold">只有「我們也來成立武林盟」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 李富貴版，優先於途徑 B</div><div>→ 前往《西武林盟成立＆各派結盟》↗</div></div></a>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">途徑 B：金烏已死＆(戰術≧8 或 戰術≧5＆學≧60)</span>
+              <span class="arrow-h">→</span>
+              <a href="3-12-2-西武林盟成立與各派結盟.html" class="node-box node-flag shrink-0 font-semibold block hover:underline">趙活自提 🚩可成立西武林盟 <span class="stat-tag">貢獻+30</span><br>前往《西武林盟成立＆各派結盟》↗</a>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">A、B 皆不符</span>
+              <span class="arrow-h">→</span>
+              <button onclick="setStep(1)" class="node-box node-badend shrink-0 font-semibold cursor-pointer text-left">只能選「戰他娘親」或「退隱江湖」<br>點此看 ② 去留投票</button>
+            </div>
+          </div>
+        </div>
+        <div class="info-bar mt-2 mb-0 space-y-0.5">
+          <div>• <b>決議成立西武林盟：</b>學≧60＆道≧60 <span class="stat-tag">陞+3（四師兄在再 +2）</span>、師妹在 <span class="stat-tag">默+2</span></div>
+          <div>• <b>途徑 B 專屬：</b>師妹在 <span class="stat-tag">默+2</span>（四師兄在＆惟≧50 再 +2）；道＜40 且師妹在 <span class="stat-tag">默-1</span></div>
+          <div>• <b>設施與選項備註：</b>「大門」持續關閉至 4年1月《迎戰準備》；「響應武林盟」封閉、「與泥教結盟」🚧 未實裝</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Stage 1: 去留投票＆告別唐門巡禮 ==================== -->
+    <div id="stage-1" class="stage-panel hidden">
+      <!-- 階段 1: 你的決策＆眾人投票 -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 1（去留投票）</span>
+          <span>🗳️ 你的決策＆🎲 眾人投票（無法成立西武林盟時）</span>
+        </div>
+        <div class="vote-grid">
+          <div class="vote-cell space-y-0.5">
+            <div><b>🗳️ 你</b>（必投）</div>
+            <div>• 「戰他娘親」或「退隱江湖」各 +1</div>
+          </div>
+          <div class="vote-cell space-y-0.5">
+            <div><b>🎲 三師兄</b>（上限 70＋名聲）</div>
+            <div>• 🎲 ＜60：退隱 +1</div>
+            <div>• 🎲 ≧60：戰他娘親 +1</div>
+          </div>
+          <div class="vote-cell space-y-0.5">
+            <div><b>🎲 四師兄</b>（在唐門｜上限 99＋名聲）</div>
+            <div>• 🎲 ＜80：退隱 +1</div>
+            <div>• 🎲 ≧80：戰他娘親 +1</div>
+          </div>
+          <div class="vote-cell space-y-0.5">
+            <div><b>🎲 小師妹</b>（在唐門｜上限 99＋默鈴×0.1）</div>
+            <div>• 🎲 ＜30：摺紙鶴廢票 <span class="stat-tag">心上默鈴：默+1 / 陞-1</span></div>
+            <div>• 🎲 30～69：退隱 +1</div>
+            <div>• 🎲 ≧70：跟你投同一邊 +1</div>
+          </div>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold whitespace-nowrap">開票</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">戰他娘親最高票</span>
+              <span class="arrow-h">→</span>
+              <a href="4-01-2-大戰前夕與唐門圍攻戰.html" class="node-box node-badend shrink-0 font-semibold block hover:underline">🔥 設 <b>🚩滅門線（頑抗到底）</b><br>4年1月中《唐門圍攻戰》↗</a>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">退隱江湖最高票</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-flag shrink-0 font-semibold whitespace-nowrap">設 <b>🚩退隱線</b></div>
+              <span class="arrow-h">→</span>
+              <button type="button" class="stage-jump-btn" data-jump-stage="2">階段2 ⤵</button>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-dice">最高票並列</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-battle shrink-0 font-semibold whitespace-nowrap">🆚 同票決鬥：戰唐陞</div>
+            </div>
+          </div>
+        </div>
+        <div class="track-flow pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box node-battle shrink-0">
+            <div class="font-semibold">🆚 同票決鬥：戰唐陞</div>
+            <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+              <div>• 師妹在：我方輔助唐默鈴</div>
+              <div>• 四師兄在：惟≧50 幫你 ／ ＜50 幫三師兄</div>
+              <div>• 第 3 回合唐惟元退場</div>
+            </div>
+          </div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill cond-win">勝 <span class="stat-tag">處+1</span></span><span class="arrow-h">→</span><div class="node-box shrink-0">採用<b>你的決策</b>（滅門線或退隱線）</div></div>
+            <div class="fork-item"><span class="cond-pill cond-lose">敗</span><span class="arrow-h">→</span><div class="node-box shrink-0">採用<b>三師兄決策</b>（滅門線或退隱線）</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 2: 告別唐門設施巡禮 -->
+      <div class="sec-card sec-highlight">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 2（告別唐門）</span>
+          <span>🍂 《告別唐門》設施巡禮（點「大門」前先逛，各設施只能進一次）</span>
+          <span class="text-[12.5px] font-normal text-[var(--error)]">📜 汗青書 24・64・65</span>
+        </div>
+        <div class="info-bar">
+          <b>其他設施：</b>女弟子房：結緣默鈴且心上人默鈴 <span class="stat-tag">心+100</span>；否則結緣雲裳、心上人雲裳且雲舟在 <span class="stat-tag">心+30</span>。練功場：結緣夏侯蘭 <span class="stat-tag">心+20</span>。正心堂（三師兄收名牌）、講經堂、男弟子房、煉丹房（唐錚≧30 插圖）只有劇情。點「大門」直接進入 ③ 退隱結局判定。
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">點「伙房」<br><span class="text-[12px] font-normal text-[var(--muted-foreground)]">(結緣小梅)</span></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><div class="node-box wide shrink-0">👉「不了，感覺江湖沒什麼意思了。」（或不進伙房）<br><span class="stat-tag" style="margin-left:0;">依道德進 山中老人／世外桃源</span></div></div>
+            <div class="fork-item">
+              <div class="node-box shrink-0">👉「去崆峒」<br>小梅提議率崆峒投靠金國</div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><button onclick="setStep(2)" class="node-box node-flag shrink-0 text-left cursor-pointer wide">👉「可以」<span class="stat-tag">道-3</span> 鎖定 📜 <b>汗青書 64《賣國賊》</b></button></div>
+                <div class="fork-item"><button onclick="setStep(2)" class="node-box node-flag shrink-0 text-left cursor-pointer wide">👉「不行」鎖定 📜 <b>汗青書 65《崆峒掌派人》</b></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="track-flow mb-2">
+          <div class="node-box shrink-0 font-semibold">點「鍛冶場」<br><span class="text-[12px] font-normal text-[var(--muted-foreground)]">(結緣郁竹)</span></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><button onclick="setStep(2)" class="node-box node-flag shrink-0 text-left cursor-pointer wide">👉「去崆峒」鎖定 📜 <b>汗青書 65《崆峒掌派人》</b></button></div>
+            <div class="fork-item"><div class="node-box wide shrink-0">👉「不了，感覺江湖沒什麼意思了。」<span class="stat-tag">依道德進 血河刀／醜神仙</span></div></div>
+          </div>
+        </div>
+        <div class="track-flow mb-2 pt-2 border-t border-dashed border-[var(--card-border)]">
+          <div class="node-box shrink-0 font-semibold whitespace-nowrap">點「後山」</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill">龍湘未加入唐門</span><span class="arrow-h">→</span><div class="node-box shrink-0">祭拜大師兄、感謝蒙面黑衣人（純劇情）</div></div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">龍湘在</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill">心上人非龍湘</span><span class="arrow-h">→</span><div class="node-box shrink-0">龍湘拒絕結伴，約定每三年相聚唐門</div></div>
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">心上人龍湘</span>
+                  <div class="stem-h"></div>
+                  <div class="fork-col">
+                    <div class="fork-item"><div class="node-box shrink-0">👉「藏在心底（放棄）」：三年之約</div></div>
+                    <div class="fork-item"><div class="node-box node-flag shrink-0">👉「湘姊，你要不要跟我來呢？」<br>設 🚩退隱線向龍湘告白</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="track-flow">
+          <div class="node-box shrink-0 font-semibold whitespace-nowrap">表明心跡後</div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill cond-win">無其他結緣</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 whitespace-nowrap">訂下三年之約</div></div>
+            <div class="fork-item">
+              <span class="cond-pill cond-lose">有其他結緣</span>
+              <span class="arrow-h">→</span>
+              <div class="node-box node-battle shrink-0"><div class="font-semibold">🆚 戰龍湘</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 記入《惜花令》</div></div></div>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill cond-lose">敗</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">龍湘離去 <span class="stat-tag">心-100</span></div></div>
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">勝 <span class="stat-tag">武+4</span></span>
+                  <div class="stem-h"></div>
+                  <div class="fork-col">
+                    <div class="fork-item"><div class="node-box shrink-0">👉「妳走吧」→ 龍湘離去 <span class="stat-tag">心-100</span></div></div>
+                    <div class="fork-item"><div class="node-box node-badend wide shrink-0 text-[var(--error)]"><div class="font-semibold">👉「我是不會放妳走的」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div class="text-[var(--error)] font-semibold">→ 龍湘跳崖：📜 汗青書 24《趕海人》＋ 🏆 風雲史 00</div></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sub-note">龍湘離去會取消 🚩龍湘加入唐門，大門結局改走「其他」，仍是退隱江湖。</div>
+      </div>
+    </div>
+
+    <!-- ==================== Stage 2: 遣散唐門退隱全結局 ==================== -->
+    <div id="stage-2" class="stage-panel hidden">
+      <div class="sec-card sec-highlight">
+        <div class="sec-card-head">
+          <span class="sec-badge">階段 1（大門結局判定）</span>
+          <span>🚪 點選「大門」退隱全結局（由上往下，先符合的先走）</span>
+          <span class="text-[12.5px] font-normal text-[var(--success)]">🏆 風雲史 00・06｜📜 汗青書 25・26・27・28・31・63・64・65</span>
+        </div>
+        <div class="info-bar">
+          <b>成就：</b>🏆 <b>風雲史 00《命中有數》</b>：成就總表寫明退隱線所有結局都會解鎖（開啟二周目：上旬+1、命運+2）；告別唐門腳本在 64／65 漏列，視為可解。🏆 <b>風雲史 06《一心一意》</b>（變心次數≦1）只在 25・26・27・28・31・63 判定，<b>去崆峒（64／65）與趕海人不判定</b>。
+        </div>
+        <div class="track-flow">
+          <div class="node-box shrink-0 font-semibold">🚪 點選「大門」<br><span class="text-[12px] font-normal text-[var(--muted-foreground)]">(依序判定)</span></div>
+          <div class="stem-h"></div>
+          <div class="fork-col">
+            <div class="fork-item"><span class="cond-pill cond-win">1. 結緣唐默鈴</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold">📜 汗青書 25《退隱江湖》（退隱農家）</div></div>
+            <div class="fork-item"><span class="cond-pill cond-win">2. 結緣葉雲裳</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold">📜 汗青書 25《退隱江湖》（遍遊神州）</div></div>
+            <div class="fork-item"><span class="cond-pill">3. 結緣上官螢（🚧未實裝）</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">退隱江湖</div></div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">4. 結緣虞小梅</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item">
+                  <span class="cond-pill cond-win">伙房：去崆峒</span>
+                  <div class="stem-h"></div>
+                  <div class="fork-col">
+                    <div class="fork-item"><span class="cond-pill">👉「可以」</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold whitespace-nowrap">📜 汗青書 64《賣國賊》</div></div>
+                    <div class="fork-item"><span class="cond-pill">👉「不行」</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold">📜 汗青書 65《崆峒掌派人》</div></div>
+                  </div>
+                </div>
+                <div class="fork-item">
+                  <span class="cond-pill">未去崆峒</span>
+                  <div class="stem-h"></div>
+                  <div class="fork-col">
+                    <div class="fork-item"><span class="cond-pill">道德 ≦ 40</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold whitespace-nowrap">📜 汗青書 26《山中老人》</div></div>
+                    <div class="fork-item"><span class="cond-pill cond-win">道德 ＞ 40</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold whitespace-nowrap">📜 汗青書 27《世外桃源》</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">5. 結緣郁竹</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill cond-win">鍛冶場：去崆峒</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold">📜 汗青書 65《崆峒掌派人》</div></div>
+                <div class="fork-item">
+                  <span class="cond-pill">未去崆峒</span>
+                  <div class="stem-h"></div>
+                  <div class="fork-col">
+                    <div class="fork-item"><span class="cond-pill">道德 ≦ 40</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold whitespace-nowrap">📜 汗青書 28《血河刀》</div></div>
+                    <div class="fork-item"><span class="cond-pill cond-win">道德 ＞ 40</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold">📜 汗青書 63《醜神仙》<br><span class="stat-tag">取代舊版 汗青書 29《再世龐統》（目前無法達成）</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fork-item"><span class="cond-pill">6. 結緣魏菊（🚧未實裝）</span><span class="arrow-h">→</span><div class="node-box shrink-0">結局30《山林隱逸》（目前無法達成）</div></div>
+            <div class="fork-item">
+              <span class="cond-pill cond-win">7. 結緣夏侯蘭</span>
+              <div class="stem-h"></div>
+              <div class="fork-col">
+                <div class="fork-item"><span class="cond-pill">道德 ＜ 60</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold">📜 汗青書 25《退隱江湖》（雪山隱居）</div></div>
+                <div class="fork-item"><span class="cond-pill cond-win">道德 ≧ 60</span><span class="arrow-h">→</span><div class="node-box node-flag shrink-0 font-semibold whitespace-nowrap">📜 汗青書 31《傳說之人》</div></div>
+              </div>
+            </div>
+            <div class="fork-item"><span class="cond-pill">8. 龍湘仍在唐門（三年之約）</span><span class="arrow-h">→</span><div class="node-box shrink-0"><div class="font-semibold">退隱江湖</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 某年後再也等不到她</div></div></div></div>
+            <div class="fork-item"><span class="cond-pill">9. 其他（單身／龍湘已離去）</span><span class="arrow-h">→</span><div class="node-box shrink-0 font-semibold whitespace-nowrap">退隱江湖</div></div>
+          </div>
+        </div>
+        <div class="sub-note">劇情差分：郁竹道德＞40 有 🚩笙活雙俠、晁和未死時對話不同；夏侯蘭線有 🚩樊嘯天拜師夏侯蘭＆加入唐門時對話不同（皆不影響結局）。</div>
+      </div>
+    </div>
+
+    <!-- Bottom Tip & Controls -->
+    <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-[var(--card-border)]">
+      <div id="tip-box" class="text-[13.5px] text-[var(--muted-foreground)] leading-snug"></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="prev-btn" onclick="moveStep(-1)" class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer">← 上一階段</button>
+        <button id="next-btn" onclick="moveStep(1)" class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer">下一階段 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tips = [
+      '💡 訪同伴每次心-7（需心＞20）；葉雲舟曾出戰必得《同舟劍譜》、郁竹銷毀圖紙開完竟劍；李富貴來訪走途徑 A，否則金烏已死＋戰術走途徑 B（貢獻+30）。',
+      '💡 四師兄跟小師妹都不在時，只有你和三師兄投票，最容易平票，要打贏唐陞才能照你的決定走。退隱線《告別唐門》可先存檔：結緣小梅到伙房，或結緣郁竹到鍛冶場，可開 64／65；心上人龍湘又有其他結緣時，到後山告白後打贏她可開趕海人。',
+      '💡 結局依 默鈴 → 雲裳 → 小梅 → 郁竹 → 夏侯蘭 → 龍湘 → 其他 的順序判定；去崆峒（64／65）與趕海人不判定《一心一意》，想同時拿就走不去崆峒的結局。結緣郁竹且道德＞40 在目前版本進醜神仙（取代舊版 29）。'
+    ];
+    let currentStep = 0;
+    const maxStep = tips.length - 1;
+
+    function setStep(idx) {
+      currentStep = Math.max(0, Math.min(maxStep, idx));
+      document.querySelectorAll('.stage-panel').forEach((el, i) => el.classList.toggle('hidden', i !== currentStep));
+      document.querySelectorAll('.step-btn').forEach((btn, i) => {
+        if (i === currentStep) {
+          btn.style.background = 'var(--primary)';
+          btn.style.color = 'var(--primary-foreground)';
+        } else {
+          btn.style.background = 'var(--card)';
+          btn.style.color = 'var(--foreground)';
+        }
+      });
+      document.getElementById('tip-box').textContent = tips[currentStep];
+      document.getElementById('prev-btn').disabled = currentStep === 0;
+      document.getElementById('next-btn').disabled = currentStep === maxStep;
+      try { history.replaceState(null, '', '#step=' + currentStep); } catch (_) {}
+    }
+
+    function moveStep(delta) { setStep(currentStep + delta); }
+
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => setStep(Number(btn.dataset.step)));
+    });
+
+    (function initStep() {
+      const m = (location.hash || '').match(/step=(\d+)/);
+      setStep(m ? Number(m[1]) : 0);
+    })();
+  </script>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        const ref = document.referrer ? decodeURIComponent(document.referrer) : '';
+        const backBooks = document.getElementById('lom-back-books');
+        if (backBooks && ref.includes('sys-07-')) backBooks.classList.remove('hidden');
+        const backTrain = document.getElementById('lom-back-train');
+        if (backTrain && ref.includes('sys-03-')) backTrain.classList.remove('hidden');
+      } catch (_) {}
+      const backEl = document.getElementById('lom-back-index');
+      if (!backEl) return;
+      try {
+        let backHash = '';
+        if (document.referrer && document.referrer.includes('index.html') && document.referrer.includes('#')) {
+          backHash = document.referrer.split('#')[1];
+        } else {
+          const raw = sessionStorage.getItem('lom_index_filter_v1') || localStorage.getItem('lom_index_filter_v1');
+          if (raw) {
+            const st = JSON.parse(raw) || {};
+            const p = new URLSearchParams();
+            if (st.view && st.view !== 'cards') p.set('view', st.view);
+            if (st.cat && st.cat !== 'all') p.set('cat', st.cat);
+            if (st.onlyTodo) p.set('todo', '1');
+            if (st.q) p.set('q', st.q);
+            backHash = p.toString();
+          }
+        }
+        const p = new URLSearchParams(backHash);
+        const sraw = sessionStorage.getItem('lom_index_scroll_v1') || localStorage.getItem('lom_index_scroll_v1');
+        if (sraw) {
+          const sc = JSON.parse(sraw) || {};
+          if (sc.y && sc.y > 0) p.set('y', String(Math.round(sc.y)));
+        }
+        const qs = p.toString();
+        if (qs) backEl.href = 'index.html#' + qs;
+      } catch (_) {}
+    })();
+    (function setupStickyBanners() {
+      const topbar = document.getElementById('lom-sticky-topbar');
+      const tabsEl = document.getElementById('tabs');
+      if (tabsEl) {
+        const banner = (tabsEl.parentElement && tabsEl.parentElement.classList.contains('lom-ui'))
+          ? tabsEl
+          : tabsEl.parentElement;
+        if (banner) banner.classList.add('lom-sticky-tabs');
+      }
+      function syncTopbarHeight() {
+        if (!topbar) return;
+        document.documentElement.style.setProperty('--lom-topbar-h', topbar.offsetHeight + 'px');
+      }
+      syncTopbarHeight();
+      window.addEventListener('resize', syncTopbarHeight);
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarHeight).observe(topbar);
+      }
+    })();
+    (function setupStageJump() {
+      let hlTimer = null;
+      let clearTimer = null;
+      function findSecCardByStageNum(root, stageNum) {
+        const numStr = String(stageNum).trim();
+        const re = new RegExp('階段' + numStr + '(?![0-9])');
+        const cards = root.querySelectorAll('.sec-card');
+        for (const card of cards) {
+          const badge = card.querySelector('.sec-badge');
+          if (!badge) continue;
+          const txt = (badge.textContent || '').replace(/[ 　]+/g, '');
+          if (re.test(txt)) return card;
+        }
+        return null;
+      }
+      window.jumpToStage = function(stageNum, triggerEl) {
+        const currentPanel = (triggerEl && triggerEl.closest('.stage-panel'))
+          || document.querySelector('.stage-panel:not(.hidden)')
+          || document;
+        let target = findSecCardByStageNum(currentPanel, stageNum);
+        if (!target) {
+          target = findSecCardByStageNum(document, stageNum);
+          if (target) {
+            const ownerPanel = target.closest('.stage-panel');
+            if (ownerPanel && ownerPanel.classList.contains('hidden') && typeof window.setStep === 'function') {
+              const panels = Array.from(document.querySelectorAll('.stage-panel'));
+              const idx = panels.indexOf(ownerPanel);
+              if (idx >= 0) window.setStep(idx);
+            }
+          }
+        }
+        if (!target) return;
+        const topbar = document.getElementById('lom-sticky-topbar');
+        const stickyTabs = document.querySelector('.lom-sticky-tabs');
+        const stickyBottom = stickyTabs
+          ? stickyTabs.getBoundingClientRect().bottom
+          : (topbar ? topbar.getBoundingClientRect().bottom : 0);
+        const viewTop = stickyBottom + 8;
+        const viewBottom = window.innerHeight - 8;
+        const rect = target.getBoundingClientRect();
+        const isFullyVisible = rect.top >= viewTop && rect.bottom <= viewBottom;
+        const isTallCardAligned = rect.height > (viewBottom - viewTop)
+          && rect.top >= viewTop && rect.top <= viewTop + 48;
+        const needScroll = !(isFullyVisible || isTallCardAligned);
+        if (needScroll) {
+          const targetY = Math.max(0, rect.top + window.scrollY - (stickyBottom + 16));
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.lom-stage-hl-c').forEach(el => el.classList.remove('lom-stage-hl-c'));
+        void target.offsetWidth;
+        clearTimeout(hlTimer);
+        clearTimeout(clearTimer);
+        const triggerHl = () => {
+          target.classList.add('lom-stage-hl-c');
+          clearTimer = setTimeout(() => target.classList.remove('lom-stage-hl-c'), 1850);
+        };
+        if (needScroll) {
+          hlTimer = setTimeout(triggerHl, 220);
+        } else {
+          triggerHl();
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-jump-stage]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        window.jumpToStage(btn.getAttribute('data-jump-stage'), btn);
+      });
+    })();
+  </script>
+  <script src="collection_db.js"></script>
+  <script src="progress_seed.js"></script>
+  <script src="collection_tracker.js"></script>
+  <script src="search_index.js"></script>
+  <script src="global_search.js"></script>
+</body>
+</html>

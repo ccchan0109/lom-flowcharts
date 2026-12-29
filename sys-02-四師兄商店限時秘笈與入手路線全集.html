@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四師兄限時商店＆道具補給全表（各期絕版防漏・好感折扣模擬・茶酒藥膳＆變賣品） — 活俠傳互動事件流程圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --background: #111214;
+      --foreground: #f3f4f6;
+      --card: #1b1d21;
+      --card-border: #2e3138;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body.standalone-page {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    #lom-sticky-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--background) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+    }
+    .lom-sticky-tabs {
+      position: sticky;
+      top: var(--lom-topbar-h, 48px);
+      z-index: 35;
+      background: color-mix(in srgb, var(--background) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem !important;
+      margin-top: -0.5rem;
+      box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      *::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--card) 55%, transparent);
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border));
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground));
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 42%, var(--card-border)) transparent;
+      }
+    }
+    /* 同子事件跨階段跳轉按鈕 & 候選 1 金黃底色＋徽章點亮彈跳 */
+    .sec-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sec-card > .sec-card-head {
+      margin: -0.85rem -1rem 0.7rem !important;
+      padding: 0.65rem 1rem 0.6rem !important;
+      border-radius: 0.8rem 0.8rem 0 0;
+      transition: background-color 0.2s ease;
+    }
+    .stage-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 52%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stage-jump-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 20%, var(--card));
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .stage-jump-btn:active {
+      transform: translateY(0);
+    }
+    .stage-jump-btn.stage-jump-sm {
+      padding: 1px 7px;
+      font-size: 12px;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    @keyframes lom-hl-amber-card {
+      0% {
+        background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+        border-color: var(--warning);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+      }
+      70% {
+        background-color: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 75%, var(--card-border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 16%, transparent);
+      }
+      100% {
+        background-color: color-mix(in srgb, var(--card) 58%, transparent);
+        border-color: var(--card-border);
+        box-shadow: none;
+      }
+    }
+    @keyframes lom-hl-amber-head {
+      0%, 100% { background-color: transparent; }
+      18%, 68% { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
+    }
+    @keyframes lom-hl-amber-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      22% {
+        transform: scale(1.1);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+      65% {
+        transform: scale(1.04);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+    }
+    .lom-stage-hl-c {
+      animation: lom-hl-amber-card 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head {
+      animation: lom-hl-amber-head 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head > .sec-badge {
+      animation: lom-hl-amber-badge 1.65s ease forwards;
+    }
+
+
+    .lom-ui {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: 14.2px;
+      line-height: 1.48;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    .shop-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.7rem;
+      padding: 0.75rem 0.95rem;
+    }
+    .shop-period {
+      border-left: 3.5px solid var(--primary);
+    }
+    .shop-period.urgent {
+      border-left-color: var(--error);
+      background: color-mix(in srgb, var(--error) 5%, var(--card));
+    }
+    .shop-period.warn {
+      border-left-color: var(--warning);
+      background: color-mix(in srgb, var(--warning) 4%, var(--card));
+    }
+    .shop-period.good {
+      border-left-color: var(--success);
+      background: color-mix(in srgb, var(--success) 4%, var(--card));
+    }
+    .price-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1px 7px; border-radius: 9999px; font-size: 12.4px; font-weight: 600;
+      background: color-mix(in srgb, var(--warning) 14%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--card-border));
+      color: var(--warning);
+    }
+    .tag-mini {
+      display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 12px; font-weight: 600;
+      background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+      border: 1px solid var(--card-border); color: var(--muted-foreground);
+    }
+    .lom-portal-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3.5px 11px; border-radius: 9999px; font-size: 13px; font-weight: 600;
+      border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 13%, var(--card));
+      color: var(--primary); text-decoration: none; white-space: nowrap; transition: all 0.14s ease;
+    }
+    .lom-portal-btn:hover { background: var(--primary); color: var(--primary-foreground); }
+    .shop-table th {
+      text-align: left; font-size: 12.5px; font-weight: 700; color: var(--muted-foreground);
+      padding: 6px 8px; border-bottom: 1px solid var(--card-border);
+    }
+    .shop-table td {
+      padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--card-border) 60%, transparent);
+      font-size: 13.5px; vertical-align: middle;
+    }
+    .shop-table tr:last-child td { border-bottom: none; }
+  
+  </style>
+  <script>
+    try { if (localStorage.getItem('lom_theme_v1') === 'light') document.documentElement.classList.add('light'); } catch (_) {}
+    function toggleLomTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('lom_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
+    }
+  </script>
+</head>
+<body class="standalone-page antialiased m-0 p-0">
+  <!-- Sticky Top Breadcrumb & Theme Bar -->
+  <div id="lom-sticky-topbar" class="px-4 md:px-7 py-2">
+    <div class="max-w-[96vw] xl:max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-[13px] text-[var(--muted-foreground)] flex-wrap flex-1 min-w-0">
+        <a id="lom-back-index" href="index.html" class="hover:underline text-[var(--primary)] font-semibold shrink-0">← 返回互動流程圖總覽</a>
+        <a id="lom-back-books" href="sys-07-全武學秘笈與技能互動圖鑑.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📖 ← 返回武學秘笈圖鑑</a>
+        <a id="lom-back-train" href="sys-03-養成指令收益與隨機事件速查圖.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📅 ← 返回養成指令圖鑑</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-lom-open-search title="全域全文搜尋 (Ctrl+K)" aria-label="全域全文搜尋 (Ctrl+K)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🔍
+        </button>
+        <button onclick="toggleLomTheme()" title="切換深色／淺色主題" aria-label="切換深色／淺色主題" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🌗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[96vw] xl:max-w-7xl mx-auto px-4 md:px-7 pt-4 pb-7 space-y-4">
+    <!-- Standalone Header -->
+    <div class="pb-3.5 border-b border-[var(--card-border)] space-y-1.5">
+      <h1 class="text-xl md:text-2xl font-bold tracking-tight">四師兄限時商店＆道具補給全表</h1>
+      <div class="text-[14.5px] font-medium leading-snug" style="color:color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));">各期絕版防漏・好感折扣模擬・茶酒藥膳＆變賣品</div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <span class="text-[13.5px] font-medium text-[var(--muted-foreground)] mr-1.5">🕒 系統速查（四師兄商店各期下架表＆全武學秘笈總覽）</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">系統速查</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">四師兄商店</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">限時秘笈</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">武功秘笈</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">十八種奇兵鍛法雜記</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">同舟劍譜</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">龍淵七絕</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">生死簿</span>
+      </div>
+    </div>
+
+    <!-- Flowchart Card Wrapper -->
+    <div class="p-4 md:p-6 rounded-xl border border-[var(--card-border)] bg-[var(--background)] shadow-sm">
+<div class="lom-ui py-2 space-y-3">
+    <!-- Top Tabs & Portal to sys-07 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-1.5 flex-wrap" id="tabs">
+        <button data-step="0" class="step-btn px-3 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer">① 💰 各期限時秘笈絕版防漏表＆折扣試算</button>
+        <button data-step="1" class="step-btn px-3 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer">② 🍵 常駐茶酒乾糧・快報＆高價變賣道具表</button>
+      </div>
+      <a href="sys-07-全武學秘笈與技能互動圖鑑.html" class="lom-portal-btn">📖 前往 97 本秘笈互動檢索庫 →</a>
+    </div>
+
+    <!-- Discount Simulator Bar (Shared across both tabs!) -->
+    <div class="shop-card flex flex-wrap items-center justify-between gap-3 py-2.5 px-3.5">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="font-bold text-[13.5px]">🧮 唐惟元好感折扣模擬：</span>
+        <input id="favor-slider" type="range" min="0" max="100" step="5" value="0" class="w-36 accent-[var(--primary)] cursor-pointer" />
+        <span id="favor-label" class="px-2 py-0.5 rounded-md text-[12.8px] font-bold bg-[color-mix(in_srgb,var(--primary)_15%,var(--card))] text-[var(--primary)] border border-[color-mix(in_srgb,var(--primary)_45%,var(--card-border))]">好感 0（原價 100%）</span>
+        <label class="inline-flex items-center gap-1.5 text-[12.8px] cursor-pointer select-none ml-1">
+          <input id="half-event-chk" type="checkbox" class="accent-[var(--success)] cursor-pointer" />
+          <span class="font-semibold text-[var(--success)]">3年8月上「感恩酬賓大回饋」一律半價</span>
+        </label>
+      </div>
+      <div class="text-[12.5px] text-[var(--muted-foreground)]">
+        💡 <b>分批買省錢術</b>：每次離開商店累計買賣每滿 <b>1000 兩</b> 好感+1，每湊滿千先退店重進越買越便宜！
+      </div>
+    </div>
+
+    <!-- Stage 0: 5大入口 + 8大限時秘笈檔期防漏時間軸 -->
+    <div id="stage-0" class="stage-panel space-y-3">
+      <!-- 5大入口 -->
+      <div class="shop-card space-y-1.5">
+        <div class="font-bold text-[14px]">🚪 四師兄商店 5 大開啟管道（每月上旬換貨補滿，已持有秘笈不再重複上架）</div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-2 text-[13px] pt-0.5">
+          <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]"><b>① 男弟子房閒聊</b><div class="text-[12px] text-[var(--muted-foreground)]">選「買賣物品」（四師兄遠行期間不在）</div></div>
+          <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]"><b>② 崆峒無色市集</b><div class="text-[12px] text-[var(--muted-foreground)]">逛街機率巧遇（好感≧20易遇，心相+100）</div></div>
+          <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]"><b>③ 青城留學10月上</b><div class="text-[12px] text-[var(--muted-foreground)]">好感≧30觸發《四師兄訪青城》選「買」</div></div>
+          <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]"><b>④ 江陵圍城備戰</b><div class="text-[12px] text-[var(--muted-foreground)]">自由行動直接選「四師兄(商店)」</div></div>
+          <div class="p-2 rounded-lg border border-[color-mix(in_srgb,var(--success)_50%,var(--card-border))] bg-[color-mix(in_srgb,var(--success)_8%,var(--background))]"><b>⑤ 3年8月上遠遊經商</b><div class="text-[12px] text-[var(--success)]">提難辦要求🎲＜70感恩酬賓<b>全場半價</b>！</div></div>
+        </div>
+      </div>
+
+      <!-- 開局即上架：每月常駐雙書＆長駐三醫典 -->
+      <div class="shop-card flex flex-wrap items-center justify-between gap-2 py-2.5 px-3.5 text-[13.3px]" style="border-left: 3.5px solid var(--muted-foreground);">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span><b>📌 開局即有（每月常駐）：</b>📖《孫子兵法》<span class="price-pill" data-base="2000">$2000</span> ・ 📖《戰神語錄》<span class="price-pill" data-base="1500">$1500</span></span>
+          <span><b>🌿 開局即有（1年4月～4年3月長駐三醫書）：</b>📖《溫陽活血符》・📖《備急千金要方》・📖《傷寒雜病論》 <span class="price-pill" data-base="1200">各 $1200</span></span>
+        </div>
+      </div>
+
+      <!-- 限時秘笈時間軸（點擊任何書名自動開啟 sys-07 詳情！） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="shop-card shop-period urgent space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[14px] text-[var(--error)]">🚨 第一年 4 月 ～ 第二年 2 月（留學前絕版！）</span>
+            <span class="tag-mini">共 5 本</span>
+          </div>
+          <div class="text-[12.5px] text-[var(--muted-foreground)]">2 年 3 月留學分流後全面下架！前兩本為四師兄商店唯一取得管道：</div>
+          <div class="space-y-1 pt-0.5 text-[13.5px]">
+            <div class="flex items-center justify-between gap-2"><span>📖《八荒奪路逃》 <span class="tag-mini text-[var(--error)]">商店獨賣</span></span><span class="price-pill" data-base="900">$900</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《龜息功》 <span class="tag-mini text-[var(--error)]">商店獨賣</span></span><span class="price-pill" data-base="900">$900</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《羅漢拳譜》 <span class="text-[12px] text-[var(--muted-foreground)]">（亦可鬧市福韞贈）</span></span><span class="price-pill" data-base="1000">$1000</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《江湖鬼蜮錄》 <span class="text-[12px] text-[var(--muted-foreground)]">（亦可千面人／行商被偷2次）</span></span><span class="price-pill" data-base="900">$900</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《阿摩搪牆拳》 <span class="text-[12px] text-[var(--muted-foreground)]">（亦可富貴贈／賀壽勝乞丐）</span></span><span class="price-pill" data-base="800">$800</span></div>
+          </div>
+        </div>
+
+        <div class="shop-card shop-period warn space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[14px] text-[var(--warning)]">⚡ 第二年 1 月／3 月 ～ 第二年 7 月（留學期絕版！）</span>
+            <span class="tag-mini">2 + 5 本</span>
+          </div>
+          <div class="text-[12.5px] text-[var(--muted-foreground)]">江陵圍城前下架！留學崆峒可去無色市集找四師兄補買：</div>
+          <div class="space-y-1 pt-0.5 text-[13.5px]">
+            <div class="flex items-center justify-between gap-2"><span>📖《點蒼劍譜》 <span class="tag-mini">2年1～7月｜同舟前置</span></span><span class="price-pill" data-base="3000">$3000</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《逍遙遊腿法》 <span class="tag-mini">2年1～7月｜疾如風</span></span><span class="price-pill" data-base="1800">$1800</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《金剛腿》 <span class="text-[12px] text-[var(--muted-foreground)]">（2年3～7月｜福韞亦可贈）</span></span><span class="price-pill" data-base="2000">$2000</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《龍吟功》 <span class="text-[12px] text-[var(--muted-foreground)]">（2年3～7月｜1年破廟幫公子）</span></span><span class="price-pill" data-base="1500">$1500</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《全真劍法》 <span class="text-[12px] text-[var(--muted-foreground)]">（2年3～7月｜道學LV2）</span></span><span class="price-pill" data-base="1200">$1200</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《南宮風流扇》 <span class="price-pill" data-base="800">$800</span> ｜ 📖《蛇形拳》 <span class="price-pill" data-base="700">$700</span></span></div>
+          </div>
+        </div>
+
+        <div class="shop-card shop-period space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[14px] text-[var(--primary)]">🔥 第二年 10 月 ～ 第三年 3 月（圍城＆返唐黃金檔）</span>
+            <span class="tag-mini">9 + 1 本</span>
+          </div>
+          <div class="text-[12.5px] text-[var(--muted-foreground)]">未去崆峒也能在此補齊崆峒三門基礎功與《金鐘罩》《南宮心法》：</div>
+          <div class="space-y-1 pt-0.5 text-[13.5px]">
+            <div class="flex items-center justify-between gap-2"><span>📖《金鐘罩》 <span class="tag-mini">不壞金身・佛學</span></span><span class="price-pill" data-base="3500">$3500</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《南宮心法》 <span class="tag-mini">護心訣鎖血・救大師兄</span></span><span class="price-pill" data-base="2500">$2500</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《無影爪》 <span class="price-pill" data-base="1500">$1500</span> ｜ 📖《飛天腳》・📖《鐵臂神拳》 <span class="price-pill" data-base="1200">$1200</span></span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《翻浪刀法》・📖《白猿通臂拳》</span><span class="price-pill" data-base="1000">$1000</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《江湖鬼蜮錄．續》・📖《楊家練兵操》</span><span class="price-pill" data-base="900">$900</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《太祖長拳》 <span class="tag-mini">2年10月～3年9月</span></span><span class="price-pill" data-base="1200">$1200</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《唐門藥典》 <span class="tag-mini text-[var(--primary)]">2年11月起上架～4年3月</span></span><span class="price-pill" data-base="1200">$1200</span></div>
+          </div>
+        </div>
+
+        <div class="shop-card shop-period good space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[14px] text-[var(--success)]">🌟 第三年 4 月 ～ 第四年 3 月（終盤 7 大名書檔）</span>
+            <span class="tag-mini">共 7 本</span>
+          </div>
+          <div class="text-[12.5px] text-[var(--muted-foreground)]">推薦等 3 年 8 月上骰出「感恩酬賓半價」一口氣掃空高價神書：</div>
+          <div class="space-y-1 pt-0.5 text-[13.5px]">
+            <div class="flex items-center justify-between gap-2"><span>📖《流星劍譜》 <span class="tag-mini text-[var(--success)]">首回4倍傷神技</span></span><span class="price-pill" data-base="3500">$3500</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《五毒秘錄》 <span class="tag-mini">毒功・醫術LV1</span></span><span class="price-pill" data-base="3000">$3000</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《歷戰血書》・📖《君子論劍》 <span class="tag-mini">商店獨賣</span></span><span class="price-pill" data-base="2500">$2500</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《雲霄雷霆霹靂刀》・📖《斬天黑翼雙龍劍》</span><span class="price-pill" data-base="2000">$2000</span></div>
+            <div class="flex items-center justify-between gap-2"><span>📖《巫山洞府九寶圖》 <span class="tag-mini">商店獨賣</span></span><span class="price-pill" data-base="1500">$1500</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 1: 茶酒乾糧色紙快報 & 高價變賣道具表 -->
+    <div id="stage-1" class="stage-panel hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-7 shop-card overflow-x-auto">
+          <div class="font-bold text-[14px] mb-2">🍵 四師兄每月常駐補給品（買茶酒食物可當場吃，或男弟子房休息飲食／摺紙；回賣 4 折）</div>
+          <table class="shop-table w-full">
+            <thead>
+              <tr>
+                <th>商品名稱</th>
+                <th>折後買價</th>
+                <th>月產</th>
+                <th>食用／使用效果與關鍵用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><b>蘇合香酒</b></td><td><span class="price-pill" data-base="700">$700</span></td><td>3</td><td>心相+60、<b>內力+1</b>（有錢必喝永久加內力！）</td></tr>
+              <tr><td><b>峨嵋雪芽</b></td><td><span class="price-pill" data-base="500">$500</span></td><td>5</td><td>心相+60、<b>修養+2</b>（控修養／衝君子風神茶）</td></tr>
+              <tr><td><b>納溪梅嶺 / 蒙頂露芽</b></td><td><span class="price-pill" data-base="300">$300</span></td><td>各3</td><td>心相+60、<b>修養+1</b></td></tr>
+              <tr><td><b>燒刀子</b></td><td><span class="price-pill" data-base="200">$200</span></td><td>3</td><td>心相+60、<b>修養-1</b>（控惡棍／降修養用）</td></tr>
+              <tr><td><b>黃酒</b></td><td><span class="price-pill" data-base="150">$150</span></td><td>15</td><td>修練 📖《醉拳》與 📖《酩酊玄劍掌》（共需 <b>80 罐</b>，務必提早囤！）</td></tr>
+              <tr><td><b>色紙</b></td><td><span class="price-pill" data-base="50">$50</span></td><td>5</td><td>休息「摺紙」：心上人唐默鈴<b>心相+70</b>（最高CP值回心相）；否則變心+2</td></tr>
+              <tr><td><b>甘蔗 / 肉乾</b></td><td><span class="price-pill" data-base="50">$50</span> / <span class="price-pill" data-base="100">$100</span></td><td>10/5</td><td>心相+50（平價無副作用回心相口糧）</td></tr>
+              <tr><td><b>肉餡饅頭</b></td><td><span class="price-pill" data-base="150">$150</span></td><td>5</td><td>心相+60、向心-1</td></tr>
+              <tr><td><b>當月《江湖快報》</b></td><td><span class="price-pill" data-base="1000">$1000</span></td><td>1</td><td>1年4月～3年12月每月一期（不可回賣，湊四師兄滿千好感好用）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-5 shop-card space-y-2">
+          <div class="font-bold text-[14px]">💎 必知高價變賣品＆特殊劇情藥膳</div>
+          <div class="space-y-1.5 text-[13.2px]">
+            <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">
+              <b>📿 金念珠（賣價 8000 兩！）</b><br>
+              <span class="text-[12.2px] text-[var(--muted-foreground)]">雲裳結緣《谷底生活》第5天拾獲🎲≧50取得；留著敗給上官隼可觸發 📜 汗青書 49《喪家之犬》，缺錢可賣四師兄暴富。</span>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">
+              <b>🥈 龍湘的碎銀（賣價 5000 兩！）</b><br>
+              <span class="text-[12.2px] text-[var(--muted-foreground)]">1年9月《龍湘遭竊》事件取得，需手動到四師兄商店賣掉換現 5000 兩。</span>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">
+              <b>💊 龍象豹力子丹（賣價 2000 兩）</b><br>
+              <span class="text-[12.2px] text-[var(--muted-foreground)]">夏侯蘭線《雪山之約》放生第三香骰 30～59 獲得（純換錢道具）。</span>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">
+              <b>🍱 劇情永久加圍藥膳</b><br>
+              <span class="text-[12.2px] text-[var(--muted-foreground)]">• <b>降真香</b>（青城導覽敲詐碧波子）：體+1・內+2・修+2・抗毒麻-1・心+40<br>• <b>中藥蜜餞</b>（唐芳歸來全找回自留）：體+1・抗毒+1・抗麻+1・心+80<br>• <b>豆沙包</b>（青城醒轉沒接住飯盒）：體+1・內-1・抗毒麻+1・心+100(雲裳)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Controls -->
+    <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-[var(--card-border)]">
+      <div id="tip-box" class="text-[13.5px] text-[var(--muted-foreground)] leading-snug"></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="prev-btn" onclick="moveStep(-1)" class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer">← 上一階段</button>
+        <button id="next-btn" onclick="moveStep(1)" class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer">下一階段 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tips = [
+      '💡 點擊頁面上任何 📖《秘笈名稱》皆可直接開啟《全 97 本武學秘笈圖鑑》查看 LV1～10 數值與前置學派樹！',
+      '💡 想練《酩酊玄劍掌》共需消耗 80 罐黃酒（每月限購15罐），建議從第二年起每次逛四師兄商店都順手掃光黃酒與蘇合香酒！'
+    ];
+    let currentStep = 0;
+    const maxStep = tips.length - 1;
+
+    function updatePrices() {
+      const favor = Number(document.getElementById('favor-slider').value || 0);
+      const forceHalf = document.getElementById('half-event-chk').checked;
+      const ratio = forceHalf ? 0.5 : (1 - favor / 200);
+      const pct = Math.round(ratio * 1000) / 10;
+      document.getElementById('favor-label').textContent = forceHalf
+        ? '感恩酬賓（全場 50%）'
+        : `好感 ${favor}（折後 ${pct}%）`;
+      document.querySelectorAll('.price-pill[data-base]').forEach(el => {
+        const base = Number(el.getAttribute('data-base'));
+        const cur = Math.round(base * ratio);
+        el.textContent = cur === base ? `$${base}` : `$${cur} (原$${base})`;
+      });
+    }
+
+    function setStep(idx) {
+      currentStep = Math.max(0, Math.min(maxStep, idx));
+      document.querySelectorAll('.stage-panel').forEach((el, i) => el.classList.toggle('hidden', i !== currentStep));
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const active = Number(btn.dataset.step) === currentStep;
+        btn.style.background = active ? 'var(--primary)' : 'var(--card)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+      });
+      document.getElementById('tip-box').textContent = tips[currentStep];
+      document.getElementById('prev-btn').disabled = currentStep === 0;
+      document.getElementById('next-btn').disabled = currentStep === maxStep;
+    }
+    function moveStep(d) { setStep(currentStep + d); }
+    document.querySelectorAll('.step-btn').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.step))));
+    document.getElementById('favor-slider').addEventListener('input', updatePrices);
+    document.getElementById('half-event-chk').addEventListener('change', updatePrices);
+    setStep(0);
+    updatePrices();
+  </script>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        const ref = document.referrer ? decodeURIComponent(document.referrer) : '';
+        const backBooks = document.getElementById('lom-back-books');
+        if (backBooks && ref.includes('sys-07-')) backBooks.classList.remove('hidden');
+        const backTrain = document.getElementById('lom-back-train');
+        if (backTrain && ref.includes('sys-03-')) backTrain.classList.remove('hidden');
+      } catch (_) {}
+      const backEl = document.getElementById('lom-back-index');
+      if (!backEl) return;
+      try {
+        let backHash = '';
+        if (document.referrer && document.referrer.includes('index.html') && document.referrer.includes('#')) {
+          backHash = document.referrer.split('#')[1];
+        } else {
+          const raw = sessionStorage.getItem('lom_index_filter_v1') || localStorage.getItem('lom_index_filter_v1');
+          if (raw) {
+            const st = JSON.parse(raw) || {};
+            const p = new URLSearchParams();
+            if (st.view && st.view !== 'cards') p.set('view', st.view);
+            if (st.cat && st.cat !== 'all') p.set('cat', st.cat);
+            if (st.onlyTodo) p.set('todo', '1');
+            if (st.q) p.set('q', st.q);
+            backHash = p.toString();
+          }
+        }
+        const p = new URLSearchParams(backHash);
+        const sraw = sessionStorage.getItem('lom_index_scroll_v1') || localStorage.getItem('lom_index_scroll_v1');
+        if (sraw) {
+          const sc = JSON.parse(sraw) || {};
+          if (sc.y && sc.y > 0) p.set('y', String(Math.round(sc.y)));
+        }
+        const qs = p.toString();
+        if (qs) backEl.href = 'index.html#' + qs;
+      } catch (_) {}
+    })();
+    (function setupStickyBanners() {
+      const topbar = document.getElementById('lom-sticky-topbar');
+      const tabsEl = document.getElementById('tabs');
+      if (tabsEl) {
+        const banner = (tabsEl.parentElement && tabsEl.parentElement.classList.contains('lom-ui'))
+          ? tabsEl
+          : tabsEl.parentElement;
+        if (banner) banner.classList.add('lom-sticky-tabs');
+      }
+      function syncTopbarHeight() {
+        if (!topbar) return;
+        document.documentElement.style.setProperty('--lom-topbar-h', topbar.offsetHeight + 'px');
+      }
+      syncTopbarHeight();
+      window.addEventListener('resize', syncTopbarHeight);
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarHeight).observe(topbar);
+      }
+    })();
+    (function setupStageJump() {
+      let hlTimer = null;
+      let clearTimer = null;
+      function findSecCardByStageNum(root, stageNum) {
+        const numStr = String(stageNum).trim();
+        const re = new RegExp('階段' + numStr + '(?![0-9])');
+        const cards = root.querySelectorAll('.sec-card');
+        for (const card of cards) {
+          const badge = card.querySelector('.sec-badge');
+          if (!badge) continue;
+          const txt = (badge.textContent || '').replace(/[ 　]+/g, '');
+          if (re.test(txt)) return card;
+        }
+        return null;
+      }
+      window.jumpToStage = function(stageNum, triggerEl) {
+        const currentPanel = (triggerEl && triggerEl.closest('.stage-panel'))
+          || document.querySelector('.stage-panel:not(.hidden)')
+          || document;
+        let target = findSecCardByStageNum(currentPanel, stageNum);
+        if (!target) {
+          target = findSecCardByStageNum(document, stageNum);
+          if (target) {
+            const ownerPanel = target.closest('.stage-panel');
+            if (ownerPanel && ownerPanel.classList.contains('hidden') && typeof window.setStep === 'function') {
+              const panels = Array.from(document.querySelectorAll('.stage-panel'));
+              const idx = panels.indexOf(ownerPanel);
+              if (idx >= 0) window.setStep(idx);
+            }
+          }
+        }
+        if (!target) return;
+        const topbar = document.getElementById('lom-sticky-topbar');
+        const stickyTabs = document.querySelector('.lom-sticky-tabs');
+        const stickyBottom = stickyTabs
+          ? stickyTabs.getBoundingClientRect().bottom
+          : (topbar ? topbar.getBoundingClientRect().bottom : 0);
+        const viewTop = stickyBottom + 8;
+        const viewBottom = window.innerHeight - 8;
+        const rect = target.getBoundingClientRect();
+        const isFullyVisible = rect.top >= viewTop && rect.bottom <= viewBottom;
+        const isTallCardAligned = rect.height > (viewBottom - viewTop)
+          && rect.top >= viewTop && rect.top <= viewTop + 48;
+        const needScroll = !(isFullyVisible || isTallCardAligned);
+        if (needScroll) {
+          const targetY = Math.max(0, rect.top + window.scrollY - (stickyBottom + 16));
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.lom-stage-hl-c').forEach(el => el.classList.remove('lom-stage-hl-c'));
+        void target.offsetWidth;
+        clearTimeout(hlTimer);
+        clearTimeout(clearTimer);
+        const triggerHl = () => {
+          target.classList.add('lom-stage-hl-c');
+          clearTimer = setTimeout(() => target.classList.remove('lom-stage-hl-c'), 1850);
+        };
+        if (needScroll) {
+          hlTimer = setTimeout(triggerHl, 220);
+        } else {
+          triggerHl();
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-jump-stage]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        window.jumpToStage(btn.getAttribute('data-jump-stage'), btn);
+      });
+    })();
+  </script>
+  <script src="collection_db.js"></script>
+  <script src="progress_seed.js"></script>
+  <script src="collection_tracker.js"></script>
+  <script src="search_index.js"></script>
+  <script src="global_search.js"></script>
+</body>
+</html>

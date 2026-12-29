@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>崆峒留學・四門路線導覽（飛天／奪魄／鐵拳／玄功專屬・共通主線・跨門防撞車總圖） — 活俠傳互動事件流程圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --background: #111214;
+      --foreground: #f3f4f6;
+      --card: #1b1d21;
+      --card-border: #2e3138;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body.standalone-page {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    #lom-sticky-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--background) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+    }
+    .lom-sticky-tabs {
+      position: sticky;
+      top: var(--lom-topbar-h, 48px);
+      z-index: 35;
+      background: color-mix(in srgb, var(--background) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem !important;
+      margin-top: -0.5rem;
+      box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      *::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--card) 55%, transparent);
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border));
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground));
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 42%, var(--card-border)) transparent;
+      }
+    }
+    /* 同子事件跨階段跳轉按鈕 & 候選 1 金黃底色＋徽章點亮彈跳 */
+    .sec-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sec-card > .sec-card-head {
+      margin: -0.85rem -1rem 0.7rem !important;
+      padding: 0.65rem 1rem 0.6rem !important;
+      border-radius: 0.8rem 0.8rem 0 0;
+      transition: background-color 0.2s ease;
+    }
+    .stage-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 52%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stage-jump-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 20%, var(--card));
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .stage-jump-btn:active {
+      transform: translateY(0);
+    }
+    .stage-jump-btn.stage-jump-sm {
+      padding: 1px 7px;
+      font-size: 12px;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    @keyframes lom-hl-amber-card {
+      0% {
+        background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+        border-color: var(--warning);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+      }
+      70% {
+        background-color: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 75%, var(--card-border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 16%, transparent);
+      }
+      100% {
+        background-color: color-mix(in srgb, var(--card) 58%, transparent);
+        border-color: var(--card-border);
+        box-shadow: none;
+      }
+    }
+    @keyframes lom-hl-amber-head {
+      0%, 100% { background-color: transparent; }
+      18%, 68% { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
+    }
+    @keyframes lom-hl-amber-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      22% {
+        transform: scale(1.1);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+      65% {
+        transform: scale(1.04);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+    }
+    .lom-stage-hl-c {
+      animation: lom-hl-amber-card 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head {
+      animation: lom-hl-amber-head 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head > .sec-badge {
+      animation: lom-hl-amber-badge 1.65s ease forwards;
+    }
+
+
+    .lom-ui {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.48;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kt-period-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+      position: relative;
+    }
+    @media (max-width: 640px) {
+      .kt-period-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    .kt-time-col {
+      position: relative;
+      padding-top: 4px;
+      padding-right: 8px;
+      border-right: 2px solid color-mix(in srgb, var(--primary) 42%, var(--card-border));
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .kt-time-col {
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        text-align: left;
+        padding-bottom: 4px;
+      }
+    }
+    .kt-time-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 12.6px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--primary) 16%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--card-border));
+      color: var(--primary);
+    }
+    .kt-tracks-col {
+      padding-bottom: 10px;
+    }
+    .kt-track {
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      transition: opacity 0.16s ease, border-color 0.16s ease;
+    }
+    .kt-track-excl {
+      border-left: 3.5px solid var(--success);
+      background: color-mix(in srgb, var(--success) 5%, var(--card));
+    }
+    .kt-track-common {
+      border-left: 3.5px solid color-mix(in srgb, var(--muted-foreground) 65%, var(--card-border));
+    }
+    .kt-track-cross {
+      border-left: 3.5px solid var(--warning);
+      background: color-mix(in srgb, var(--warning) 4%, var(--card));
+    }
+    .kt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1.5px 8px;
+      border-radius: 6px;
+      font-size: 12.2px;
+      font-weight: 700;
+    }
+    .kt-badge-excl {
+      background: color-mix(in srgb, var(--success) 15%, var(--card));
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 48%, var(--card-border));
+    }
+    .kt-badge-common {
+      background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+      color: var(--muted-foreground);
+      border: 1px solid var(--card-border);
+    }
+    .kt-badge-cross {
+      background: color-mix(in srgb, var(--warning) 15%, var(--card));
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 48%, var(--card-border));
+    }
+    .kt-badge-trap {
+      background: color-mix(in srgb, var(--error) 15%, var(--card));
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 52%, var(--card-border));
+    }
+    .kt-portal {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 8px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .kt-portal:hover {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .kt-filter-btn {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12.4px;
+      font-weight: 600;
+      border: 1px solid var(--card-border);
+      background: var(--background, var(--card));
+      color: var(--foreground);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .kt-filter-btn:hover {
+      border-color: var(--primary);
+    }
+    .kt-filter-active {
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important;
+    }
+    .kt-dimmed {
+      opacity: 0.34;
+    }
+    .kt-flow-scroll {
+      overflow-x: auto;
+      padding: 3px 2px;
+    }
+    .lom-mini-row {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+    }
+    .node-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.52rem;
+      padding: 0.34rem 0.62rem;
+      line-height: 1.44;
+      max-width: 310px;
+      font-size: 13.2px;
+      font-weight: 450;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: border-color 0.14s ease;
+    }
+    .node-box.wide { max-width: 410px; }
+    .fork-col .node-box {
+      max-width: 295px;
+    }
+    .fork-col .fork-col .node-box {
+      max-width: 255px;
+    }
+    .node-box:hover {
+      border-color: var(--primary);
+    }
+    .node-badend {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 11%, var(--card));
+    }
+    .node-flag {
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--success) 11%, var(--card));
+    }
+    .node-dice {
+      border-color: var(--warning);
+      background: color-mix(in srgb, var(--warning) 11%, var(--card));
+    }
+    .node-battle {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+    }
+    .stem-h {
+      width: 10px;
+      height: 1.5px;
+      background: var(--card-border);
+      flex-shrink: 0;
+    }
+    .arrow-h {
+      color: var(--muted-foreground);
+      padding: 0 3px;
+      user-select: none;
+      flex-shrink: 0;
+      line-height: 1;
+      font-size: 14px;
+    }
+    .fork-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative; flex-shrink: 0; }
+    .fork-item {
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-left: 14px;
+    }
+    .fork-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 14px;
+      border-top: 1.5px solid var(--card-border);
+    }
+    .fork-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -3px;
+      bottom: -3px;
+      border-left: 1.5px solid var(--card-border);
+    }
+    .fork-item:first-child::after {
+      top: 50%;
+      bottom: -3px;
+    }
+    .fork-item:last-child::after {
+      top: -3px;
+      bottom: 50%;
+    }
+    .fork-item:only-child::after {
+      display: none;
+    }
+    .merge-item {
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 100%;
+    }
+    .merge-item > .cond-pill {
+      margin-right: 6px;
+    }
+    .merge-item > .node-box {
+      flex: 1 0 auto !important;
+    }
+    .merge-item::before {
+      content: '';
+      order: 99;
+      flex: 1 0 14px;
+      min-width: 14px;
+      height: 1.5px;
+      background: var(--card-border);
+    }
+    .merge-item::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -3px;
+      bottom: -3px;
+      border-left: 1.5px solid var(--card-border);
+    }
+    .fork-item:first-child > .merge-item::after {
+      top: 50%;
+      bottom: -3px;
+    }
+    .fork-item:last-child > .merge-item::after {
+      top: -3px;
+      bottom: 50%;
+    }
+    .cond-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      font-size: 12.2px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cond-dice {
+      border-color: color-mix(in srgb, var(--warning) 55%, var(--card-border));
+      color: var(--warning);
+    }
+    .cond-win {
+      border-color: color-mix(in srgb, var(--success) 55%, var(--card-border));
+      color: var(--success);
+    }
+    .cond-lose {
+      border-color: color-mix(in srgb, var(--error) 55%, var(--card-border));
+      color: var(--error);
+    }
+    .stat-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar { width: 6px; height: 6px; }
+      *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+      *::-webkit-scrollbar-track { background: color-mix(in srgb, var(--card) 55%, transparent); border-radius: 9999px; }
+      *::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border)); border-radius: 9999px; }
+      *::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground)); }
+    }
+  
+  </style>
+  <script>
+    try { if (localStorage.getItem('lom_theme_v1') === 'light') document.documentElement.classList.add('light'); } catch (_) {}
+    function toggleLomTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('lom_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
+    }
+  </script>
+</head>
+<body class="standalone-page antialiased m-0 p-0">
+  <!-- Sticky Top Breadcrumb & Theme Bar -->
+  <div id="lom-sticky-topbar" class="px-4 md:px-7 py-2">
+    <div class="max-w-[96vw] xl:max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-[13px] text-[var(--muted-foreground)] flex-wrap flex-1 min-w-0">
+        <a id="lom-back-index" href="index.html" class="hover:underline text-[var(--primary)] font-semibold shrink-0">← 返回互動流程圖總覽</a>
+        <a id="lom-back-books" href="sys-07-全武學秘笈與技能互動圖鑑.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📖 ← 返回武學秘笈圖鑑</a>
+        <a id="lom-back-train" href="sys-03-養成指令收益與隨機事件速查圖.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📅 ← 返回養成指令圖鑑</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-lom-open-search title="全域全文搜尋 (Ctrl+K)" aria-label="全域全文搜尋 (Ctrl+K)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🔍
+        </button>
+        <button onclick="toggleLomTheme()" title="切換深色／淺色主題" aria-label="切換深色／淺色主題" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🌗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[96vw] xl:max-w-7xl mx-auto px-4 md:px-7 pt-4 pb-7 space-y-4">
+    <!-- Standalone Header -->
+    <div class="pb-3.5 border-b border-[var(--card-border)] space-y-1.5">
+      <h1 class="text-xl md:text-2xl font-bold tracking-tight">崆峒留學・四門路線導覽</h1>
+      <div class="text-[14.5px] font-medium leading-snug" style="color:color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));">飛天／奪魄／鐵拳／玄功專屬・共通主線・跨門防撞車總圖</div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <span class="text-[13.5px] font-medium text-[var(--muted-foreground)] mr-1.5">🕒 第二年三月上旬～八月上旬（四門視角切換總覽）</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">崆峒留學</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">飛天門</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">奪魄門</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">鐵拳門</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">玄功門</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">虞小梅</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">夏侯蘭</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">郁竹</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">魏菊</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">防踩坑</span>
+      </div>
+    </div>
+
+    <!-- Flowchart Card Wrapper -->
+    <div class="p-4 md:p-6 rounded-xl border border-[var(--card-border)] bg-[var(--background)] shadow-sm">
+<div class="lom-ui py-1.5 space-y-3">
+    <!-- Top 4 Sect Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-1.5 flex-wrap" id="tabs">
+        <button data-step="0" class="step-btn px-3 py-1.5 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer">① 🦅 飛天門路線</button>
+        <button data-step="1" class="step-btn px-3 py-1.5 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer">② 🌲 奪魄門路線</button>
+        <button data-step="2" class="step-btn px-3 py-1.5 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer">③ 🔨 鐵拳門路線</button>
+        <button data-step="3" class="step-btn px-3 py-1.5 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer">④ 📚 玄功門路線</button>
+      </div>
+      <span class="text-[12.8px] text-[var(--muted-foreground)]">⛰️ 崆峒留學全時序導覽（2年3月上～8月上）</span>
+    </div>
+
+    <!-- Sect Positioning Banner & Layer Filter -->
+    <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-2.5">
+      <div id="kt-sect-summary" class="text-[13.2px] font-medium"></div>
+      <div class="flex items-center gap-1.5 flex-wrap" id="kt-filter-bar">
+        <span class="text-[12.4px] text-[var(--muted-foreground)] mr-0.5">圖層聚焦：</span>
+        <button type="button" data-filter="all" class="kt-filter-btn kt-filter-active">👁️ 完整時序 (全顯示)</button>
+        <button type="button" data-filter="diff" class="kt-filter-btn" title="淡化四門共通事件，聚焦本門專屬與跨門支線">🟢 聚焦本門差異</button>
+        <button type="button" data-filter="trap" class="kt-filter-btn" title="只顯示容易撞車、錯過人物或鎖死秘笈的關鍵防踩坑節點">⚠️ 只看防踩坑重點</button>
+      </div>
+    </div>
+
+    <!-- Stage 0: 飛天門 -->
+    <div id="stage-0" class="stage-panel space-y-1">
+      
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">入學＆常駐養成</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 飛天門專屬｜入學獎勵＆「飛天殿」養成設施開啟</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '入學抽籤')" class="kt-portal">📍 入學抽籤 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '飛天修仙機率')" class="kt-portal">📍 飛天修仙機率 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-flag shrink-0 wide">抽籤 🎲 ≧75 入<b>飛天門</b>：得 <b>📖《飛天腳》</b></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">飛天殿・修練</span><div class="node-box"><div>固定 <span class="stat-tag">武學+6 / 輕功+1</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 高心相：再加 <span class="stat-tag">武學+4</span></div><div>• 可遇小梅跑步（情敵敗：<span class="stat-tag">💀 生死簿 16</span>）</div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-dice mr-1.5">飛天殿・修仙</span><div class="node-box node-flag"><div>飛天修仙事件</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 累計 5 次：解鎖 <b class="text-[var(--success)]">🏆 風雲史 02《煩人修仙》</b></div><div>• 骰中「大仙下凡」：<b class="text-[var(--error)]">💀 生死簿 15「自食惡果」</b></div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-cross kt-track-has-trap" data-kind="cross" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-trap">⚠️ 飛天門頭號撞車陷阱｜3月下旬前「鐵拳巷」切勿逛滿 3 次！</span>
+          
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-badend"><b>⚠️ 跨門互斥機制</b>：《飛天門霸凌》與鐵拳巷《大鐵鋪遭竊》共用互斥旗標 <code>🚩觸發崆峒各門事件</code>！</div>
+                <span class="arrow-h">→</span>
+                <div class="node-box">3月下旬前鐵拳巷請控制在 <b>0～2 次</b>，等觸發完《飛天門霸凌》開啟鶴崖後，4月起再去鐵拳巷刷郁竹！</div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通｜公共養成設施（3月上～7月下常駐）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '窩居衝突＆賭場搶劫')" class="kt-portal">📍 窩居衝突＆賭場搶劫 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '養成機率明細')" class="kt-portal">📍 養成機率明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>公共養成開啟</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>窩居・無色廣場・奪魄峰下棋</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">窩居「聚眾嘲笑」</span>
+            <div class="node-box"><div>觸發<b>《窩居衝突》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 名聲＞40骰中宋兵勝：得 <b>📖《楊家練兵操》</b></div><div>• 戰敗：<span class="stat-tag">💀 生死簿 14</span></div></div></div>
+          </div>
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">廣場逛街／擂台／賭場</span>
+            <div class="node-box"><div>無色廣場養成</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 逛街遇四師兄：<span class="stat-tag">心相+100</span>（⚠️ 銀＜500關逛街）</div><div>• 賭場贏錢≧5：觸發《崆峒搶劫》（敗：<span class="stat-tag">💀 生死簿 13</span>）</div></div></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月中</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">固定換旬主線</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-common kt-track-has-trap" data-kind="common" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通主線（🟢 飛天門享小梅好感額外+2）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '鶴手出遊全分支')" class="kt-portal">📍 鶴手出遊全分支 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 鶴手出遊</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 初識虞小梅＆偶遇魏菊</div><div>• 🟢 飛天門：<span class="stat-tag">小梅+2</span></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box shrink-0" style="max-width:210px;"><div><b>☯ 小梅約跑</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 解鎖修練「小梅跑步」＆窩居「小梅破門」</div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-battle shrink-0">🆚 <b>崆峒戰隊</b></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item">
+            <span class="cond-pill cond-win mr-1.5">撐過8回合勝</span>
+            <div class="node-box node-flag shrink-0">開啟<b>初識瑞笙</b></div>
+            <div class="stem-h"></div>
+            <div class="fork-col">
+              <div class="fork-item"><div class="node-box node-flag shrink-0">👉「真羨慕」<span class="stat-tag">瑞+1</span></div></div>
+              <div class="fork-item"><div class="node-box node-flag shrink-0"><div>👉「還好啊」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 學≧45：<span class="stat-tag">福韞+1 瑞杏+1</span></div></div></div></div>
+            </div>
+          </div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">8回合內速勝</span><div class="node-box"><div>固定 <span class="stat-tag">性+1 / 名+1 / 心+30</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• ⚠️ 速勝會跳過結識瑞笙！</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">敗</span><div class="node-box node-badend"><b class="text-[var(--error)]">💀 生死簿 12「一刀兩斷」</b></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">本門核心轉折</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl kt-track-has-trap" data-kind="excl" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 飛天門專屬核心｜《飛天門霸凌》→ 鎮魂獄小梅劫獄 ＆ 開啟「鶴崖」</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-3-飛天霸凌大鐵鋪與鎮魂獄.html" onclick="return handleKtPortal(event, '2-03-3-飛天霸凌大鐵鋪與鎮魂獄', '霸凌＆鎮魂獄流程')" class="kt-portal">📍 霸凌＆鎮魂獄流程 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-battle shrink-0"><div>觸發<b>《飛天門霸凌》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 點「飛天殿修練」</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item">
+                    <span class="cond-pill cond-win mr-1.5">小梅助陣 → 輕功逃逸成功</span>
+                    <div class="node-box node-flag"><div>免坐牢直接逃上鶴崖</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 設 <b>🚩開啟鶴崖</b></div><div>• 阿淺插手：<span class="stat-tag">淺+3</span></div><div>• 高性嘴：<span class="stat-tag">梅+3</span></div></div></div>
+                  </div>
+                  <div class="fork-item">
+                    <span class="cond-pill cond-dice mr-1.5">單挑勝顏疆 ／ 逃逸被追到</span>
+                    <div class="node-box"><div>入<b>《鎮魂獄羈押》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 坐牢5次（刷內/體/瑞笙）</div><div>→ 接 <b>《小梅劫獄》</b></div></div></div>
+                    <div class="stem-h"></div>
+                    <div class="fork-col">
+                      <div class="fork-item"><div class="node-box node-flag"><div>👉「乖」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 安全出獄，設 <b>🚩開啟鶴崖</b></div></div></div></div>
+                      <div class="fork-item"><div class="node-box node-badend"><div>👉「讓我看看」<span class="text-[12px] text-[var(--muted-foreground)]">（🎲 ≧50）</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ <b class="text-[var(--error)]">💀 生死簿 106「含笑而終」</b></div></div></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-excl kt-track-has-trap" data-kind="excl" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 飛天門專屬秘境（3月下～5月下）｜🦅「鶴崖」火閃電討教＆小梅共舞秘笈</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-4-飛天門鶴崖與惡霸小梅.html" onclick="return handleKtPortal(event, '2-03-4-飛天門鶴崖與惡霸小梅', '鶴崖火閃電＆共舞')" class="kt-portal">📍 鶴崖火閃電＆共舞 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-battle shrink-0"><div><b>🦅 鶴崖：討教火閃電</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>撐滿 7 回合平手最划算！</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">討教≧4 ＆ 小梅≧20</span><div class="node-box node-flag"><div>觸發<b>《小梅共舞》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 得 <b>📖《手抄仙鶴迷蹤拳》</b></div><div>• 輕≧40＆全武≧200：<span class="stat-tag">得讀勢LV3</span></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">討教敗 ／ 季試關閉</span><div class="node-box"><div>鶴崖討教風險與關閉</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 《向火閃電討教》敗：入 <b class="text-[var(--error)]">💀 生死簿 107</b></div><div>• ⚠️ 5月下季試勝場≧3（梅≧20自動+1）點鶴崖會關閉！</div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年4月</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">探險隊＆跨門省親</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通支線｜4月上季試預告＆探險隊（達好感門檻自動觸發）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '崆峒探險隊明細')" class="kt-portal">📍 崆峒探險隊明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><b>☯ 季試消息</b><span class="text-[12px] text-[var(--muted-foreground)]">（4月上自動）</span></div>
+        <span class="arrow-h">→</span>
+        <span class="cond-pill cond-win mr-1.5">梅≧20 ＆ 瑞≧7 ＆ 淺≧7</span>
+        <div class="node-box node-flag shrink-0"><b>🧭 崆峒探險隊</b></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">玄功藏經洞</span><div class="node-box node-flag">救南宮淺 ＋ <b>🎲 ≧90小梅</b>隨機贈 📖<b>《道藏》/《孫子兵法》</b>等7書擇一</div></div>
+          <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">探險≥4次抽森林</span><div class="node-box">🎲 ＜90 小梅外選項入 <b class="text-[var(--error)]">💀 生死簿 120「探險隊全滅」</b></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門可蹭支線｜去「鐵拳巷」或「門派修練遇小梅」皆可觸發郁竹返家</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-04-1-郁竹返家省親全集.html" onclick="return handleKtPortal(event, '2-04-1-郁竹返家省親全集', '郁竹返家省親全集')" class="kt-portal">📍 郁竹返家省親全集 →</a><a href="girl6-郁竹結緣攻略.html" onclick="return handleKtPortal(event, 'girl6-郁竹結緣攻略', '郁竹結緣攻略')" class="kt-portal">📍 郁竹結緣攻略 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 郁竹返家準備</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>4月上～4月下 或 5月下～6月下</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">小梅版</span><div class="node-box"><div>認識竹＆梅≧20修練跑步追去</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 🆚 余公子（敗：<span class="stat-tag">💀 生死簿 108</span>）</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">郁竹版</span><div class="node-box"><div>鐵拳巷≧4次＆竹≧20＆行動≧2點鐵拳巷</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 扮演家丁</div></div></div></div>
+        </div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0"><div><b>☯ 郁竹返家省親</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 得 <b>📖《湘妃折梅手》</b>・聽雲木劍・青衣大聖</div><div>• 收集：<span class="stat-tag">含 💀 39/109/110</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年5月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">崆峒季試大比</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 飛天門專屬季試獎池（嵌於 ⚪ 四門共通《崆峒季試》三輪戰）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '季試對戰＆獎勵全表')" class="kt-portal">📍 季試對戰＆獎勵全表 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-battle shrink-0"><div><b>☯ 崆峒季試</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 決戰：樊嘯天（<b class="text-[var(--error)]">💀 生死簿 60</b>）/上官螢/瑞笙</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill mr-1.5">一勝獎勵</span><div class="node-box node-flag"><div>得 <b>📖《烈火禪》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 未持有時改補《飛天腳》</div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">二勝獎勵（小梅≧20）</span><div class="node-box node-flag"><div>得 <b>📖《仙鶴迷蹤拳》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 瑞笙≧10決戰撐12回平手可拿二勝＋「生活雙俠」！</div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">全勝獎勵（小梅≧20）</span><div class="node-box node-flag"><div>得頂級內功 <b>📖《焚心火印》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 觸發虞小梅色誘事件</div><div>• 無色廣場擂台3勝另得 <b class="text-[var(--success)]">🏆 風雲史 09</b></div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年6～8月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">惡霸小梅＆離山</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門可蹭長篇｜5月下～7月中去「鐵拳巷」可觸發《神兵帖鍛劍》</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-05-3-神兵帖系列事件全集.html" onclick="return handleKtPortal(event, '2-05-3-神兵帖系列事件全集', '神兵帖鍛劍全鏈')" class="kt-portal">📍 神兵帖鍛劍全鏈 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <span class="cond-pill mr-1.5">鐵拳巷≧4 ＆ 竹≧25</span>
+        <div class="node-box shrink-0" style="max-width:225px;"><div><b>神兵會請帖</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 打鐵刷2次「郁竹鍛劍」</div><div>→ 接 <b>郁竹的煩惱</b></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0" style="max-width:225px;"><div>試劍大會＆龍淵<b>【七星劍】</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 戰敗：<span class="stat-tag">💀 120/121</span></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-battle shrink-0" style="max-width:255px;"><div>後續回唐門接《劍閣到訪》</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 背叛唐門：<span class="stat-tag">汗青書 23 / 💀 111·112</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 飛天門專屬壓軸（2年7月中旬）｜🥮《惡霸虞小梅》搶胡餅＆戰翟老漢</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-4-飛天門鶴崖與惡霸小梅.html" onclick="return handleKtPortal(event, '2-03-4-飛天門鶴崖與惡霸小梅', '惡霸虞小梅全分支')" class="kt-portal">📍 惡霸虞小梅全分支 →</a><a href="girl3-虞小梅結緣攻略.html" onclick="return handleKtPortal(event, 'girl3-虞小梅結緣攻略', '虞小梅結緣攻略')" class="kt-portal">📍 虞小梅結緣攻略 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <span class="cond-pill cond-win mr-1.5">飛天門＆小梅≧30</span>
+                <div class="node-box shrink-0"><div><b>🥮 惡霸虞小梅</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>自動觸發</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><div class="merge-item"><div class="node-box" style="flex:0 0 auto !important;">👉「替她結帳」<span class="stat-tag">-550兩 / 道+3</span></div></div></div>
+                  <div class="fork-item"><div class="merge-item"><div class="node-box" style="flex:0 0 auto !important;">👉「跟著搶」</div></div></div>
+                </div>
+                <span class="arrow-h">→</span>
+                <div class="node-box node-battle shrink-0"><div>嘴攻或 🆚 <b>戰翟老漢</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 小梅助陣</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">勝／反常小梅</span><div class="node-box node-flag" style="max-width:255px;"><div>固定 <span class="stat-tag">武+4 / 小梅好感大幅提升</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 🎲 ≧80：淨賺銀+1000＋<b>專屬插圖</b></div><div>• 心上人梅：<span class="stat-tag">心相+50</span></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">敗</span><div class="node-box node-badend"><b class="text-[var(--error)]">💀 生死簿 36「被憤怒的鐵匠槌死」</b></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通收尾｜2年8月上《馳援南宮》離山送行分流</span>
+          
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 2年8月上：馳援南宮</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>結束崆峒留學下山</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">離山友人送行</span><div class="node-box node-flag"><div>離山送行旗標</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 心上人郁竹最高：設 <b>🚩郁竹送行</b></div><div>• 否則：設 <b>🚩虞小梅送行</b>（江陵夜練免檢定處世！）</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">江陵路程隨機奇遇</span><div class="node-box"><div>江陵路程奇遇</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 兼職護衛 <span class="stat-tag">銀+1000 / 名+2</span>、茶鋪休息等</div><div>• 遇綠林打劫敗：<b class="text-[var(--error)]">💀 生死簿 01「砍死」</b></div></div></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    </div>
+
+    <!-- Stage 1: 奪魄門 -->
+    <div id="stage-1" class="stage-panel hidden space-y-1">
+      
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">入學＆常駐養成</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 奪魄門專屬｜入學《無影爪》＆暗器修練（無3月下霸凌，可安心早逛鐵拳巷！）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '入學抽籤')" class="kt-portal">📍 入學抽籤 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '奪魄養成明細')" class="kt-portal">📍 奪魄養成明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-flag shrink-0 wide">抽籤 🎲 50～74 入<b>奪魄門</b>：得 <b>📖《無影爪》</b><span class="stat-tag">心相-5</span></div>
+                <span class="arrow-h">→</span>
+                <div class="node-box"><div><b>奪魄門・修練</b> <span class="stat-tag">武學+6 / 暗器+1</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 高心相：再加 <span class="stat-tag">武學+4</span></div><div>• 可遇小梅跑步（敗：<span class="stat-tag">💀 生死簿 16</span>）</div></div></div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通｜公共養成設施（3月上～7月下常駐）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '窩居衝突＆賭場搶劫')" class="kt-portal">📍 窩居衝突＆賭場搶劫 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '養成機率明細')" class="kt-portal">📍 養成機率明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>公共養成開啟</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>窩居・無色廣場・奪魄峰下棋</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">窩居「聚眾嘲笑」</span>
+            <div class="node-box"><div>觸發<b>《窩居衝突》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 名聲＞40骰中宋兵勝：得 <b>📖《楊家練兵操》</b></div><div>• 戰敗：<span class="stat-tag">💀 生死簿 14</span></div></div></div>
+          </div>
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">廣場逛街／擂台／賭場</span>
+            <div class="node-box"><div>無色廣場養成</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 逛街遇四師兄：<span class="stat-tag">心相+100</span>（⚠️ 銀＜500關逛街）</div><div>• 賭場贏錢≧5：觸發《崆峒搶劫》（敗：<span class="stat-tag">💀 生死簿 13</span>）</div></div></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月中</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">固定換旬主線</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-common kt-track-has-trap" data-kind="common" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通主線｜固定換旬觸發</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '鶴手出遊全分支')" class="kt-portal">📍 鶴手出遊全分支 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 鶴手出遊</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>初識虞小梅＆偶遇魏菊</div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box shrink-0" style="max-width:210px;"><div><b>☯ 小梅約跑</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 解鎖修練「小梅跑步」＆窩居「小梅破門」</div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-battle shrink-0">🆚 <b>崆峒戰隊</b></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item">
+            <span class="cond-pill cond-win mr-1.5">撐過8回合勝</span>
+            <div class="node-box node-flag shrink-0">開啟<b>初識瑞笙</b></div>
+            <div class="stem-h"></div>
+            <div class="fork-col">
+              <div class="fork-item"><div class="node-box node-flag shrink-0">👉「真羨慕」<span class="stat-tag">瑞+1</span></div></div>
+              <div class="fork-item"><div class="node-box node-flag shrink-0"><div>👉「還好啊」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 學≧45：<span class="stat-tag">福韞+1 瑞杏+1</span></div></div></div></div>
+            </div>
+          </div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">8回合內速勝</span><div class="node-box"><div>固定 <span class="stat-tag">性+1 / 名+1 / 心+30</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• ⚠️ 速勝會跳過結識瑞笙！</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">敗</span><div class="node-box node-badend"><b class="text-[var(--error)]">💀 生死簿 12「一刀兩斷」</b></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">可蹭鐵拳巷遭竊</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門推薦順刷｜3月上先逛滿3次鐵拳巷，3月下觸發《大鐵鋪遭竊》（完全不卡夏侯蘭！）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-3-飛天霸凌大鐵鋪與鎮魂獄.html" onclick="return handleKtPortal(event, '2-03-3-飛天霸凌大鐵鋪與鎮魂獄', '大鐵鋪遭竊＆鎮魂獄')" class="kt-portal">📍 大鐵鋪遭竊＆鎮魂獄 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box shrink-0"><div>觸發<b>《大鐵鋪遭竊》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 3月下點鐵拳巷</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill mr-1.5">👉 追左邊(男童)</span><div class="node-box node-flag wide">處≧60選最貴酒樓得稱號<b>「銅臭俠」</b><span class="stat-tag">廚·惟·飛+2</span></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-dice mr-1.5">👉 追中間(王五)</span><div class="node-box"><div>🆚 王五</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 勝：可入<b>《鎮魂獄》</b>刷坐牢5次（內/體/瑞笙好感）→《郁竹保釋》</div><div>• 敗：<span class="stat-tag">💀 生死簿 16</span></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">👉 追右邊(南宮淺)</span><div class="node-box node-flag"><div>設 <b>🚩鐵拳門貴客</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 武林大會獲贈【六戒刀】唯一前置！</div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年4月</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">拜師夏侯蘭核心</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl kt-track-has-trap" data-kind="excl" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 奪魄門靈魂核心（2年4月上旬）｜☯《衣服遭竊》唯一拜師夏侯蘭入口！（⚠️ 嚴禁連贏兩場！）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-04-2-奪魄門衣服遭竊與奪魄森林.html" onclick="return handleKtPortal(event, '2-04-2-奪魄門衣服遭竊與奪魄森林', '衣服遭竊＆拜師')" class="kt-portal">📍 衣服遭竊＆拜師 →</a><a href="girl5-夏侯蘭結緣攻略.html" onclick="return handleKtPortal(event, 'girl5-夏侯蘭結緣攻略', '夏侯蘭結緣攻略')" class="kt-portal">📍 夏侯蘭結緣攻略 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-dice shrink-0"><div><b>☯ 衣服遭竊</b><span class="text-[12px] text-[var(--muted-foreground)]">（4月上自動）</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 🎲 有人偷襲（拳掌補正）</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item">
+                    <span class="cond-pill cond-lose mr-1.5">🎲 ≦50 被偷襲 ／ 首戰敗</span>
+                    <div class="node-box"><div>接《小梅解穴＆吃飯糰》結束</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• ⚠️ <b>未遇夏侯蘭</b>！</div></div></div>
+                  </div>
+                  <div class="fork-item">
+                    <span class="cond-pill cond-win mr-1.5">🎲 ＞50 勝首戰 → 🆚第二戰「其師幫兇」</span>
+                    <div class="fork-col">
+                      <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">⚠️ 第二戰勝</span><div class="node-box node-badend"><div>直接結束事件</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ <b>❌ 永久錯過夏侯蘭！</b></div></div></div></div>
+                      <div class="fork-item">
+                        <span class="cond-pill cond-win mr-1.5">✅ 第二戰平手／敗</span>
+                        <div class="node-box node-flag"><div>進入夜間獨白<b>初識夏侯蘭</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 必選 <b>👉「師禮」</b> 開啟<b>🌲奪魄森林</b>！</div><div>• 選平輩禮：得 📖《白猿通臂拳》但斷蘭線</div></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 奪魄森林專屬養成（4月上～7月下）｜夏侯蘭劇情鏈＆秘笈《登雲踏・望月》《雪山心法》</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-04-2-奪魄門衣服遭竊與奪魄森林.html" onclick="return handleKtPortal(event, '2-04-2-奪魄門衣服遭竊與奪魄森林', '奪魄森林全事件')" class="kt-portal">📍 奪魄森林全事件 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '奪魄森林修練池')" class="kt-portal">📍 奪魄森林修練池 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-flag shrink-0"><div><b>🌲 奪魄森林・修練</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>高心相武學+6~7、夏侯蘭好感+</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">一次性優先事件鏈</span><div class="node-box"><div>奪魄森林劇情鏈</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 蘭字由來・修繕樹屋・鐵傘秘密</div><div>• 藉口一堆×2 → <b>《助你收心》</b>（睡樹屋領 📖<b>《雪山心法》</b>＆開《雪山始末》）</div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">抽中2次「不置可否」</span><div class="node-box node-flag">觸發《昔日同伴》，再進森林觸發《飛俠武功》當場領 <b>📖《登雲踏・望月》</b>！</div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通支線｜4月上季試預告＆探險隊（達好感門檻自動觸發）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '崆峒探險隊明細')" class="kt-portal">📍 崆峒探險隊明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><b>☯ 季試消息</b><span class="text-[12px] text-[var(--muted-foreground)]">（4月上自動）</span></div>
+        <span class="arrow-h">→</span>
+        <span class="cond-pill cond-win mr-1.5">梅≧20 ＆ 瑞≧7 ＆ 淺≧7</span>
+        <div class="node-box node-flag shrink-0"><b>🧭 崆峒探險隊</b></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">玄功藏經洞</span><div class="node-box node-flag">救南宮淺 ＋ <b>🎲 ≧90小梅</b>隨機贈 📖<b>《道藏》/《孫子兵法》</b>等7書擇一</div></div>
+          <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">探險≥4次抽森林</span><div class="node-box">🎲 ＜90 小梅外選項入 <b class="text-[var(--error)]">💀 生死簿 120「探險隊全滅」</b></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門可蹭支線｜去「鐵拳巷」或「門派修練遇小梅」皆可觸發郁竹返家</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-04-1-郁竹返家省親全集.html" onclick="return handleKtPortal(event, '2-04-1-郁竹返家省親全集', '郁竹返家省親全集')" class="kt-portal">📍 郁竹返家省親全集 →</a><a href="girl6-郁竹結緣攻略.html" onclick="return handleKtPortal(event, 'girl6-郁竹結緣攻略', '郁竹結緣攻略')" class="kt-portal">📍 郁竹結緣攻略 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 郁竹返家準備</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>4月上～4月下 或 5月下～6月下</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">小梅版</span><div class="node-box"><div>認識竹＆梅≧20修練跑步追去</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 🆚 余公子（敗：<span class="stat-tag">💀 生死簿 108</span>）</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">郁竹版</span><div class="node-box"><div>鐵拳巷≧4次＆竹≧20＆行動≧2點鐵拳巷</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 扮演家丁</div></div></div></div>
+        </div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0"><div><b>☯ 郁竹返家省親</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 得 <b>📖《湘妃折梅手》</b>・聽雲木劍・青衣大聖</div><div>• 收集：<span class="stat-tag">含 💀 39/109/110</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年5月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">崆峒季試大比</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl kt-track-has-trap" data-kind="excl" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 奪魄／夏侯蘭專屬季試（嵌於 ⚪ 共通《崆峒季試》）｜⚠️ 輸瑞笙是《雪山飛鴻爪》前置！</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '季試對戰＆獎勵全表')" class="kt-portal">📍 季試對戰＆獎勵全表 →</a><a href="3-06-1-夏侯蘭雪山行與雪山之約.html" onclick="return handleKtPortal(event, '3-06-1-夏侯蘭雪山行與雪山之約', '第三年雪山行')" class="kt-portal">📍 第三年雪山行 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-battle shrink-0"><div><b>☯ 崆峒季試</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 決戰：樊嘯天（<b class="text-[var(--error)]">💀 生死簿 60</b>）/上官螢/瑞笙</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill mr-1.5">首戰敗特訓</span><div class="node-box">拜師夏侯蘭觸發師父特訓：<b>體力+1、內力+1、輕功+1、武學+6</b></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-dice mr-1.5">⚠️ 決戰抽中瑞笙敗</span><div class="node-box node-flag"><div>設下雪恥伏筆</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 第三年雪山習得絕學 <b>📖《雪山飛鴻爪》必要前置！</b></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">全勝獎勵</span><div class="node-box node-flag"><div>夏侯蘭贈<b>【崆峒磨喝樂】</b><span class="stat-tag">夏侯蘭+4 名+2 崆峒+2</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 擂台3勝另得 <b class="text-[var(--success)]">🏆 風雲史 09</b></div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年6～8月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">神兵帖＆師徒送行</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門可蹭長篇｜5月下～7月中去「鐵拳巷」可觸發《神兵帖鍛劍》</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-05-3-神兵帖系列事件全集.html" onclick="return handleKtPortal(event, '2-05-3-神兵帖系列事件全集', '神兵帖鍛劍全鏈')" class="kt-portal">📍 神兵帖鍛劍全鏈 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <span class="cond-pill mr-1.5">鐵拳巷≧4 ＆ 竹≧25</span>
+        <div class="node-box shrink-0" style="max-width:225px;"><div><b>神兵會請帖</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 打鐵刷2次「郁竹鍛劍」</div><div>→ 接 <b>郁竹的煩惱</b></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0" style="max-width:225px;"><div>試劍大會＆龍淵<b>【七星劍】</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 戰敗：<span class="stat-tag">💀 120/121</span></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-battle shrink-0" style="max-width:255px;"><div>後續回唐門接《劍閣到訪》</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 背叛唐門：<span class="stat-tag">汗青書 23 / 💀 111·112</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 夏侯蘭專屬送行（嵌於 ⚪ 8月上離山主線《馳援南宮》）</span>
+          
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 2年8月上：馳援南宮</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>結束崆峒留學下山</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">🟢 拜師夏侯蘭</span><div class="node-box node-flag"><div>觸發<b>《入密傳音》＋🚩夏侯蘭送行</b><span class="stat-tag">名+2 銀+2000 蘭+1</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 約定回唐門續接蘭線！</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">江陵路程隨機奇遇</span><div class="node-box"><div>江陵路程奇遇</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 兼職護衛 <span class="stat-tag">銀+1000 / 名+2</span>、茶鋪休息等</div><div>• 遇綠林打劫敗：<b class="text-[var(--error)]">💀 生死簿 01「砍死」</b></div></div></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    </div>
+
+    <!-- Stage 2: 鐵拳門 -->
+    <div id="stage-2" class="stage-panel hidden space-y-1">
+      
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">入學＆獨門雜匠</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 鐵拳門專屬｜入學暴動撿錢＋獨門《十八種奇兵鍛法雜記》解鎖「雜匠」指令！</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '入學抽籤')" class="kt-portal">📍 入學抽籤 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '鐵拳打鐵＆雜匠池')" class="kt-portal">📍 鐵拳打鐵＆雜匠池 →</a><a href="sys-01-鍛冶與煉丹開發路線圖.html" onclick="return handleKtPortal(event, 'sys-01-鍛冶與煉丹開發路線圖', '逆鱗寶衣數值')" class="kt-portal">📍 逆鱗寶衣數值 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-flag shrink-0"><div>抽籤 🎲 ＜25 入<b>鐵拳門</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 🎲 ≧50 ⚔️暴動滿地掉錢記得撿！</div></div></div>
+                <span class="arrow-h">→</span>
+                <div class="node-box node-flag shrink-0">得獨門 <b>📖《十八種奇兵鍛法雜記》</b></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">練至 LV ≧ 3 點「雜匠」</span><div class="node-box node-badend"><div>鐵拳雜匠事件</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 手作香具/茶具/磨喝樂</div><div>• 修山道跌落玄功洞 → 獨門死法 <b class="text-[var(--error)]">💀 生死簿 122「餓死」</b></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">練至 LV ≧ 7 ＋大師兄塗鴉</span><div class="node-box node-flag"><div>與郁竹合力打造頂級防具 <b>🛡️【逆鱗寶衣】</b>！</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 高心相打鐵單次鍛造+20～23、竹+3</div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通｜公共養成設施（3月上～7月下常駐）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '窩居衝突＆賭場搶劫')" class="kt-portal">📍 窩居衝突＆賭場搶劫 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '養成機率明細')" class="kt-portal">📍 養成機率明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>公共養成開啟</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>窩居・無色廣場・奪魄峰下棋</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">窩居「聚眾嘲笑」</span>
+            <div class="node-box"><div>觸發<b>《窩居衝突》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 名聲＞40骰中宋兵勝：得 <b>📖《楊家練兵操》</b></div><div>• 戰敗：<span class="stat-tag">💀 生死簿 14</span></div></div></div>
+          </div>
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">廣場逛街／擂台／賭場</span>
+            <div class="node-box"><div>無色廣場養成</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 逛街遇四師兄：<span class="stat-tag">心相+100</span>（⚠️ 銀＜500關逛街）</div><div>• 賭場贏錢≧5：觸發《崆峒搶劫》（敗：<span class="stat-tag">💀 生死簿 13</span>）</div></div></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月中</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">固定換旬主線</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-common kt-track-has-trap" data-kind="common" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通主線｜固定換旬觸發</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '鶴手出遊全分支')" class="kt-portal">📍 鶴手出遊全分支 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 鶴手出遊</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>初識虞小梅＆偶遇魏菊</div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box shrink-0" style="max-width:210px;"><div><b>☯ 小梅約跑</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 解鎖修練「小梅跑步」＆窩居「小梅破門」</div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-battle shrink-0">🆚 <b>崆峒戰隊</b></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item">
+            <span class="cond-pill cond-win mr-1.5">撐過8回合勝</span>
+            <div class="node-box node-flag shrink-0">開啟<b>初識瑞笙</b></div>
+            <div class="stem-h"></div>
+            <div class="fork-col">
+              <div class="fork-item"><div class="node-box node-flag shrink-0">👉「真羨慕」<span class="stat-tag">瑞+1</span></div></div>
+              <div class="fork-item"><div class="node-box node-flag shrink-0"><div>👉「還好啊」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 學≧45：<span class="stat-tag">福韞+1 瑞杏+1</span></div></div></div></div>
+            </div>
+          </div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">8回合內速勝</span><div class="node-box"><div>固定 <span class="stat-tag">性+1 / 名+1 / 心+30</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• ⚠️ 速勝會跳過結識瑞笙！</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">敗</span><div class="node-box node-badend"><b class="text-[var(--error)]">💀 生死簿 12「一刀兩斷」</b></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">大鐵鋪遭竊主場</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 鐵拳主場事件（四門滿3次皆可）｜3月下旬《大鐵鋪遭竊》三方向追捕＆鎮魂獄郁竹保釋</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-3-飛天霸凌大鐵鋪與鎮魂獄.html" onclick="return handleKtPortal(event, '2-03-3-飛天霸凌大鐵鋪與鎮魂獄', '大鐵鋪遭竊＆鎮魂獄')" class="kt-portal">📍 大鐵鋪遭竊＆鎮魂獄 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <span class="cond-pill mr-1.5">鐵拳巷 ≧ 3次</span>
+                <div class="node-box shrink-0"><div><b>☯ 大鐵鋪遭竊</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 輕功追捕 🎲 ≧50 抓到</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill mr-1.5">👉 追左邊(男童)</span><div class="node-box node-flag"><div>男童線結果</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 煽動失敗：<span class="stat-tag">竹+3~5</span></div><div>• 煽動成功選最貴酒樓：得稱號<b>「銅臭俠」</b></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-dice mr-1.5">👉 追中間(王五)</span><div class="node-box"><div>🆚 王五結果</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 敗：入 <b class="text-[var(--error)]">💀 生死簿 16</b></div><div>• 勝：選👉忍辱免坐牢（竹+3）或入<b>《鎮魂獄》</b>坐牢5次 → <b>《郁竹保釋》</b></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">👉 追右邊(南宮淺)</span><div class="node-box node-flag"><div>設 <b>🚩鐵拳門貴客</b><span class="stat-tag">竹+1~3</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 武林大會南宮淺贈【六戒刀】唯一前置！</div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年4月</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">郁竹省親＆探險隊</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 鐵拳主場支線（四門皆可觸發）｜郁竹返家省親全鏈</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-04-1-郁竹返家省親全集.html" onclick="return handleKtPortal(event, '2-04-1-郁竹返家省親全集', '郁竹返家省親全集')" class="kt-portal">📍 郁竹返家省親全集 →</a><a href="girl6-郁竹結緣攻略.html" onclick="return handleKtPortal(event, 'girl6-郁竹結緣攻略', '郁竹結緣攻略')" class="kt-portal">📍 郁竹結緣攻略 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 郁竹返家準備</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>4月上～4月下 或 5月下～6月下</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">小梅版</span><div class="node-box"><div>認識竹＆梅≧20修練跑步追去</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 🆚 余公子（敗：<span class="stat-tag">💀 生死簿 108</span>）</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">郁竹版</span><div class="node-box"><div>鐵拳巷≧4次＆竹≧20＆行動≧2點鐵拳巷</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 扮演家丁</div></div></div></div>
+        </div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0"><div><b>☯ 郁竹返家省親</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 得 <b>📖《湘妃折梅手》</b>・聽雲木劍・青衣大聖</div><div>• 收集：<span class="stat-tag">含 💀 39/109/110</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通支線｜4月上季試預告＆探險隊（達好感門檻自動觸發）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '崆峒探險隊明細')" class="kt-portal">📍 崆峒探險隊明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><b>☯ 季試消息</b><span class="text-[12px] text-[var(--muted-foreground)]">（4月上自動）</span></div>
+        <span class="arrow-h">→</span>
+        <span class="cond-pill cond-win mr-1.5">梅≧20 ＆ 瑞≧7 ＆ 淺≧7</span>
+        <div class="node-box node-flag shrink-0"><b>🧭 崆峒探險隊</b></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">玄功藏經洞</span><div class="node-box node-flag">救南宮淺 ＋ <b>🎲 ≧90小梅</b>隨機贈 📖<b>《道藏》/《孫子兵法》</b>等7書擇一</div></div>
+          <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">探險≥4次抽森林</span><div class="node-box">🎲 ＜90 小梅外選項入 <b class="text-[var(--error)]">💀 生死簿 120「探險隊全滅」</b></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年5月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">崆峒季試大比</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl kt-track-has-trap" data-kind="excl" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 鐵拳門專屬季試獎池（嵌於 ⚪ 共通《崆峒季試》）｜⚠️ 想拿《崆峒玄兵鍛法》必須控在「二勝」！</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '季試對戰＆獎勵全表')" class="kt-portal">📍 季試對戰＆獎勵全表 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-battle shrink-0"><div><b>☯ 崆峒季試</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 決戰：樊嘯天（<b class="text-[var(--error)]">💀 生死簿 60</b>）/上官螢/瑞笙</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill mr-1.5">一勝獎勵</span><div class="node-box node-flag">得 <b>📖《鐵臂神拳》</b></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">⚠️ 二勝獎勵（決戰敗或平手）</span><div class="node-box node-flag"><div>唯一取得 <b>📖《崆峒玄兵鍛法》</b>！</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 全勝反而領不到這本鍛造秘笈！</div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-dice mr-1.5">全勝獎勵</span><div class="node-box"><div>得<b>【小竹按摩券】</b><span class="stat-tag">心+60 體+3 竹+2</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 無色廣場擂台3勝另得 <b class="text-[var(--success)]">🏆 風雲史 09</b></div></div></div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年6～8月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">神兵帖＆郁竹送行</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 鐵拳主場長篇（四門皆可觸發）｜5月下～7月中《神兵帖鍛劍》全系列</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-05-3-神兵帖系列事件全集.html" onclick="return handleKtPortal(event, '2-05-3-神兵帖系列事件全集', '神兵帖鍛劍全鏈')" class="kt-portal">📍 神兵帖鍛劍全鏈 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <span class="cond-pill mr-1.5">鐵拳巷≧4 ＆ 竹≧25</span>
+        <div class="node-box shrink-0" style="max-width:225px;"><div><b>神兵會請帖</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 打鐵刷2次「郁竹鍛劍」</div><div>→ 接 <b>郁竹的煩惱</b></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0" style="max-width:225px;"><div>試劍大會＆龍淵<b>【七星劍】</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 戰敗：<span class="stat-tag">💀 120/121</span></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-battle shrink-0" style="max-width:255px;"><div>後續回唐門接《劍閣到訪》</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 背叛唐門：<span class="stat-tag">汗青書 23 / 💀 111·112</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通收尾｜2年8月上《馳援南宮》離山送行分流</span>
+          
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 2年8月上：馳援南宮</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>結束崆峒留學下山</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">🟢 鐵拳隊列＆郁竹送行</span><div class="node-box node-flag"><div>鐵拳離山分支</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 道≦60：多「鐵拳門隊列」選項</div><div>• 心上人郁竹且四姝最高好感：設 <b>🚩郁竹送行</b> <span class="stat-tag">郁竹+1</span></div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">江陵路程隨機奇遇</span><div class="node-box"><div>江陵路程奇遇</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 兼職護衛 <span class="stat-tag">銀+1000 / 名+2</span>、茶鋪休息等</div><div>• 遇綠林打劫敗：<b class="text-[var(--error)]">💀 生死簿 01「砍死」</b></div></div></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    </div>
+
+    <!-- Stage 3: 玄功門 -->
+    <div id="stage-3" class="stage-panel hidden space-y-1">
+      
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">免抽籤保送＆讀書</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl" data-kind="excl" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 玄功門專屬｜初識魏菊「唱反調」100% 免抽籤保送 ＋ 入門秘笈三選一 ＆「玄功洞讀書」</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '入學保送＆抽籤')" class="kt-portal">📍 入學保送＆抽籤 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '玄功洞讀書事件池')" class="kt-portal">📍 玄功洞讀書事件池 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-flag shrink-0"><div>初識魏菊選 <b>👉「唱反調 → 我要去玄功門」</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 或抽籤 🎲 25～49：<span class="stat-tag">魏菊好感+3</span></div></div></div>
+                <span class="arrow-h">→</span>
+                <div class="node-box node-flag shrink-0"><div>三選一：<b>📖《飛天腳》／《無影爪》／《鐵臂神拳》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 💡 建議3月中前先練到 LV≧1！</div></div></div>
+                <span class="arrow-h">→</span>
+                <div class="node-box">開啟<b>「玄功洞・讀書」</b>：高心相學問+5～6、魏菊+1、戰術/道學經驗</div>
+              </div>
+            
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通｜公共養成設施（3月上～7月下常駐）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '窩居衝突＆賭場搶劫')" class="kt-portal">📍 窩居衝突＆賭場搶劫 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '養成機率明細')" class="kt-portal">📍 養成機率明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>公共養成開啟</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>窩居・無色廣場・奪魄峰下棋</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">窩居「聚眾嘲笑」</span>
+            <div class="node-box"><div>觸發<b>《窩居衝突》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 名聲＞40骰中宋兵勝：得 <b>📖《楊家練兵操》</b></div><div>• 戰敗：<span class="stat-tag">💀 生死簿 14</span></div></div></div>
+          </div>
+          <div class="fork-item">
+            <span class="cond-pill mr-1.5">廣場逛街／擂台／賭場</span>
+            <div class="node-box"><div>無色廣場養成</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 逛街遇四師兄：<span class="stat-tag">心相+100</span>（⚠️ 銀＜500關逛街）</div><div>• 賭場贏錢≧5：觸發《崆峒搶劫》（敗：<span class="stat-tag">💀 生死簿 13</span>）</div></div></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月中</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">玄功晨活雙秘笈</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl kt-track-has-trap" data-kind="excl" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 玄功專屬分流（嵌於 ⚪ 四門共通主線《鶴手出遊》）｜⚠️ 秘笈 vs 小梅約跑二選一</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '鶴手出遊全分支')" class="kt-portal">📍 鶴手出遊全分支 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+          <div class="lom-mini-row">
+            <div class="node-box shrink-0"><div><b>☯ 鶴手出遊</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>初識虞小梅 → 偶遇魏菊挽留</div></div></div>
+            <div class="stem-h"></div>
+            <div class="fork-col">
+              <div class="fork-item">
+                <span class="cond-pill cond-win mr-1.5">🟢 玄功專屬 👉「到小菊身邊去」</span>
+                <div class="node-box node-flag"><div><b>《玄功晨活＆四姝淵源》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 入門秘笈先練至LV≧1且🎲 ＜50：<b>多拿第 2 本玄功入門秘笈！</b></div><div>• 晨練敗：<span class="stat-tag">💀 生死簿 13</span></div></div></div>
+                <span class="arrow-h">→</span>
+                <div class="node-box node-dice">⚠️ <b>代價</b>：跳過《小梅約跑》，後續<b>不會觸發</b>小梅跑步＆小梅破門！</div>
+              </div>
+              <div class="fork-item">
+                <span class="cond-pill mr-1.5">⚪ 共通線 👉「不要為我爭吵」</span>
+                <div class="node-box"><div>轉入<b>《小梅約跑》</b><span class="stat-tag">梅+1 / 菊+1</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 開啟小梅跑步 → 🆚 崆峒戰隊</div><div>• 敗：<span class="stat-tag">💀 生死簿 12</span></div><div>• ＞8回勝：初識瑞笙</div></div></div>
+              </div>
+            </div>
+          </div>
+        
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年3月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">可蹭鐵拳＆下棋</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門推薦順刷｜3月下《大鐵鋪遭竊》＋「奪魄峰下棋」高棋力主場</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-3-飛天霸凌大鐵鋪與鎮魂獄.html" onclick="return handleKtPortal(event, '2-03-3-飛天霸凌大鐵鋪與鎮魂獄', '大鐵鋪遭竊＆鎮魂獄')" class="kt-portal">📍 大鐵鋪遭竊＆鎮魂獄 →</a><a href="sys-03-養成指令收益與隨機事件速查圖.html" onclick="return handleKtPortal(event, 'sys-03-養成指令收益與隨機事件速查圖', '奪魄峰下棋公式')" class="kt-portal">📍 奪魄峰下棋公式 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill mr-1.5">鐵拳巷 ≧ 3次</span><div class="node-box"><div>觸發<b>《大鐵鋪遭竊》</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 拿「銅臭俠」／戰王五（<b class="text-[var(--error)]">💀 生死簿 16</b>）入獄刷瑞笙／追南宮淺設 <b>🚩鐵拳門貴客</b></div></div></div></div>
+                  <div class="fork-item"><span class="cond-pill cond-win mr-1.5">奪魄峰・下棋</span><div class="node-box node-flag">玄功讀書衝高「學問×2＋修養×2＋戰術×44」，最易突破<b>棋力≧650</b>對弈魏菊＆夏侯蘭！</div></div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年4月</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">探險隊＆跨門省親</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通支線｜4月上季試預告＆探險隊（達好感門檻自動觸發）</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-2-崆峒窩居衝突與賭場搶劫.html" onclick="return handleKtPortal(event, '2-03-2-崆峒窩居衝突與賭場搶劫', '崆峒探險隊明細')" class="kt-portal">📍 崆峒探險隊明細 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><b>☯ 季試消息</b><span class="text-[12px] text-[var(--muted-foreground)]">（4月上自動）</span></div>
+        <span class="arrow-h">→</span>
+        <span class="cond-pill cond-win mr-1.5">梅≧20 ＆ 瑞≧7 ＆ 淺≧7</span>
+        <div class="node-box node-flag shrink-0"><b>🧭 崆峒探險隊</b></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">玄功藏經洞</span><div class="node-box node-flag">救南宮淺 ＋ <b>🎲 ≧90小梅</b>隨機贈 📖<b>《道藏》/《孫子兵法》</b>等7書擇一</div></div>
+          <div class="fork-item"><span class="cond-pill cond-lose mr-1.5">探險≥4次抽森林</span><div class="node-box">🎲 ＜90 小梅外選項入 <b class="text-[var(--error)]">💀 生死簿 120「探險隊全滅」</b></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門可蹭支線｜去「鐵拳巷」或「門派修練遇小梅」皆可觸發郁竹返家</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-04-1-郁竹返家省親全集.html" onclick="return handleKtPortal(event, '2-04-1-郁竹返家省親全集', '郁竹返家省親全集')" class="kt-portal">📍 郁竹返家省親全集 →</a><a href="girl6-郁竹結緣攻略.html" onclick="return handleKtPortal(event, 'girl6-郁竹結緣攻略', '郁竹結緣攻略')" class="kt-portal">📍 郁竹結緣攻略 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 郁竹返家準備</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>4月上～4月下 或 5月下～6月下</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">小梅版</span><div class="node-box"><div>認識竹＆梅≧20修練跑步追去</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 🆚 余公子（敗：<span class="stat-tag">💀 生死簿 108</span>）</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">郁竹版</span><div class="node-box"><div>鐵拳巷≧4次＆竹≧20＆行動≧2點鐵拳巷</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 扮演家丁</div></div></div></div>
+        </div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0"><div><b>☯ 郁竹返家省親</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 得 <b>📖《湘妃折梅手》</b>・聽雲木劍・青衣大聖</div><div>• 收集：<span class="stat-tag">含 💀 39/109/110</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年5月下</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">季試宋詞5000兩</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-excl kt-track-has-trap" data-kind="excl" data-trap="1">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-excl">🟢 玄功門專屬季試獎池（嵌於 ⚪ 共通《崆峒季試》）｜💰《宋詞選集》暴賺 5000 兩＆上官螢防坑！</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-03-1-崆峒留學與季試全集.html" onclick="return handleKtPortal(event, '2-03-1-崆峒留學與季試全集', '季試對戰＆獎勵全表')" class="kt-portal">📍 季試對戰＆獎勵全表 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+              <div class="lom-mini-row">
+                <div class="node-box node-battle shrink-0"><div><b>☯ 崆峒季試</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 決戰：樊嘯天（<b class="text-[var(--error)]">💀 生死簿 60</b>）/上官螢/瑞笙</div></div></div>
+                <div class="stem-h"></div>
+                <div class="fork-col">
+                  <div class="fork-item"><span class="cond-pill mr-1.5">一勝 ／ 二勝・全勝</span><div class="node-box"><div>玄功季試獎池</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 一勝：得【文房四寶】</div><div>• 二勝或全勝：可選 <b>📖《孔夫子劍》</b></div><div>• 擂台3勝：另得 <b class="text-[var(--success)]">🏆 風雲史 09</b></div></div></div></div>
+                  <div class="fork-item">
+                    <span class="cond-pill cond-win mr-1.5">💰 選 📖《宋詞選集》</span>
+                    <div class="node-box node-dice shrink-0">⚠️ <b>限制</b>：決戰若「打贏上官螢」會鎖死《宋詞選集》！需<b>抽到樊/瑞全勝</b>，或<b>故意輸上官螢拿二勝</b>！</div>
+                    <div class="stem-h"></div>
+                    <div class="fork-col">
+                      <div class="fork-item"><div class="node-box node-flag shrink-0 wide">👉「成交」<b>銀兩+5000、資產+500、螢+3</b><span class="stat-tag">菊-3</span></div></div>
+                      <div class="fork-item"><div class="node-box shrink-0">👉「非賣品」<span class="stat-tag">魏菊+3</span></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    <div class="kt-period-row">
+      <div class="kt-time-col">
+        <div class="kt-time-pill">2年6～8月上</div>
+        <div class="text-[11.8px] text-[var(--muted-foreground)] mt-0.5">神兵帖＆離山馳援</div>
+      </div>
+      <div class="kt-tracks-col space-y-2">
+        
+      <div class="kt-track kt-track-cross" data-kind="cross" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-cross">🟡 跨門可蹭長篇｜5月下～7月中去「鐵拳巷」可觸發《神兵帖鍛劍》</span>
+          <div class="flex items-center gap-1.5 flex-wrap ml-auto pl-2 shrink-0"><a href="2-05-3-神兵帖系列事件全集.html" onclick="return handleKtPortal(event, '2-05-3-神兵帖系列事件全集', '神兵帖鍛劍全鏈')" class="kt-portal">📍 神兵帖鍛劍全鏈 →</a></div>
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <span class="cond-pill mr-1.5">鐵拳巷≧4 ＆ 竹≧25</span>
+        <div class="node-box shrink-0" style="max-width:225px;"><div><b>神兵會請帖</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 打鐵刷2次「郁竹鍛劍」</div><div>→ 接 <b>郁竹的煩惱</b></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-flag shrink-0" style="max-width:225px;"><div>試劍大會＆龍淵<b>【七星劍】</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 戰敗：<span class="stat-tag">💀 120/121</span></div></div></div>
+        <span class="arrow-h">→</span>
+        <div class="node-box node-battle shrink-0" style="max-width:255px;"><div>後續回唐門接《劍閣到訪》</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 背叛唐門：<span class="stat-tag">汗青書 23 / 💀 111·112</span></div></div></div>
+      </div>
+    
+        </div>
+      </div>
+    
+
+      <div class="kt-track kt-track-common" data-kind="common" data-trap="0">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+          <span class="kt-badge kt-badge-common">⚪ 四門共通收尾｜2年8月上《馳援南宮》離山送行分流</span>
+          
+        </div>
+        <div class="kt-flow-scroll">
+          
+      <div class="lom-mini-row">
+        <div class="node-box shrink-0"><div><b>☯ 2年8月上：馳援南宮</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>結束崆峒留學下山</div></div></div>
+        <div class="stem-h"></div>
+        <div class="fork-col">
+          <div class="fork-item"><span class="cond-pill cond-win mr-1.5">離山友人送行</span><div class="node-box node-flag"><div>離山送行旗標</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 心上人郁竹最高：設 <b>🚩郁竹送行</b></div><div>• 否則：設 <b>🚩虞小梅送行</b>（江陵夜練免檢定處世！）</div></div></div></div>
+          <div class="fork-item"><span class="cond-pill mr-1.5">江陵路程隨機奇遇</span><div class="node-box"><div>江陵路程奇遇</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>• 兼職護衛 <span class="stat-tag">銀+1000 / 名+2</span>、茶鋪休息等</div><div>• 遇綠林打劫敗：<b class="text-[var(--error)]">💀 生死簿 01「砍死」</b></div></div></div></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    
+      </div>
+    </div>
+    
+    </div>
+  </div>
+
+  <div id="kt-toast" style="position:fixed;bottom:18px;right:18px;z-index:9999;display:none;" class="lom-ui px-4 py-2.5 rounded-xl border border-[var(--primary)] bg-[var(--card)] text-[13px] shadow-lg"></div>
+
+  <script>
+    const SECT_SUMMARIES = [
+      '🦅 <b>飛天門總覽</b>：主修<b>輕功／內功</b>，虞小梅劇情最多｜獨佔<b>「飛天修仙、霸凌開鶴崖、小梅共舞、7月中惡霸小梅」</b>（⚠️ 3月下前鐵拳巷切勿滿3次！）',
+      '🌲 <b>奪魄門總覽</b>：主修<b>暗器／心法</b>，<b>夏侯蘭結緣唯一入口</b>｜4月上<b>《衣服遭竊》第二戰切勿打贏</b>，拜師開啟<b>「奪魄森林」</b>＆季試輸瑞笙埋《雪山飛鴻爪》前置！',
+      '🔨 <b>鐵拳門總覽</b>：主修<b>鍛造／體力</b>，郁竹主場｜獨佔《奇兵鍛法》<b>「雜匠」指令（餓死／逆鱗寶衣）</b>，季試控在<b>「二勝」</b>才能拿《崆峒玄兵鍛法》！',
+      '📚 <b>玄功門總覽</b>：主修<b>學問／拳劍／戰術</b>，初識魏菊唱反調<b>免抽籤保送</b>｜3月中《玄功晨活》可<b>多拿第2本入門秘笈</b>（與小梅約跑互斥），季試拿《宋詞選集》現賺<b>5000兩</b>！'
+    ];
+
+    let currentStep = 0;
+    let currentFilter = 'all'; // 'all' | 'diff' | 'trap'
+
+    window.handleKtPortal = function(ev, slug, label) {
+      const p = location.pathname || '';
+      if (location.protocol !== 'file:' && !p.includes('wiki_flowcharts') && !p.endsWith('.html')) {
+        ev.preventDefault();
+        const t = document.getElementById('kt-toast');
+        if (t) {
+          t.innerHTML = `📍 細部流程圖：<b>${label}</b>（於獨立網頁版 <code>wiki_flowcharts/${slug}.html</code> 點擊可直接跳轉）`;
+          t.style.display = 'block';
+          clearTimeout(window._ktTimer);
+          window._ktTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+        }
+        return false;
+      }
+      return true;
+    };
+
+    function applyFilterMode() {
+      document.querySelectorAll('#kt-filter-bar [data-filter]').forEach(btn => {
+        btn.classList.toggle('kt-filter-active', btn.dataset.filter === currentFilter);
+      });
+      const panel = document.getElementById(`stage-${currentStep}`);
+      if (!panel) return;
+
+      panel.querySelectorAll('.kt-track').forEach(tr => {
+        const kind = tr.getAttribute('data-kind');
+        const isTrap = tr.getAttribute('data-trap') === '1';
+        tr.classList.remove('kt-dimmed', 'hidden');
+        if (currentFilter === 'diff') {
+          if (kind === 'common') tr.classList.add('kt-dimmed');
+        } else if (currentFilter === 'trap') {
+          if (!isTrap) tr.classList.add('hidden');
+        }
+      });
+
+      panel.querySelectorAll('.kt-period-row').forEach(row => {
+        const anyVisible = Array.from(row.querySelectorAll('.kt-track')).some(t => !t.classList.contains('hidden'));
+        row.classList.toggle('hidden', !anyVisible);
+      });
+    }
+
+    window.setStep = function(idx) {
+      currentStep = Math.max(0, Math.min(3, idx));
+      document.querySelectorAll('.stage-panel').forEach((el, i) => el.classList.toggle('hidden', i !== currentStep));
+      document.querySelectorAll('.step-btn').forEach((btn, i) => {
+        btn.style.background = i === currentStep ? 'var(--primary)' : 'var(--card)';
+        btn.style.color = i === currentStep ? 'var(--primary-foreground)' : 'var(--foreground)';
+      });
+      document.getElementById('kt-sect-summary').innerHTML = SECT_SUMMARIES[currentStep];
+      applyFilterMode();
+    };
+
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => window.setStep(Number(btn.dataset.step)));
+    });
+
+    document.getElementById('kt-filter-bar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      applyFilterMode();
+    });
+
+    window.setStep(0);
+  </script>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        const ref = document.referrer ? decodeURIComponent(document.referrer) : '';
+        const backBooks = document.getElementById('lom-back-books');
+        if (backBooks && ref.includes('sys-07-')) backBooks.classList.remove('hidden');
+        const backTrain = document.getElementById('lom-back-train');
+        if (backTrain && ref.includes('sys-03-')) backTrain.classList.remove('hidden');
+      } catch (_) {}
+      const backEl = document.getElementById('lom-back-index');
+      if (!backEl) return;
+      try {
+        let backHash = '';
+        if (document.referrer && document.referrer.includes('index.html') && document.referrer.includes('#')) {
+          backHash = document.referrer.split('#')[1];
+        } else {
+          const raw = sessionStorage.getItem('lom_index_filter_v1') || localStorage.getItem('lom_index_filter_v1');
+          if (raw) {
+            const st = JSON.parse(raw) || {};
+            const p = new URLSearchParams();
+            if (st.view && st.view !== 'cards') p.set('view', st.view);
+            if (st.cat && st.cat !== 'all') p.set('cat', st.cat);
+            if (st.onlyTodo) p.set('todo', '1');
+            if (st.q) p.set('q', st.q);
+            backHash = p.toString();
+          }
+        }
+        const p = new URLSearchParams(backHash);
+        const sraw = sessionStorage.getItem('lom_index_scroll_v1') || localStorage.getItem('lom_index_scroll_v1');
+        if (sraw) {
+          const sc = JSON.parse(sraw) || {};
+          if (sc.y && sc.y > 0) p.set('y', String(Math.round(sc.y)));
+        }
+        const qs = p.toString();
+        if (qs) backEl.href = 'index.html#' + qs;
+      } catch (_) {}
+    })();
+    (function setupStickyBanners() {
+      const topbar = document.getElementById('lom-sticky-topbar');
+      const tabsEl = document.getElementById('tabs');
+      if (tabsEl) {
+        const banner = (tabsEl.parentElement && tabsEl.parentElement.classList.contains('lom-ui'))
+          ? tabsEl
+          : tabsEl.parentElement;
+        if (banner) banner.classList.add('lom-sticky-tabs');
+      }
+      function syncTopbarHeight() {
+        if (!topbar) return;
+        document.documentElement.style.setProperty('--lom-topbar-h', topbar.offsetHeight + 'px');
+      }
+      syncTopbarHeight();
+      window.addEventListener('resize', syncTopbarHeight);
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarHeight).observe(topbar);
+      }
+    })();
+    (function setupStageJump() {
+      let hlTimer = null;
+      let clearTimer = null;
+      function findSecCardByStageNum(root, stageNum) {
+        const numStr = String(stageNum).trim();
+        const re = new RegExp('階段' + numStr + '(?![0-9])');
+        const cards = root.querySelectorAll('.sec-card');
+        for (const card of cards) {
+          const badge = card.querySelector('.sec-badge');
+          if (!badge) continue;
+          const txt = (badge.textContent || '').replace(/[ 　]+/g, '');
+          if (re.test(txt)) return card;
+        }
+        return null;
+      }
+      window.jumpToStage = function(stageNum, triggerEl) {
+        const currentPanel = (triggerEl && triggerEl.closest('.stage-panel'))
+          || document.querySelector('.stage-panel:not(.hidden)')
+          || document;
+        let target = findSecCardByStageNum(currentPanel, stageNum);
+        if (!target) {
+          target = findSecCardByStageNum(document, stageNum);
+          if (target) {
+            const ownerPanel = target.closest('.stage-panel');
+            if (ownerPanel && ownerPanel.classList.contains('hidden') && typeof window.setStep === 'function') {
+              const panels = Array.from(document.querySelectorAll('.stage-panel'));
+              const idx = panels.indexOf(ownerPanel);
+              if (idx >= 0) window.setStep(idx);
+            }
+          }
+        }
+        if (!target) return;
+        const topbar = document.getElementById('lom-sticky-topbar');
+        const stickyTabs = document.querySelector('.lom-sticky-tabs');
+        const stickyBottom = stickyTabs
+          ? stickyTabs.getBoundingClientRect().bottom
+          : (topbar ? topbar.getBoundingClientRect().bottom : 0);
+        const viewTop = stickyBottom + 8;
+        const viewBottom = window.innerHeight - 8;
+        const rect = target.getBoundingClientRect();
+        const isFullyVisible = rect.top >= viewTop && rect.bottom <= viewBottom;
+        const isTallCardAligned = rect.height > (viewBottom - viewTop)
+          && rect.top >= viewTop && rect.top <= viewTop + 48;
+        const needScroll = !(isFullyVisible || isTallCardAligned);
+        if (needScroll) {
+          const targetY = Math.max(0, rect.top + window.scrollY - (stickyBottom + 16));
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.lom-stage-hl-c').forEach(el => el.classList.remove('lom-stage-hl-c'));
+        void target.offsetWidth;
+        clearTimeout(hlTimer);
+        clearTimeout(clearTimer);
+        const triggerHl = () => {
+          target.classList.add('lom-stage-hl-c');
+          clearTimer = setTimeout(() => target.classList.remove('lom-stage-hl-c'), 1850);
+        };
+        if (needScroll) {
+          hlTimer = setTimeout(triggerHl, 220);
+        } else {
+          triggerHl();
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-jump-stage]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        window.jumpToStage(btn.getAttribute('data-jump-stage'), btn);
+      });
+    })();
+  </script>
+  <script src="collection_db.js"></script>
+  <script src="progress_seed.js"></script>
+  <script src="collection_tracker.js"></script>
+  <script src="search_index.js"></script>
+  <script src="global_search.js"></script>
+</body>
+</html>

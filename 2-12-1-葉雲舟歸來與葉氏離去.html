@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>葉雲舟歸來 & 葉氏離去（雲舟還錢 → 寂滅三摩地前置 → 雲裳劍譜／九轉殘篇） — 活俠傳互動事件流程圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --background: #111214;
+      --foreground: #f3f4f6;
+      --card: #1b1d21;
+      --card-border: #2e3138;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body.standalone-page {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    #lom-sticky-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--background) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+    }
+    .lom-sticky-tabs {
+      position: sticky;
+      top: var(--lom-topbar-h, 48px);
+      z-index: 35;
+      background: color-mix(in srgb, var(--background) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem !important;
+      margin-top: -0.5rem;
+      box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      *::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--card) 55%, transparent);
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border));
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground));
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 42%, var(--card-border)) transparent;
+      }
+    }
+    /* 同子事件跨階段跳轉按鈕 & 候選 1 金黃底色＋徽章點亮彈跳 */
+    .sec-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sec-card > .sec-card-head {
+      margin: -0.85rem -1rem 0.7rem !important;
+      padding: 0.65rem 1rem 0.6rem !important;
+      border-radius: 0.8rem 0.8rem 0 0;
+      transition: background-color 0.2s ease;
+    }
+    .stage-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 52%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stage-jump-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 20%, var(--card));
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .stage-jump-btn:active {
+      transform: translateY(0);
+    }
+    .stage-jump-btn.stage-jump-sm {
+      padding: 1px 7px;
+      font-size: 12px;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    @keyframes lom-hl-amber-card {
+      0% {
+        background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+        border-color: var(--warning);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+      }
+      70% {
+        background-color: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 75%, var(--card-border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 16%, transparent);
+      }
+      100% {
+        background-color: color-mix(in srgb, var(--card) 58%, transparent);
+        border-color: var(--card-border);
+        box-shadow: none;
+      }
+    }
+    @keyframes lom-hl-amber-head {
+      0%, 100% { background-color: transparent; }
+      18%, 68% { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
+    }
+    @keyframes lom-hl-amber-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      22% {
+        transform: scale(1.1);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+      65% {
+        transform: scale(1.04);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+    }
+    .lom-stage-hl-c {
+      animation: lom-hl-amber-card 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head {
+      animation: lom-hl-amber-head 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head > .sec-badge {
+      animation: lom-hl-amber-badge 1.65s ease forwards;
+    }
+
+
+    .lom-ui {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.48;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sec-card {
+      background: color-mix(in srgb, var(--card) 58%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: 0.85rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .sec-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px dashed var(--card-border);
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--primary) 16%, var(--card));
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--card-border));
+    }
+    .sec-highlight {
+      border-color: color-mix(in srgb, var(--success) 55%, var(--card-border));
+      background: color-mix(in srgb, var(--success) 6%, var(--card));
+    }
+    .sec-highlight .sec-badge {
+      background: color-mix(in srgb, var(--success) 18%, var(--card));
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 50%, var(--card-border));
+    }
+    .info-bar {
+      background: color-mix(in srgb, var(--foreground) 4%, var(--card));
+      border: 1px solid var(--card-border);
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      margin-bottom: 0.65rem;
+      line-height: 1.55;
+    }
+    .track-flow {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      padding: 4px 2px;
+    }
+    .flow-row { display: flex; align-items: center; }
+    .node-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.55rem;
+      padding: 0.36rem 0.68rem;
+      line-height: 1.44;
+      max-width: 365px;
+      font-weight: 450;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: border-color 0.15s ease;
+    }
+    .node-box.wide { max-width: 475px; }
+    .node-box:hover { border-color: var(--primary); }
+    .node-badend { border-color: var(--error); background: color-mix(in srgb, var(--error) 11%, var(--card)); }
+    .node-flag { border-color: var(--success); background: color-mix(in srgb, var(--success) 11%, var(--card)); }
+    .node-dice { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 11%, var(--card)); }
+    .node-battle { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 11%, var(--card)); }
+
+    .stem-h { width: 12px; height: 1.5px; background: var(--card-border); flex-shrink: 0; }
+    .arrow-h { color: var(--muted-foreground); padding: 0 4px; user-select: none; flex-shrink: 0; line-height: 1; font-size: 14px; }
+    .fork-col { display: flex; flex-direction: column; gap: 6px; position: relative; flex-shrink: 0; }
+    .fork-item { display: flex; align-items: center; position: relative; padding-left: 14px; }
+    .fork-item::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; border-top: 1.5px solid var(--card-border); }
+    .fork-item::after { content: ''; position: absolute; left: 0; top: -3px; bottom: -3px; border-left: 1.5px solid var(--card-border); }
+    .fork-item:first-child::after { top: 50%; bottom: -3px; }
+    .fork-item:last-child::after { top: -3px; bottom: 50%; }
+    .fork-item:only-child::after { display: none; }
+
+    .merge-item { display: flex; align-items: center; position: relative; width: 100%; }
+    .merge-item > .cond-pill { margin-right: 6px; }
+    .merge-item > .node-box { flex: 1 0 auto !important; }
+    .merge-item::before { content: ''; order: 99; flex: 1 0 14px; min-width: 14px; height: 1.5px; background: var(--card-border); }
+    .merge-item::after { content: ''; position: absolute; right: 0; top: -3px; bottom: -3px; border-left: 1.5px solid var(--card-border); }
+    .fork-item:first-child > .merge-item::after { top: 50%; bottom: -3px; }
+    .fork-item:last-child > .merge-item::after { top: -3px; bottom: 50%; }
+
+    .cond-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 9999px;
+      border: 1px solid var(--card-border); background: var(--card); color: var(--muted-foreground);
+      font-size: 12.5px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+    }
+    .cond-dice { border-color: color-mix(in srgb, var(--warning) 55%, var(--card-border)); color: var(--warning); }
+    .cond-win { border-color: color-mix(in srgb, var(--success) 55%, var(--card-border)); color: var(--success); }
+    .cond-lose { border-color: color-mix(in srgb, var(--error) 55%, var(--card-border)); color: var(--error); }
+
+    .stat-tag {
+      display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 5px;
+      background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+      color: var(--muted-foreground); font-size: 12.2px; font-weight: 500; font-variant-numeric: tabular-nums;
+    }
+  
+  </style>
+  <script>
+    try { if (localStorage.getItem('lom_theme_v1') === 'light') document.documentElement.classList.add('light'); } catch (_) {}
+    function toggleLomTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('lom_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
+    }
+  </script>
+</head>
+<body class="standalone-page antialiased m-0 p-0">
+  <!-- Sticky Top Breadcrumb & Theme Bar -->
+  <div id="lom-sticky-topbar" class="px-4 md:px-7 py-2">
+    <div class="max-w-[96vw] xl:max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-[13px] text-[var(--muted-foreground)] flex-wrap flex-1 min-w-0">
+        <a id="lom-back-index" href="index.html" class="hover:underline text-[var(--primary)] font-semibold shrink-0">← 返回互動流程圖總覽</a>
+        <a id="lom-back-books" href="sys-07-全武學秘笈與技能互動圖鑑.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📖 ← 返回武學秘笈圖鑑</a>
+        <a id="lom-back-train" href="sys-03-養成指令收益與隨機事件速查圖.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📅 ← 返回養成指令圖鑑</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-lom-open-search title="全域全文搜尋 (Ctrl+K)" aria-label="全域全文搜尋 (Ctrl+K)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🔍
+        </button>
+        <button onclick="toggleLomTheme()" title="切換深色／淺色主題" aria-label="切換深色／淺色主題" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🌗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[96vw] xl:max-w-7xl mx-auto px-4 md:px-7 pt-4 pb-7 space-y-4">
+    <!-- Standalone Header -->
+    <div class="pb-3.5 border-b border-[var(--card-border)] space-y-1.5">
+      <h1 class="text-xl md:text-2xl font-bold tracking-tight">葉雲舟歸來 & 葉氏離去</h1>
+      <div class="text-[14.5px] font-medium leading-snug" style="color:color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));">雲舟還錢 → 寂滅三摩地前置 → 雲裳劍譜／九轉殘篇</div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <span class="text-[13.5px] font-medium text-[var(--muted-foreground)] mr-1.5">🕒 第二年十二月上旬～第三年一月上旬（葉氏兄妹關鍵分歧）</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">葉雲舟</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">葉雲裳</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">葉雲舟還錢</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">葉氏兄妹離去</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">雲裳劍譜</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">九轉殘篇</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">唐芳贈丹</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">生死簿102</span>
+      </div>
+    </div>
+
+    <!-- Flowchart Card Wrapper -->
+    <div class="p-4 md:p-6 rounded-xl border border-[var(--card-border)] bg-[var(--background)] shadow-sm">
+<div class="lom-ui py-2 space-y-3">
+<!-- Top Stepper Navigation -->
+<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+<div class="flex items-center gap-1.5 flex-wrap" id="tabs">
+<button class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer" data-step="0">① 💰 雲舟歸來＆還錢</button>
+<button class="step-btn px-2.5 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer" data-step="1">② ❄️ 葉氏兄妹離去</button>
+</div>
+<span class="text-[13px] text-[var(--muted-foreground)]">❄️ 葉氏兄妹唐門關鍵篇（2年12月上～3年1月上）</span>
+</div>
+<!-- Stage 0: 12月上 葉雲舟歸來 & 葉雲舟還錢（獨立事件） -->
+<div class="stage-panel" id="stage-0">
+<div class="parallel-note">
+        💰 <b>2年12月上旬</b>的葉雲舟事件與 12月中旬《門派宣戰》各自獨立：先觸發《葉雲舟歸來》（破廟線限定），再於剩 2 行動時自動觸發《葉雲舟還錢》（只要 🚩葉雲舟在唐門即可）。
+      </div>
+<!-- 獨立事件 1: 葉雲舟歸來 -->
+<div class="sec-card sec-highlight">
+<div class="sec-card-head">
+<span class="sec-badge">獨立事件 1</span>
+<span>🏠 《葉雲舟歸來》</span>
+<span class="stat-tag">2年12月上自動｜需 🚩離家出走住破廟 ＋ 🚩葉雲裳在唐門</span>
+</div>
+<div class="track-flow">
+<div class="node-box shrink-0" style="max-width:190px;">
+<div class="font-semibold">🏠 雲舟歸來<span class="stat-tag">雲舟+1</span></div>
+<div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+<div>• 設 🚩葉雲舟在唐門</div>
+<div>• 學≧50：<span class="stat-tag">再 雲舟+1</span></div>
+</div>
+</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item">
+<span class="cond-pill">未留學青城</span>
+<span class="arrow-h">→</span>
+<div class="node-box whitespace-nowrap">事件結束，回唐門養成指令</div>
+</div>
+<div class="fork-item">
+<span class="cond-pill cond-win">有留學青城</span>
+<span class="arrow-h">→</span>
+<div class="node-box node-flag shrink-0" style="max-width:270px;">
+<div class="font-semibold">寂滅三摩地＆報告掌門</div>
+<div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+<div>• 雲裳≧30 ＆ 醫術≧3：設 <b>🚩聽說寂滅三摩地</b></div>
+<div>• 佛≧3 或 學≧70：<span class="stat-tag">雲裳+2</span></div>
+<div>• 報告掌門（修&lt;40）：<span class="stat-tag">處+1 / 修-1 / 裳+1</span></div>
+<div>• 報告掌門（學≧30）：<span class="stat-tag">中翎+1 / 裳+1</span></div>
+</div>
+</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item">
+<div class="node-box shrink-0 font-semibold whitespace-nowrap">☯ 閒聊議題</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><div class="node-box shrink-0" style="max-width:245px;">
+  <div>☯「戰場倖存」</div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>• 設 <b>🚩吐蕃招婿</b></div>
+    <div>• 戰術≧3：<span class="stat-tag">雲舟+1</span></div>
+    <div>• 👉「成親了?」：<span class="stat-tag">嘴+1</span></div>
+  </div>
+</div></div>
+<div class="fork-item"><div class="node-box shrink-0">聽雲劍 ／ 隱情 ／ 早點休息</div></div>
+<div class="fork-item">
+<div class="node-box node-dice shrink-0 whitespace-nowrap">🎲 罵段智秀</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><span class="cond-pill">🎲 &lt;50</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap"><span class="stat-tag">舟+1 / 心+10</span></div></div>
+<div class="fork-item"><span class="cond-pill cond-dice">🎲 50~79</span><span class="arrow-h">→</span><div class="node-box shrink-0"><span class="stat-tag">處+1 / 修-1 / 嘴+1</span></div></div>
+<div class="fork-item"><span class="cond-pill cond-win">🎲 ≧80</span><span class="arrow-h">→</span><div class="node-box shrink-0"><span class="stat-tag">道-2 / 嘴+2 / 處+2 / 修-2 / 心+20 / 舟-1</span></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="fork-item">
+<div class="node-box node-battle shrink-0" style="max-width:190px;"><div>☯「點心殘渣屬於我」</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 🆚 對決葉雲舟</div></div></div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><span class="cond-pill cond-win">勝</span><span class="arrow-h">→</span><div class="node-box"><div>固定 <span class="stat-tag">武學+5 / 葉雲舟+1</span></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 段智秀後續</div></div></div></div>
+<div class="fork-item">
+<span class="cond-pill cond-lose">敗</span>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><span class="cond-pill">唐錚≧30</span><span class="arrow-h">→</span><div class="node-box whitespace-nowrap">貢獻度+20（結束）</div></div>
+<div class="fork-item">
+<div class="node-box node-battle shrink-0" style="max-width:140px;"><div>唐錚&lt;30</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>→ 🆚 對決野狼</div></div></div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><span class="cond-pill cond-win">勝</span><span class="arrow-h">→</span><div class="node-box shrink-0 whitespace-nowrap">事件結束</div></div>
+<div class="fork-item"><span class="cond-pill cond-lose">敗</span><span class="arrow-h">→</span><div class="node-box node-badend font-semibold shrink-0">💀 生死簿 102「狼的宵夜」</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 獨立事件 2: 葉雲舟還錢 -->
+<div class="sec-card sec-highlight">
+<div class="sec-card-head">
+<span class="sec-badge">獨立事件 2</span>
+<span>💰 《葉雲舟還錢》</span>
+<span class="stat-tag">2年12月上剩2行動自動｜需 🚩葉雲舟在唐門</span>
+</div>
+<div class="track-flow">
+<div class="node-box shrink-0" style="max-width:140px;"><div class="font-semibold">💰 雲舟還錢</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>自動觸發</div></div></div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><div class="merge-item"><span class="cond-pill cond-win">處世&lt;60</span><div class="node-box node-flag whitespace-nowrap">葉雲舟+1</div></div></div>
+<div class="fork-item"><div class="merge-item"><span class="cond-pill">處世≧60</span><div class="node-box whitespace-nowrap">對話差分</div></div></div>
+</div>
+<span class="arrow-h">→</span>
+<div class="node-box shrink-0">
+  <div>先得 <span class="stat-tag">銀兩+6000</span></div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>→ 四師兄討債 <span class="stat-tag">銀兩-6000</span></div>
+  </div>
+</div>
+<span class="arrow-h">→</span>
+<div class="node-box node-flag wide font-semibold">結算：銀兩+2000 / 門派資產+200 / 唐惟元-1</div>
+</div>
+</div>
+</div>
+<!-- Stage 1: 3年1月上 葉氏兄妹離去 -->
+<div class="stage-panel hidden" id="stage-1">
+<!-- 卡片 1: 兄妹爭論 & 戰葉雲舟 -->
+<div class="sec-card">
+<div class="sec-card-head">
+<span class="sec-badge">階段 1</span>
+<span>❄️ 《兄妹爭論》＆《戰葉雲舟》</span>
+<span class="stat-tag">3年1月上自動｜需 🚩收留葉氏兄妹｜救葉雲裳重大分歧點</span>
+</div>
+<div class="track-flow">
+<div class="node-box node-dice shrink-0" style="max-width:165px;"><div>🎲 <b>兄妹爭論</b></div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>上限50＋葉雲裳好感</div></div></div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item">
+<span class="cond-pill cond-lose">🎲 &lt;80 離開唐門</span>
+<span class="arrow-h">→</span>
+<div class="node-box wide">
+  <div>直接進 <b>唐門送行</b></div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>• 設 <b>🚩點蒼劍鬼前提</b></div>
+    <div>• 雲裳≧50：得 📖<b>《雲裳劍法》</b></div>
+  </div>
+</div>
+</div>
+<div class="fork-item">
+<span class="cond-pill cond-win">🎲 ≧80 雲裳抵抗</span>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item">
+<div class="node-box wide">
+  <div>👉「勸葉雲裳走」<span class="stat-tag">心相-30</span></div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>• 進 <b>唐門送行</b>（設 🚩點蒼劍鬼前提）</div>
+  </div>
+</div>
+</div>
+<div class="fork-item">
+<div class="node-box node-battle wide">
+                    <div>👉<b>「勸葉雲舟留」</b></div>
+                    <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                      <div>• 戰前（處&lt;60）：<span class="stat-tag">舟-1</span> → <b>🆚 對決葉雲舟</b></div>
+                      <div>• 戰前（處≧60）：<span class="stat-tag">舟-3</span> → <b>🆚 對決葉雲舟</b></div>
+                      <div>• 勝：<span class="stat-tag">武學+5 / 葉雲裳+1</span></div>
+                      <div>• 敗：<span class="stat-tag">性情-2 / 心相-20 / 葉雲裳-1</span></div>
+                    </div>
+</div>
+<span class="arrow-h">→</span>
+<button type="button" class="stage-jump-btn" data-jump-stage="2">階段2 ⤵</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 卡片 2: 唐芳建議議題選單 -->
+<div class="sec-card">
+<div class="sec-card-head">
+<span class="sec-badge">階段 2</span>
+<span>💊 《唐芳建議》議題選單</span>
+<span class="stat-tag">接續 🆚 戰葉雲舟｜務必先點「雲裳的傷情」再點「治療方法」</span>
+</div>
+<div class="track-flow">
+<div class="node-box shrink-0 font-semibold whitespace-nowrap">☯ 議題選單</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><div class="node-box wide">
+  <div>☯「唐芳的傷情」</div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>• 先問此項：<span class="stat-tag">處-1 / 修+1 / 貢+10</span></div>
+    <div>• 醫&lt;4 ＆ 煉丹&lt;120 ＆ 處≧60：<span class="stat-tag">嘴+1 / 道-1</span></div>
+  </div>
+</div></div>
+<div class="fork-item"><div class="node-box node-flag wide">
+  <div>☯<b>「雲裳的傷情」</b></div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>• 設 <b>🚩詢問雲裳傷情</b>（解鎖推進療法！）</div>
+  </div>
+</div></div>
+<div class="fork-item">
+<div class="node-box shrink-0 whitespace-nowrap">☯「治療方法」</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><span class="cond-pill cond-lose">未先問傷情</span><span class="arrow-h">→</span><div class="node-box wide">
+  <div>固定 <span class="stat-tag">處+2 / 修+1 / 心-10</span></div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>• 再問再扣 <span class="stat-tag">雲裳-1 / 雲舟-1</span>（回選單）</div>
+  </div>
+</div></div>
+<div class="fork-item"><span class="cond-pill cond-win">已問傷情</span><span class="arrow-h">→</span><div class="node-box node-flag font-semibold">依是否 🚩留學青城 進入下方終局分流！</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 卡片 3: 終局分流 唐芳贈丹 vs 九轉輪迴 -->
+<div class="sec-card sec-highlight">
+<div class="sec-card-head">
+<span class="sec-badge">階段 3（關鍵分流）</span>
+<span>🌟 《唐芳贈丹》 vs 《無能為力》</span>
+<span class="stat-tag">未留學青城拿 🚩唐芳贈丹免劍鬼；曾留學青城必湊心上雲裳＆🚩聽說寂滅三摩地</span>
+<button type="button" class="stage-jump-btn stage-jump-sm" data-jump-stage="4">階段4 ⤵</button>
+</div>
+<div class="track-flow">
+<div class="fork-col">
+<div class="fork-item">
+<span class="cond-pill">未 🚩留學青城</span>
+<span class="arrow-h">→</span>
+<div class="node-box shrink-0 font-semibold whitespace-nowrap">《唐芳贈丹》</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><div class="merge-item"><div class="node-box whitespace-nowrap">👉「乖乖聽話」</div></div></div>
+<div class="fork-item"><div class="merge-item"><div class="node-box whitespace-nowrap">👉「等妳回來」</div></div></div>
+<div class="fork-item"><div class="merge-item"><div class="node-box whitespace-nowrap">👉「不要走」<span class="stat-tag">道-1/體-1</span></div></div></div>
+</div>
+<span class="arrow-h">→</span>
+<div class="node-box node-flag wide shrink-0">
+<div>設 <b>🚩唐芳贈丹</b><span class="text-[12px] text-[var(--muted-foreground)]">（免劍鬼）</span> → 唐門送行</div>
+<div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+<div>• 心上人雲裳：<span class="stat-tag">心-30</span></div>
+<div>• 雲裳≧50：得 📖<b>《雲裳劍法》</b>（葉氏離去）</div>
+</div>
+</div>
+</div>
+<div class="fork-item">
+<span class="cond-pill cond-win">曾 🚩留學青城</span>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><div class="node-box wide">
+  <div>非心上雲裳 或 未 🚩聽說寂滅三摩地</div>
+  <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+    <div>→ 事件結束（無秘笈）</div>
+  </div>
+</div></div>
+<div class="fork-item">
+<div class="node-box node-flag shrink-0" style="max-width:210px;"><div>心上雲裳 ＆ 🚩寂滅三摩地</div><div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5"><div>《無能為力》</div></div></div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item">
+<div class="merge-item">
+<div class="node-box shrink-0 whitespace-nowrap" style="flex:0 0 auto !important;">👉「洗耳恭聽」<span class="stat-tag">修+1</span></div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><div class="merge-item"><div class="node-box">👉「沒有對錯」<span class="stat-tag">學+1/修+1</span></div></div></div>
+<div class="fork-item"><div class="merge-item"><div class="node-box">👉「我怎麼知道」<span class="stat-tag">學-1/道-1</span></div></div></div>
+</div>
+</div>
+</div>
+<div class="fork-item"><div class="merge-item"><div class="node-box">👉「妳別岔開話題」<span class="stat-tag">處+1 / 修-1</span></div></div></div>
+</div>
+<span class="arrow-h">→</span>
+<button type="button" class="stage-jump-btn" data-jump-stage="4">階段4 ⤵</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 卡片 4: 九轉輪迴領書 -->
+<div class="sec-card sec-highlight">
+<div class="sec-card-head">
+<span class="sec-badge">階段 4（領取秘笈）</span>
+<span>📖 《九轉輪迴》→ 葉氏留唐門＆獲得《九轉殘篇》</span>
+</div>
+<div class="track-flow">
+<div class="node-box shrink-0 font-semibold whitespace-nowrap">《九轉輪迴》</div>
+<div class="stem-h"></div>
+<div class="fork-col">
+<div class="fork-item"><div class="merge-item"><div class="node-box whitespace-nowrap">👉「認同」<span class="stat-tag">性+1</span></div></div></div>
+<div class="fork-item"><div class="merge-item"><div class="node-box whitespace-nowrap">👉「不予置評」<span class="stat-tag">性-1</span></div></div></div>
+</div>
+<span class="arrow-h">→</span>
+<div class="node-box node-flag shrink-0 font-semibold text-[var(--success)]">葉氏留唐門 ＋ 得 📖《九轉殘篇》！</div>
+</div>
+</div>
+</div>
+<!-- Bottom Tip & Controls -->
+<div class="flex items-center justify-between gap-3 pt-2.5 border-t border-[var(--card-border)]">
+<div class="text-[13.5px] text-[var(--muted-foreground)] leading-snug" id="tip-box"></div>
+<div class="flex items-center gap-1.5 shrink-0">
+<button class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer" id="prev-btn" onclick="moveStep(-1)">← 上一階段</button>
+<button class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer" id="next-btn" onclick="moveStep(1)">下一階段 →</button>
+</div>
+</div>
+</div>
+ <script>
+    const tips = [
+      "💡 破廟線且有青城留學時，12月上《葉雲舟歸來》達雲裳≧30＆醫術≧3可設【🚩聽說寂滅三摩地】；想刷 💀生死簿102「狼的宵夜」需搶點心殘渣戰敗且唐錚＜30再敗於野狼！",
+      "💡 3年1月上《葉氏兄妹離去》必骰出≧80並選「勸葉雲舟留」，先問雲裳傷情再問療法，才能拿到【🚩唐芳贈丹】或青城線【《九轉殘篇》】救活葉雲裳！"
+    ];
+    let currentStep = 0;
+    const maxStep = tips.length - 1;
+
+    function setStep(idx) {
+      currentStep = Math.max(0, Math.min(maxStep, idx));
+      document.querySelectorAll('.stage-panel').forEach((el, i) => el.classList.toggle('hidden', i !== currentStep));
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const active = Number(btn.dataset.step) === currentStep;
+        btn.style.background = active ? 'var(--primary)' : 'var(--card)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+      });
+      const tipBox = document.getElementById('tip-box');
+      if (tipBox) tipBox.textContent = tips[currentStep] || '';
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      if (prevBtn) prevBtn.disabled = currentStep === 0;
+      if (nextBtn) nextBtn.disabled = currentStep === maxStep;
+    }
+
+    function moveStep(delta) { setStep(currentStep + delta); }
+    document.querySelectorAll('.step-btn').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.step))));
+    setStep(0);
+  </script>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        const ref = document.referrer ? decodeURIComponent(document.referrer) : '';
+        const backBooks = document.getElementById('lom-back-books');
+        if (backBooks && ref.includes('sys-07-')) backBooks.classList.remove('hidden');
+        const backTrain = document.getElementById('lom-back-train');
+        if (backTrain && ref.includes('sys-03-')) backTrain.classList.remove('hidden');
+      } catch (_) {}
+      const backEl = document.getElementById('lom-back-index');
+      if (!backEl) return;
+      try {
+        let backHash = '';
+        if (document.referrer && document.referrer.includes('index.html') && document.referrer.includes('#')) {
+          backHash = document.referrer.split('#')[1];
+        } else {
+          const raw = sessionStorage.getItem('lom_index_filter_v1') || localStorage.getItem('lom_index_filter_v1');
+          if (raw) {
+            const st = JSON.parse(raw) || {};
+            const p = new URLSearchParams();
+            if (st.view && st.view !== 'cards') p.set('view', st.view);
+            if (st.cat && st.cat !== 'all') p.set('cat', st.cat);
+            if (st.onlyTodo) p.set('todo', '1');
+            if (st.q) p.set('q', st.q);
+            backHash = p.toString();
+          }
+        }
+        const p = new URLSearchParams(backHash);
+        const sraw = sessionStorage.getItem('lom_index_scroll_v1') || localStorage.getItem('lom_index_scroll_v1');
+        if (sraw) {
+          const sc = JSON.parse(sraw) || {};
+          if (sc.y && sc.y > 0) p.set('y', String(Math.round(sc.y)));
+        }
+        const qs = p.toString();
+        if (qs) backEl.href = 'index.html#' + qs;
+      } catch (_) {}
+    })();
+    (function setupStickyBanners() {
+      const topbar = document.getElementById('lom-sticky-topbar');
+      const tabsEl = document.getElementById('tabs');
+      if (tabsEl) {
+        const banner = (tabsEl.parentElement && tabsEl.parentElement.classList.contains('lom-ui'))
+          ? tabsEl
+          : tabsEl.parentElement;
+        if (banner) banner.classList.add('lom-sticky-tabs');
+      }
+      function syncTopbarHeight() {
+        if (!topbar) return;
+        document.documentElement.style.setProperty('--lom-topbar-h', topbar.offsetHeight + 'px');
+      }
+      syncTopbarHeight();
+      window.addEventListener('resize', syncTopbarHeight);
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarHeight).observe(topbar);
+      }
+    })();
+    (function setupStageJump() {
+      let hlTimer = null;
+      let clearTimer = null;
+      function findSecCardByStageNum(root, stageNum) {
+        const numStr = String(stageNum).trim();
+        const re = new RegExp('階段' + numStr + '(?![0-9])');
+        const cards = root.querySelectorAll('.sec-card');
+        for (const card of cards) {
+          const badge = card.querySelector('.sec-badge');
+          if (!badge) continue;
+          const txt = (badge.textContent || '').replace(/[ 　]+/g, '');
+          if (re.test(txt)) return card;
+        }
+        return null;
+      }
+      window.jumpToStage = function(stageNum, triggerEl) {
+        const currentPanel = (triggerEl && triggerEl.closest('.stage-panel'))
+          || document.querySelector('.stage-panel:not(.hidden)')
+          || document;
+        let target = findSecCardByStageNum(currentPanel, stageNum);
+        if (!target) {
+          target = findSecCardByStageNum(document, stageNum);
+          if (target) {
+            const ownerPanel = target.closest('.stage-panel');
+            if (ownerPanel && ownerPanel.classList.contains('hidden') && typeof window.setStep === 'function') {
+              const panels = Array.from(document.querySelectorAll('.stage-panel'));
+              const idx = panels.indexOf(ownerPanel);
+              if (idx >= 0) window.setStep(idx);
+            }
+          }
+        }
+        if (!target) return;
+        const topbar = document.getElementById('lom-sticky-topbar');
+        const stickyTabs = document.querySelector('.lom-sticky-tabs');
+        const stickyBottom = stickyTabs
+          ? stickyTabs.getBoundingClientRect().bottom
+          : (topbar ? topbar.getBoundingClientRect().bottom : 0);
+        const viewTop = stickyBottom + 8;
+        const viewBottom = window.innerHeight - 8;
+        const rect = target.getBoundingClientRect();
+        const isFullyVisible = rect.top >= viewTop && rect.bottom <= viewBottom;
+        const isTallCardAligned = rect.height > (viewBottom - viewTop)
+          && rect.top >= viewTop && rect.top <= viewTop + 48;
+        const needScroll = !(isFullyVisible || isTallCardAligned);
+        if (needScroll) {
+          const targetY = Math.max(0, rect.top + window.scrollY - (stickyBottom + 16));
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.lom-stage-hl-c').forEach(el => el.classList.remove('lom-stage-hl-c'));
+        void target.offsetWidth;
+        clearTimeout(hlTimer);
+        clearTimeout(clearTimer);
+        const triggerHl = () => {
+          target.classList.add('lom-stage-hl-c');
+          clearTimer = setTimeout(() => target.classList.remove('lom-stage-hl-c'), 1850);
+        };
+        if (needScroll) {
+          hlTimer = setTimeout(triggerHl, 220);
+        } else {
+          triggerHl();
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-jump-stage]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        window.jumpToStage(btn.getAttribute('data-jump-stage'), btn);
+      });
+    })();
+  </script>
+  <script src="collection_db.js"></script>
+  <script src="progress_seed.js"></script>
+  <script src="collection_tracker.js"></script>
+  <script src="search_index.js"></script>
+  <script src="global_search.js"></script>
+</body>
+</html>

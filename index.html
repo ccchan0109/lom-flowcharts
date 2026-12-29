@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>活俠傳互動事件流程圖鑑 (wiki_flowcharts)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --background: #111214;
+      --foreground: #f3f4f6;
+      --card: #1b1d21;
+      --card-border: #2e3138;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body.standalone-page {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    #lom-sticky-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--background) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+    }
+    .lom-sticky-tabs {
+      position: sticky;
+      top: var(--lom-topbar-h, 48px);
+      z-index: 35;
+      background: color-mix(in srgb, var(--background) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem !important;
+      margin-top: -0.5rem;
+      box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      *::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--card) 55%, transparent);
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border));
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground));
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 42%, var(--card-border)) transparent;
+      }
+    }
+    /* 同子事件跨階段跳轉按鈕 & 候選 1 金黃底色＋徽章點亮彈跳 */
+    .sec-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sec-card > .sec-card-head {
+      margin: -0.85rem -1rem 0.7rem !important;
+      padding: 0.65rem 1rem 0.6rem !important;
+      border-radius: 0.8rem 0.8rem 0 0;
+      transition: background-color 0.2s ease;
+    }
+    .stage-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 52%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stage-jump-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 20%, var(--card));
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .stage-jump-btn:active {
+      transform: translateY(0);
+    }
+    .stage-jump-btn.stage-jump-sm {
+      padding: 1px 7px;
+      font-size: 12px;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    @keyframes lom-hl-amber-card {
+      0% {
+        background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+        border-color: var(--warning);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+      }
+      70% {
+        background-color: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 75%, var(--card-border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 16%, transparent);
+      }
+      100% {
+        background-color: color-mix(in srgb, var(--card) 58%, transparent);
+        border-color: var(--card-border);
+        box-shadow: none;
+      }
+    }
+    @keyframes lom-hl-amber-head {
+      0%, 100% { background-color: transparent; }
+      18%, 68% { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
+    }
+    @keyframes lom-hl-amber-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      22% {
+        transform: scale(1.1);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+      65% {
+        transform: scale(1.04);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+    }
+    .lom-stage-hl-c {
+      animation: lom-hl-amber-card 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head {
+      animation: lom-hl-amber-head 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head > .sec-badge {
+      animation: lom-hl-amber-badge 1.65s ease forwards;
+    }
+
+  </style>
+  <script>
+    try { if (localStorage.getItem('lom_theme_v1') === 'light') document.documentElement.classList.add('light'); } catch (_) {}
+    function toggleLomTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('lom_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
+      if (window.LOM_Timeline) window.LOM_Timeline.redrawLines();
+    }
+  </script>
+</head>
+<body class="standalone-page antialiased p-5 md:p-8">
+  <div class="max-w-[96vw] 2xl:max-w-[1600px] mx-auto space-y-5">
+    <!-- 1. 極簡純淨標題列 -->
+    <div class="flex items-center justify-between gap-4 pb-3.5 border-b border-[var(--card-border)]">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">📜 活俠傳互動事件流程圖鑑</h1>
+        <p class="text-[13px] text-[var(--muted-foreground)] mt-0.5">
+          共收錄 70 份互動流程圖與系統圖鑑｜支援生死簿・汗青書・風雲史刷圖雷達連動
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-lom-open-search title="全域全文搜尋 (Ctrl+K)" aria-label="全域全文搜尋 (Ctrl+K)" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[16px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🔍
+        </button>
+        <button onclick="toggleLomTheme()" title="切換深色／淺色主題" aria-label="切換深色／淺色主題" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[16px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🌗
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. 左右等高三面板（3:3:3）：「全收集刷圖進度中心」＋「女角結緣攻略」＋「系統＆日常速查庫」 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <div id="lom-index-dashboard" class="lg:col-span-4"></div>
+
+      <div class="lg:col-span-4 p-4 rounded-xl border border-[var(--card-border)] bg-[var(--card)] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-[15px]">💕 女角結緣攻略</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="girl0-唐默鈴結緣攻略.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">🎀 唐默鈴</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">比武招親 · 守唐門</div>
+          </a>
+          <a href="girl2-葉雲裳結緣攻略.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">🌿 葉雲裳</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">九轉殘篇 · 續命線</div>
+          </a>
+          <a href="girl3-虞小梅結緣攻略.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">🌸 虞小梅</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">鶴崖劫獄 · 江陵投靠</div>
+          </a>
+          <a href="girl5-夏侯蘭結緣攻略.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">❄️ 夏侯蘭</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">奪魄拜師 · 雪山行</div>
+          </a>
+          <a href="girl6-郁竹結緣攻略.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">🔨 郁竹</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">鐵拳返家 · 虎戰車</div>
+          </a>
+          <a href="girl8-龍湘結緣攻略.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">🍗 龍湘</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">外堡錦香 · 飛俠線</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 p-4 rounded-xl border border-[var(--card-border)] bg-[var(--card)] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-[15px]">🧭 系統＆日常速查庫</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <a href="sys-07-全武學秘笈與技能互動圖鑑.html" class="px-2.5 py-1.5 rounded-lg border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_11%,var(--background))] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] text-[var(--primary)] truncate">📖 武學＆技能</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">97秘笈 · 89技能</div>
+          </a>
+          <a href="sys-03-養成指令收益與隨機事件速查圖.html" class="px-2.5 py-1.5 rounded-lg border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_11%,var(--background))] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] text-[var(--primary)] truncate">📅 養成＆機率庫</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">66指令 · 心相%</div>
+          </a>
+          <a href="sys-02-四師兄商店限時秘笈與入手路線全集.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">💰 四師兄商店</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">限時絕版 · 折扣</div>
+          </a>
+          <a href="sys-01-鍛冶與煉丹開發路線圖.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">⚒️ 鍛冶＆煉丹</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">武器暗器 · 靈丹</div>
+          </a>
+          <a href="sys-05-戰鬥指令相剋與全技能狀態圖鑑.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">⚔️ 單挑＆氣量</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">相剋環 · 性情表</div>
+          </a>
+          <a href="sys-06-夢境心上人與重要配角好感入隊全表.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">💭 夢境＆配角</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">變心夢 · 9配角</div>
+          </a>
+          <a href="sys-04-隱藏參數與西武林各派結盟速查圖.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">📊 隱藏參數結盟</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">總點數 · 公審出使</div>
+          </a>
+          <a href="0-0-1-四師兄閒聊與彈珠台全集.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">🎯 閒聊＆彈珠台</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">胖子 · 後路 · 獎品</div>
+          </a>
+          <a href="0-0-2-唐門例會規模與外堡設施.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors min-w-0">
+            <div class="font-semibold text-[12.8px] truncate">🏛️ 例會＆設施</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">門派規模 · 五設施</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 整合式置頂吸附工具列（雙排：主控列 ＋ 情境動態導覽列） -->
+    <div id="lom-sticky-toolbar" class="sticky top-0 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 py-2.5 border-b border-[var(--card-border)] space-y-2 backdrop-blur-md" style="background:color-mix(in srgb, var(--background) 88%, transparent);">
+      <!-- Row 1: 主視圖切換 ＋ 搜尋 ＋ 未刷篩選 ＋ 筆數 -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap flex-1 min-w-0">
+          <div class="inline-flex rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-0.5 shrink-0">
+            <button type="button" id="lom-view-timeline-btn" class="px-3 py-1 rounded-md text-[13px] font-semibold cursor-pointer transition-colors">
+              ⏳ 年月旬時間軸
+            </button>
+            <button type="button" id="lom-view-cards-btn" class="px-3 py-1 rounded-md text-[13px] font-semibold cursor-pointer transition-colors">
+              🗂️ 卡片圖鑑
+            </button>
+          </div>
+          <div class="relative flex items-center w-full sm:w-64">
+            <input id="search" type="text" placeholder="⚡ 過濾事件名稱、人物或標籤..." class="w-full pl-3.5 pr-8 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[13px] focus:outline-none focus:border-[var(--primary)]" />
+            <button id="clear-search" type="button" title="清除過濾" class="hidden absolute right-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-[13px] px-1 cursor-pointer">✕</button>
+          </div>
+          <label class="flex items-center gap-1.5 text-[12.8px] cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">
+            <input type="checkbox" id="lom-only-todo-charts" class="accent-[var(--primary)] cursor-pointer" />
+            <span id="lom-only-todo-label">僅顯示未刷項目</span>
+          </label>
+          <label id="lom-tl-lines-wrap" class="group relative flex items-center gap-1.5 text-[12.8px] cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">
+            <input type="checkbox" id="lom-tl-always-lines" class="accent-[var(--primary)] cursor-pointer" />
+            <span>顯示連動線</span>
+            <span class="text-[11px] text-[var(--muted-foreground)] leading-none">ⓘ</span>
+            <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-0 top-full mt-2 z-50 w-72 p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--card)] text-[12px] text-[var(--foreground)] shadow-lg leading-relaxed">
+              <div class="font-semibold mb-1">🔗 時間軸事件連動線</div>
+              <div class="text-[var(--muted-foreground)]">• <b>勾選</b>：常駐顯示淡色弧線，串連跨旬事件的「🟢 開啟 → 🔴 截止」與前後續關聯。</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">• <b>取消</b>：平時保持畫面簡潔，僅於滑鼠移至卡片時高亮聚光該事件連線。</div>
+            </div>
+          </label>
+        </div>
+        <div class="text-[12.8px] text-[var(--muted-foreground)] shrink-0">
+          顯示 <span id="count-num" class="font-semibold text-[var(--foreground)]">70</span> <span id="count-unit">/ 70 份</span>
+        </div>
+      </div>
+
+      <!-- Row 2: 情境動態分類／年份快跳與路線列 -->
+      <div id="cat-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
+
+    <div id="grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    <div id="lom-timeline-root" class="hidden"></div>
+  </div>
+
+  <script src="collection_db.js"></script>
+  <script src="progress_seed.js"></script>
+  <script src="timeline_view.js"></script>
+  <script src="search_index.js"></script>
+  <script src="global_search.js"></script>
+  <script>
+    const items = [{"slug": "0-0-1-四師兄閒聊與彈珠台全集", "title": "四師兄閒聊＆彈珠台全集（挑戰全力胖子・我的實力／夏侯蘭稱呼・後路・天遁劍法・彈珠台獎品＆修理）", "time": "全時期通用（男弟子房四師兄互動）", "tags": ["四師兄", "唐惟元", "實力評論", "我的實力", "夏侯蘭", "後路", "彈珠台", "全真天遁劍法", "梅鄉清供", "手抄全真劍法", "郁竹", "生死簿91"], "source": "wiki_md/event/simple/0-0-0-四師兄閒聊.md ＋ wiki_md/system/pinball.md", "updated_at": "2026-12-02 18:05", "collectibles": ["be-91"]}, {"slug": "0-0-2-唐門例會規模與外堡設施", "title": "唐門例會全解鎖表（門派規模晉升・五大外圍設施贖回＆六大特殊奇具提案）", "time": "每月上旬固定會議（唐門經營與設施解鎖）", "tags": ["唐門例會", "門派規模", "外堡", "藥鋪", "茶肆", "溫泉", "義田", "唐門牙粉", "崆峒那些事兒", "狂劍客出沒", "反攻飛石幫"], "source": "wiki_md/system/training/sect-meeting.md", "updated_at": "2026-12-02 18:05", "collectibles": []}, {"slug": "0-0-3-唐家大院日常與後山溫泉事件", "title": "開局初遇＆同門關懷（初識大師兄／唐錚・小師妹練操・找樂子領逍遙遊腿法・同門關懷）", "time": "第一年四月上旬～五月下旬（唐家大院開局設施初遇＆奇遇）", "tags": ["唐布衣", "逍遙遊腿法", "擲石問天", "生死簿7", "生死簿4", "初識唐錚", "小師妹練操", "同門關懷", "遭遇小師妹", "三師兄閒聊"], "source": "wiki_md/system/training/index.md", "updated_at": "2026-12-02 18:05", "collectibles": ["be-7", "be-4"]}, {"slug": "1-04-1-開局條件觸發支線全集", "title": "開局條件觸發支線全集（偷懶怪・龍湘霸王餐・運功療傷）", "time": "第一年四月上旬～第二年十二月下旬（貢獻／行商／練功場條件觸發）", "tags": ["偷懶怪", "唐門叛徒", "龍湘霸王餐", "運功療傷", "汗青書04"], "source": "wiki_md/event/simple/1-04-1-偷懶怪.md ＋ 1-04-1-龍湘霸王餐.md ＋ 1-05-1-運功療傷.md", "updated_at": "2026-12-25 15:10", "collectibles": ["end-4"]}, {"slug": "1-04-3-初遇葉氏兄妹", "title": "初遇葉氏兄妹", "time": "1年4月下旬～9月上旬｜四師兄好感≥15", "tags": ["葉雲裳", "葉雲舟", "點蒼劍譜", "生死簿1", "生死簿5", "生死簿6"], "source": "wiki_md/event/simple/1-04-3-初遇葉氏兄妹.md", "updated_at": "2026-11-29 07:46", "collectibles": ["be-5", "be-1", "be-6"]}, {"slug": "1-06-1-掌門的安排與無可救藥Demo線全集", "title": "一年春夏開局主線（開局照鏡子・蒙面人四書・貢獻評點・掌門的安排）", "time": "第一年四月上旬～六月上旬（第一年開局必經主線）", "tags": ["遊戲開局", "第一晚", "蒙面人開導", "貢獻評點", "掌門的安排", "汗青書06", "生死簿10", "風雲史05", "風雲史07"], "source": "wiki_md/event/simple/1-04-1-遊戲開局.md ＋ 1-04-2-蒙面人開導.md ＋ 1-05-1-貢獻評點.md ＋ 1-06-1-掌門的安排.md", "updated_at": "2026-12-25 15:10", "collectibles": ["ach-5", "be-10", "end-6", "ach-7"]}, {"slug": "1-06-2-燒字畫與呂翁討債", "title": "掌門召集燒字畫＆呂翁討債全分支（複方薄荷茶 ／ 被先生歧視滅口）", "time": "第一年六月上旬～七月上旬", "tags": ["呂翁討債", "燒字畫", "複方薄荷茶", "唐錚", "唐默鈴", "生死簿8"], "source": "wiki_md/event/simple/1-06-1-掌門的安排.md ＋ 1-07-1-呂翁討債.md", "updated_at": "2026-12-02 17:35", "collectibles": ["be-8"]}, {"slug": "1-07-3-段考事件全集", "title": "段考事件全集（初次 / 唐門例行 / 特訓 / 青城）", "time": "1年5月下、1年7/9月下、2年1/11月下、3年12月上", "tags": ["段考", "唐錚", "唐陞", "生死簿4", "生死簿10", "生死簿96", "青城段考", "特訓段考", "初次唐門例會"], "source": "wiki_md/event/simple/1-07-3-唐門段考.md", "updated_at": "2026-11-29 07:46", "collectibles": ["be-10", "be-4", "be-96"]}, {"slug": "1-08-1-葉氏留宿至唐芳歸來", "title": "葉氏留宿事件串（武穆王寶藏 → 葉氏行蹤風波 → 唐錚診斷 → 唐芳歸來 → 下山郊遊）", "time": "1年8月上～2年3月上", "tags": ["葉雲裳", "葉雲舟", "唐錚", "唐芳", "上官螢", "難經", "下山郊遊", "生死簿50", "生死簿51", "卡牌決鬥"], "source": "wiki_md/event/simple/1-08-1-葉氏行蹤風波.md ＋ 1-09-2-下山郊遊.md, wiki_md/event/simple/1-09-2-卡牌決鬥.md", "updated_at": "2026-12-02 17:35", "collectibles": ["be-50", "be-51", "be-8"]}, {"slug": "1-08-2-唐門財務改善與上官螢送禮", "title": "唐門財務改善＆上官螢送禮全分支（四師兄禮物 → 泡茶龍鳳團茶 ／ 焚香制裁 → 入住唐門）", "time": "第一年八月上旬～第二年四月下旬（唐門負債≦9000自動觸發）", "tags": ["上官螢", "唐門財務改善", "唐惟元", "全真劍法", "彼岸仙香", "生死簿49"], "source": "wiki_md/event/simple/1-08-1-唐門財務改善.md", "updated_at": "2026-12-02 17:52", "collectibles": ["be-49"]}, {"slug": "1-08-3-廣州軼聞與晁和入門支線", "title": "晁和冒牌貨全支線（廣州軼聞／假字據雙入口 → 假趙活登場 → 晁和入門＆假劈柴 → 伙房假請客）", "time": "第一年七月中旬～第二年四月下旬（晁和入門連鎖支線）", "tags": ["晁和", "廣州軼聞", "假字據", "假趙活", "假劈柴", "伙房假請客", "生死簿61", "生死簿62"], "source": "wiki_md/event/simple/1-07-1-廣州軼聞.md ＋ 1-08-2-假字據.md ＋ 1-08-2-假趙活登場.md ＋ 1-08-3-晁和入門.md", "updated_at": "2026-12-02 19:10", "collectibles": ["be-61", "be-62"]}, {"slug": "1-09-1-初識龍湘與入住外堡支線", "title": "初識龍湘＆入住外堡支線（四師兄抓公差 → 龍湘遭竊入住外堡 → 姜記肉包）", "time": "第一年四月下旬～第二年五月下旬（龍湘第一年連鎖事件）", "tags": ["龍湘", "四師兄抓公差", "盲劍客", "龍湘遭竊", "姜記肉包", "南宮風流扇", "龍吟功", "生死簿", "汗青書17"], "source": "wiki_md/event/simple/1-09-1-初識龍湘.md ＋ 1-09-2-四師兄抓公差.md ＋ 1-09-3-龍湘遭竊.md", "updated_at": "2026-12-02 17:35", "collectibles": ["be-47", "be-48", "end-17", "be-53", "be-85", "be-86"]}, {"slug": "1-09-2-丐幫嵩山打架與初識富貴福韞", "title": "丐幫嵩山打架＆初識富貴福韞（初識李富貴・樊嘯天 → 初識福韞＆唐大鯨入門）", "time": "第一年八月下旬～第二年四月下旬（前置：🚩晁和已入門）", "tags": ["丐幫與嵩山打架", "李富貴", "樊嘯天", "福韞", "唐大鯨", "逐浪訣", "翻浪刀法", "太平聖惠方", "生死簿53", "生死簿87"], "source": "wiki_md/event/simple/1-08-3-丐幫與嵩山打架.md ＋ 1-09-2-初識李富貴、樊嘯天.md ＋ 1-09-2-初識福韞.md", "updated_at": "2026-12-02 19:10", "collectibles": ["be-53", "be-87"]}, {"slug": "1-10-1-南宮壽宴全集", "title": "第一年南宮壽宴全集（壽宴準備 → 夔州捉譚霸刀＆江陵打工 ／ 一般席）", "time": "第一年十月上旬～十二月上旬（第一年壓軸主線）", "tags": ["南宮壽宴", "譚霸刀", "上官螢", "南宮深", "南宮淺", "阿摩搪牆拳", "太祖長拳", "鬼面郎中", "地獄道", "生死簿1", "生死簿11", "汗青書07"], "source": "wiki_md/event/simple/1-10-1-壽宴準備.md ＋ 1-11-1-初到江陵.md ＋ 1-12-1-南宮壽宴.md", "updated_at": "2026-11-29 20:45", "collectibles": ["be-1", "be-11", "end-7"]}, {"slug": "2-02-1-留學討論與不留學唐門支線全集", "title": "第二年不留學唐門支線全集（留學生衝突刷六派好感・唐門鬧鬼・峨嵋狄傲・唐衫拜門）", "time": "第二年二月上旬～五月下旬＆三年一月上（不留學留唐線）", "tags": ["留學討論", "留學生來訪", "留學生衝突", "唐門鬧鬼", "峨嵋狄傲", "唐嬌嬌", "唐衫", "柴刀八斬法", "八門鎖金刀", "汗青書"], "source": "wiki_md/event/simple/2-02-1-留學討論.md ＋ 2-03-1-留學生衝突.md ＋ 2-05-1-峨嵋狄傲.md", "updated_at": "2026-12-02 15:45", "collectibles": ["end-50"]}, {"slug": "2-03-0-崆峒留學四門路線導覽", "title": "崆峒留學・四門路線導覽（飛天／奪魄／鐵拳／玄功專屬・共通主線・跨門防撞車總圖）", "time": "第二年三月上旬～八月上旬（四門視角切換總覽）", "tags": ["崆峒留學", "飛天門", "奪魄門", "鐵拳門", "玄功門", "虞小梅", "夏侯蘭", "郁竹", "魏菊", "防踩坑"], "source": "wiki_md/event/story-simple-table.md ＋ 2-03-1 ～ 2-08-1", "updated_at": "2026-12-05 19:19", "collectibles": ["be-16", "be-15", "be-14", "be-13", "be-12", "be-106", "be-107", "be-120", "be-108", "be-60", "be-36", "be-1", "be-39", "be-111", "end-23", "ach-2", "ach-9", "be-122"]}, {"slug": "2-03-1-崆峒留學與季試全集", "title": "崆峒留學四門主線全集（入學抽籤＆四門秘笈 → 鶴手出遊 → 崆峒季試＆全勝獎勵）", "time": "第二年三月上旬 → 三月中旬 → 五月下旬（四門共通固定試煉主線）", "tags": ["崆峒留學", "入學抽籤", "鶴手出遊", "玄功晨活", "崆峒季試", "虞小梅", "郁竹", "魏菊", "瑞笙", "南宮淺", "仙鶴迷蹤拳", "焚心火印", "崆峒玄兵鍛法", "宋詞選集", "生活雙俠", "生死簿12", "生死簿13", "生死簿60"], "source": "wiki_md/event/simple/2-03-1-崆峒留學.md ＋ 2-03-2-鶴手出遊.md ＋ 2-05-3-崆峒季試.md", "updated_at": "2026-12-05 23:05", "collectibles": ["be-13", "be-12", "be-60", "ach-9"]}, {"slug": "2-03-2-崆峒窩居衝突與賭場搶劫", "title": "崆峒公共奇遇全集（窩居衝突・無色賭場搶劫＆四門共通崆峒探險隊）", "time": "第二年三月～七月（四門共通公共養成地點奇遇）", "tags": ["崆峒留學", "窩居衝突", "崆峒搶劫", "崆峒探險隊", "楊家練兵操", "道藏", "孫子兵法", "虞小梅", "郁竹", "南宮淺", "生死簿13", "生死簿14", "生死簿120"], "source": "wiki_md/event/simple/2-03-1-窩居衝突.md ＋ 2-03-1-崆峒搶劫.md ＋ 2-04-1-崆峒探險隊.md", "updated_at": "2026-12-05 23:25", "collectibles": ["be-14", "be-13", "be-120"]}, {"slug": "2-03-3-飛天霸凌大鐵鋪與鎮魂獄", "title": "飛天霸凌・大鐵鋪遭竊＆鎮魂獄全集（雙線入獄 → 獄中閒聊＆坐牢 → 鶴崖／神兵帖開啟）", "time": "第二年三月上旬～五月中旬（飛天殿修練／鐵拳巷觸發 → 鎮魂獄匯流支線）", "tags": ["崆峒留學", "飛天門霸凌", "初入鐵拳巷", "大鐵鋪遭竊", "郁竹求學", "鎮魂獄", "銅臭俠", "可疑人士", "鐵拳門貴客", "開啟鶴崖", "虞小梅", "郁竹", "瑞笙", "南宮淺", "生死簿16", "生死簿106", "生死簿121"], "source": "wiki_md/event/simple/2-03-1-初入鐵拳巷.md ＋ 2-03-3-飛天門霸凌.md ＋ 2-03-3-大鐵鋪遭竊.md ＋ 2-03-3-郁竹求學.md ＋ 2-03-3-鎮魂獄羈押.md", "updated_at": "2026-12-05 23:05", "collectibles": ["be-16", "be-121", "be-106"]}, {"slug": "2-03-4-飛天門鶴崖與惡霸小梅", "title": "飛天門專屬支線全集（鶴崖火閃電・瑞笙被騙・小梅共舞＆惡霸虞小梅）", "time": "第二年三月下旬～七月中旬（飛天門專屬秘境與劇情線）", "tags": ["崆峒留學", "飛天門", "鶴崖", "火閃電", "瑞笙被騙", "小梅共舞", "惡霸虞小梅", "虞小梅", "手抄仙鶴迷蹤拳", "讀勢", "生死簿36", "生死簿107"], "source": "wiki_md/event/simple/2-03-3-鶴崖事件集.md ＋ 2-04-1-小梅共舞.md ＋ 2-05-3-鶴崖季試檢討.md ＋ 2-07-2-惡霸虞小梅.md", "updated_at": "2026-12-05 23:25", "collectibles": ["be-107", "be-36"]}, {"slug": "2-04-1-郁竹返家省親全集", "title": "郁竹返家省親全集（雙觸發來源 → 返家路程 → 小鎮地攤 → 客棧團圓 → 家人反目 → 湖畔關心）", "time": "第二年四月上旬～六月下旬（崆峒留學大型同行支線）", "tags": ["郁竹返家", "郁竹", "虞小梅", "余公子", "湘妃折梅手", "聽雲木劍", "青衣大聖", "青色霍閃", "撲屎鵰", "調戲郁竹", "生死簿39", "生死簿108", "生死簿109", "生死簿110"], "source": "wiki_md/event/simple/2-04-1-郁竹返家準備.md ＋ 2-04-2-返家路程.md ＋ 2-04-2-小鎮休憩.md ＋ 2-04-2-客棧團圓.md ＋ 2-04-2-家人反目.md ＋ 2-04-2-關心郁竹.md", "updated_at": "2026-11-29 21:01", "collectibles": ["be-108", "be-39", "be-109", "be-110"]}, {"slug": "2-04-2-奪魄門衣服遭竊與奪魄森林", "title": "奪魄門夏侯蘭支線全集（衣服遭竊拜師 → 奪魄森林修練 → 助你收心＆雪山始末）", "time": "第二年四月上旬～七月下旬（奪魄門專屬拜師與奪魄森林事件集）", "tags": ["崆峒留學", "奪魄門", "夏侯蘭", "衣服遭竊", "奪魄森林", "助你收心", "雪山始末", "樊嘯天", "上官螢", "白猿通臂拳", "登雲踏·望月", "雪山心法", "汗青書23", "生死簿20", "生死簿68"], "source": "wiki_md/event/simple/2-04-1-衣服遭竊.md ＋ 2-04-1-奪魄森林事件集.md ＋ 2-04-1-助你收心.md", "updated_at": "2026-12-05 23:25", "collectibles": ["be-68", "be-20", "end-23"]}, {"slug": "2-05-3-神兵帖系列事件全集", "title": "神兵帖系列事件全集（神兵會請帖 → 郁竹的煩惱／崆峒神雷劍 → 神兵鍛成＆劍閣到訪）", "time": "第二年五月下旬～第三年一月中旬（鐵拳巷跨門鍛劍連鎖支線）", "tags": ["崆峒留學", "鐵拳巷", "神兵帖", "神兵會請帖", "郁竹的煩惱", "崆峒神雷劍", "神兵鍛成", "兵器裝檢", "劍閣到訪", "郁竹", "虞小梅", "鐵飛龍", "醉拳", "壯士飛腕", "生死簿12", "生死簿111", "生死簿112"], "source": "wiki_md/event/simple/2-05-3-神兵會請帖.md ＋ 2-05-3-郁竹的煩惱.md ＋ 2-06-1-崆峒神雷劍.md ＋ 2-08-1-神兵鍛成.md ＋ 3-01-2-兵器裝檢.md ＋ 3-01-2-劍閣到訪.md", "updated_at": "2026-12-05 23:25", "collectibles": ["be-111", "be-112", "be-12"]}, {"slug": "2-06-1-離家出走與破廟迎敵", "title": "離家出走＆破廟迎敵全集（客棧／破廟分流 → 破廟密謀資訊量 → 唐門報信＆夜間協防）", "time": "第二年六月上旬～八月中旬（不留學平行主線）", "tags": ["不留學", "離家出走", "破廟密謀", "唐門迎敵", "火炎山鍛譜", "摺紙集", "生死簿19", "生死簿85", "生死簿92", "生死簿93", "生死簿94", "汗青書04", "汗青書51", "汗青書52"], "source": "wiki_md/event/simple/2-06-1-離家出走.md, wiki_md/event/simple/2-08-2-破廟密謀.md, wiki_md/event/simple/2-08-2-唐門報信.md, wiki_md/event/simple/2-08-2-唐門迎敵.md", "updatedAt": "2026-12-05", "collectibles": ["be-19", "be-85", "be-92", "be-30", "be-93", "be-43", "end-4", "end-21", "be-72", "be-73", "be-76", "be-94", "be-68", "be-11", "end-51", "end-52"]}, {"slug": "2-08-0-馳援南宮與四師兄會合", "title": "馳援南宮與四師兄會合", "time": "2年8月上～9月上｜崆峒留學尾聲赴荊州", "tags": ["馳援南宮", "四師兄會合", "夏侯蘭", "郁竹", "虞小梅", "樊嘯天", "揍狗拳", "天武門", "生死簿1"], "source": "wiki_md/event/simple/2-08-1-馳援南宮.md,wiki_md/event/simple/2-09-1-四師兄會合.md", "updated_at": "2026-12-12 22:20", "collectibles": ["be-1"]}, {"slug": "2-08-1-江陵圍城與襄陽行", "title": "江陵圍城大戰＆襄陽行全集（荊州會合 → 南宮作客＆夜遊 → 決戰前夜 → 江陵決戰 ／ 襄陽行）", "time": "第二年八月上旬～十月下旬（二年後半主線戰役與襄陽支線）", "tags": ["江陵圍城", "南宮家夜遊", "南宮橫釣魚", "江陵決戰", "襄陽行", "王二壯", "孟仙謠", "魏菊", "虞小梅", "揍狗拳", "很是用力踢", "南宮武備論", "巫山洞府九寶圖", "鐵琵琶功", "楊家練兵操", "生死簿20", "生死簿21", "生死簿26", "生死簿113"], "source": "wiki_md/event/simple/2-09-1-江陵圍城.md ＋ 2-10-1-江陵決戰.md ＋ 2-10-1-襄陽行.md", "updated_at": "2026-11-29 20:45", "collectibles": ["be-19", "be-20", "be-21", "be-26"]}, {"slug": "2-08-2-客棧巧遇龍淵與回歸唐門", "title": "離家出走「住客棧」線（巧遇龍淵 → 醫館養病 → 回歸唐門＆改投別派結局）", "time": "第二年八月下旬～十月上旬（不留學住客棧專屬因果鏈）", "tags": ["龍淵", "千面人魔", "回歸唐門", "改投別派", "江湖鬼蜮錄", "玄玄如意指", "唐門傳承小劍", "生死簿", "汗青書", "風雲史08", "江陵傳聞"], "source": "wiki_md/event/simple/2-08-2-巧遇龍淵.md ＋ 2-10-1-回歸唐門.md", "updated_at": "2026-12-02 17:35", "collectibles": ["be-53", "be-52", "ach-8", "be-54", "be-58", "be-59", "end-19", "end-21", "end-20"]}, {"slug": "2-08-3-青城留學主線全集", "title": "青城留學主線全集（青城醒轉＆申屠龍 → 青城排擠・鄒博嘉勉・八仙指 → 段考・趙逵上山＆逃離青城）", "time": "第二年八月下旬～十一月下旬（青城留學主線）", "tags": ["青城留學", "葉雲裳", "申屠龍", "趙逵", "無為丹法", "三五斬妖劍", "五氣朝元劍氣", "八仙指", "虎嘯功", "陰陽奪", "生死簿95", "生死簿96", "生死簿97", "生死簿98", "汗青書53"], "source": "wiki_md/event/simple/2-08-3-青城醒轉.md, wiki_md/event/simple/2-08-3-青城排擠.md, wiki_md/event/simple/2-09-1-雲裳逗留.md, wiki_md/event/simple/2-09-1-申屠贈禮.md, wiki_md/event/simple/2-09-3-鄒博嘉勉.md, wiki_md/event/simple/2-11-3-青城段考.md, wiki_md/event/simple/2-11-3-趙逵上山.md, wiki_md/event/simple/2-11-3-逃離青城.md", "updatedAt": "2026-12-05", "collectibles": ["be-95", "end-53", "end-20", "be-96", "be-53", "be-97", "be-13", "be-5", "be-72", "be-98"]}, {"slug": "2-09-1-拷問南宮己全分支", "title": "破廟迎敵・拷問南宮己全分支（肉體摧殘 ／ 精神傷害 ／ 藥櫃三大死法）", "time": "第二年九月上旬（住破廟迎敵後未赴青城留學自動觸發）", "tags": ["南宮己", "唐錚", "拷問南宮己", "生死簿99", "生死簿100", "生死簿101"], "source": "wiki_md/event/simple/2-09-1-拷問南宮己.md", "updated_at": "2026-12-02 17:35", "collectibles": ["be-101", "be-99", "be-100"]}, {"slug": "2-09-2-郁竹在江陵與虎戰車", "title": "郁竹在江陵與虎戰車", "time": "2年9月中～下旬｜江陵無所事事乘涼觸發", "tags": ["郁竹", "郁竹在江陵", "虎戰車", "南宮淺", "神兵帖", "江陵圍城"], "source": "wiki_md/event/simple/2-09-2-郁竹在江陵.md,wiki_md/event/simple/2-09-2-重逢郁竹.md,wiki_md/event/simple/2-09-2-組裝虎戰車.md,wiki_md/event/simple/2-09-2-測試虎戰車.md", "updated_at": "2026-12-13 16:08", "collectibles": []}, {"slug": "2-09-2-青城常風觀散步與申屠龍支線", "title": "青城常風觀散步＆申屠龍支線（《道長地位》擊退野豬＆《申屠遇襲》機率翻倍）", "time": "第二年八月下旬～十一月中旬（青城常風觀「散步」隨機觸發）", "tags": ["青城留學", "申屠龍", "鐵冠道人", "道長地位", "申屠遇襲"], "source": "wiki_md/event/simple/2-08-3-道長地位.md ＋ 2-09-3-申屠遇襲.md", "updated_at": "2026-12-05 18:17", "collectibles": []}, {"slug": "2-10-1-襄陽行全集", "title": "襄陽行全集", "time": "2年10月上～10月下｜心上人虞小梅限定分流", "tags": ["襄陽行", "虞小梅", "孟仙謠", "孟珙", "丁承烈", "胡嵩", "楊家練兵操", "破金策", "金葉子", "生死簿113"], "source": "wiki_md/event/simple/2-10-1-襄陽行.md,wiki_md/event/simple/2-10-1-前往襄陽.md,wiki_md/event/simple/2-10-1-涼亭避雨.md,wiki_md/event/simple/2-10-1-抵達襄陽.md,wiki_md/event/simple/2-10-1-入住別第.md,wiki_md/event/simple/2-10-1-詢問孟仙謠.md,wiki_md/event/simple/2-10-1-襄陽自由行動.md,wiki_md/event/simple/2-10-1-宋金糾紛.md,wiki_md/event/simple/2-10-1-失戀歸途.md", "updated_at": "2026-12-13 19:53", "collectibles": ["be-113"]}, {"slug": "2-10-2-江陵歸來與小梅投靠", "title": "江陵歸來・小梅投靠＆竹之心（返抵唐門・小梅日常三事件・郁竹拜師學武）", "time": "2年10月中旬～12月下旬（江陵／襄陽歸唐主支線）", "tags": ["虞小梅", "郁竹", "葉雲裳", "唐錚", "唐門藥典", "破金策", "竹之心", "生死簿4", "鍛冶場升級", "四師兄江陵回歸", "小梅挑戰"], "source": "wiki_md/event/simple/2-10-2-江陵歸來.md ＋ 2-10-3-小梅投靠.md ＋ 2-11-1-竹之心.md", "updated_at": "2026-12-02 17:35", "collectibles": ["be-4"]}, {"slug": "2-10-3-青城段智秀與葉雲舟歸來", "title": "青城留學後半主線（遭遇段智秀 → 投餵雲裳 → 雲裳倒地＆枯榮神功傳承）", "time": "第二年十月中旬～十一月上旬（青城留學線專屬因果鏈）", "tags": ["青城留學", "葉雲裳", "段智秀", "枯榮神功上卷", "投餵雲裳", "通關密語", "指指點點"], "source": "wiki_md/event/simple/2-10-3-遭遇段智秀.md ＋ 2-11-1-雲裳倒地.md ＋ 2-12-1-葉雲舟歸來.md", "updated_at": "2026-12-02 17:35", "collectibles": []}, {"slug": "2-12-1-葉雲舟歸來與葉氏離去", "title": "葉雲舟歸來 & 葉氏離去（雲舟還錢 → 寂滅三摩地前置 → 雲裳劍譜／九轉殘篇）", "time": "第二年十二月上旬～第三年一月上旬（葉氏兄妹關鍵分歧）", "tags": ["葉雲舟", "葉雲裳", "葉雲舟還錢", "葉氏兄妹離去", "雲裳劍譜", "九轉殘篇", "唐芳贈丹", "生死簿102"], "source": "wiki_md/event/simple/2-12-1-葉雲舟歸來.md + 2-12-1-葉雲舟還錢.md + 3-01-1-葉氏兄妹離去.md", "file": "2-12-1-葉雲舟歸來與葉氏離去.html", "raw_file": "raw/2-12-1-葉雲舟歸來與葉氏離去.embed.html", "updated_at": "2026-12-19 10:56", "collectibles": ["be-102"]}, {"slug": "2-12-2-門派宣戰與唐門內戰", "title": "門派宣戰與唐門內戰（門派宣戰 → 掌門議事 → 廣唐內戰＆唐守鴻處置）", "time": "第二年十二月中旬～十二月下旬（唐門內戰主線）", "tags": ["門派宣戰", "掌門議事", "唐門內戰", "唐守鴻", "鴛鴦拳劍譜", "生死簿27", "生死簿28", "生死簿29", "生死簿30", "汗青書08", "大師兄刺金行"], "source": "wiki_md/event/simple/2-12-2-門派宣戰.md + 2-12-3-掌門議事.md + 2-12-3-唐門內戰.md + 2-12-3-唐守鴻處置.md", "file": "2-12-2-門派宣戰與唐門內戰.html", "raw_file": "raw/2-12-2-門派宣戰與唐門內戰.embed.html", "updated_at": "2026-12-19 10:56", "collectibles": ["be-27", "be-28", "be-29", "be-30", "end-8"]}, {"slug": "3-01-2-臥雲崗大師兄生死劫", "title": "臥雲崗大師兄生死劫（臥雲崗分流＆下山圍觀 → 回程遇刺 vs 留守救治 → 一波暫平）", "time": "第三年一月中旬～二月上旬（大師兄生死轉折章＆旅伴辭別）", "tags": ["臥雲崗", "大師兄重傷", "回程遇刺", "一波暫平", "龍湘辭別", "福韞安危", "唐布衣", "瑞杏", "金烏上人", "申屠龍", "無形箭", "醉拳", "生死簿31", "生死簿32", "生死簿33", "生死簿34", "生死簿35", "生死簿36", "生死簿37", "生死簿38", "生死簿39", "汗青書09", "汗青書10", "汗青書11", "正心修身"], "source": "wiki_md/event/simple/3-01-2-臥雲崗事件.md + 3-01-3-回程遇刺.md + 3-01-3-大師兄重傷.md", "file": "3-01-2-臥雲崗大師兄生死劫.html", "raw_file": "raw/3-01-2-臥雲崗大師兄生死劫.embed.html", "updated_at": "2026-12-19 12:55", "collectibles": ["be-31", "be-32", "be-33", "be-34", "be-35", "be-36", "be-37", "be-38", "end-9", "end-10", "end-11", "ach-11", "ach-3", "be-12", "be-39"]}, {"slug": "3-02-1-梅竹辭別", "title": "梅竹辭別（小梅贈刀 → 郁竹三話題告白＆烏蠶寶衣）", "time": "第三年二月上旬（行動≦2自動觸發｜崆峒線）", "tags": ["梅竹辭別", "虞小梅", "郁竹", "烏蠶寶衣", "小梅贈刀", "汗青書62", "郁竹的家書"], "source": "wiki_md/event/simple/3-02-1-梅竹辭別.md", "file": "3-02-1-梅竹辭別.html", "raw_file": "raw/3-02-1-梅竹辭別.embed.html", "updated_at": "2026-12-19 13:01", "collectibles": ["end-62"]}, {"slug": "3-02-1-雲裳關心", "title": "雲裳關心＆雲裳心事（青城留唐門線：小師妹拍拍 vs 雲裳的安慰 → 3年4月中雲裳心事）", "time": "第三年二月上旬（行動≦2自動觸發｜青城線）", "tags": ["雲裳關心", "葉雲裳", "唐默鈴", "青城留學", "雲裳心事", "醫術"], "source": "wiki_md/event/simple/3-02-1-雲裳關心.md", "file": "3-02-1-雲裳關心.html", "raw_file": "raw/3-02-1-雲裳關心.embed.html", "updated_at": "2026-12-19 13:01", "collectibles": []}, {"slug": "3-03-1-飛石幫解戰與和解助拳支線", "title": "飛石幫解戰＆和解助拳支線（臥雲崗／武林大會和解 → 免費興建外堡）", "time": "第三年三月上旬～第四年一月下旬", "tags": ["飛石幫", "石幫主", "唐衫", "免費建外堡", "飛石來訪"], "source": "wiki_md/event/simple/3-03-1-飛石幫解戰.md ＋ 4-01-3-飛石來訪.md", "updated_at": "2026-12-02 17:38", "collectibles": []}, {"slug": "3-03-2-四師兄離去與西域行商全結局", "title": "四師兄離去＆西域行商全結局（挽留條件與隨行西域五大結局分流）", "time": "第三年三月上旬～五月上旬（後山／練功場修練滿 5 次觸發）", "tags": ["四師兄", "唐惟元", "西域行商", "唐默鈴", "葉雲裳", "郁竹", "汗青書12", "汗青書13", "汗青書14", "汗青書15", "汗青書55"], "source": "wiki_md/event/simple/3-03-2-四師兄離去.md", "updated_at": "2026-12-02 17:36", "collectibles": ["end-12", "end-13", "end-14", "end-15", "end-55"]}, {"slug": "3-05-1-前往崆峒爭奪戰", "title": "前往崆峒爭奪戰（梅線／竹線：風刀火劍 → 劫鎮魂獄 → 崆峒神威 → 接任掌派人）", "time": "第三年五月上旬～下旬（虞小梅／郁竹結緣遠征主線）", "tags": ["前往崆峒", "虞小梅", "郁竹", "魏菊", "丹霞子", "風刀火劍", "崆峒神威", "生死簿", "汗青書", "獄中梅竹", "戰後商議", "探望眾人", "辭別崆峒", "九天應雷趙真君"], "source": "wiki_md/event/simple/3-05-1-前往崆峒.md ＋ 3-05-2-崆峒神威.md", "updated_at": "2026-12-02 17:36", "collectibles": ["be-116", "be-117", "be-118", "end-56", "be-119", "end-57", "end-58", "end-59", "end-60", "end-61"]}, {"slug": "3-05-1-小師妹比武招親與對決金烏", "title": "小師妹比武招親＆對決金烏全集（議婚＆武試前夜 → 招親武試＆金烏鬧事 → 擊殺金烏 → 搶親結緣唐默鈴）", "time": "第三年四月上旬～五月上旬（留守唐門主線＆唐默鈴結緣決戰）", "tags": ["比武招親", "金烏鬧事", "對決金烏", "師妹的歸宿", "恩仇盡頭", "唐默鈴", "金烏上人", "解無塵", "南宮深", "夏侯蘭", "斬天黑翼雙龍劍", "蛇兔鷹猿搏", "奪魄幽靈爪", "仙鶴迷蹤拳", "小師妹的香囊", "生死簿5", "生死簿40", "生死簿41", "生死簿42", "生死簿43", "生死簿44", "生死簿45", "生死簿46", "生死簿63", "生死簿67", "汗青書16", "汗青書22", "金烏掌崆峒"], "source": "wiki_md/event/simple/3-05-1-師妹招親前半.md ＋ 3-05-1-師妹招親後半.md ＋ 3-05-1-金烏鬧事.md ＋ 3-05-1-對決金烏.md ＋ 3-05-1-師妹的歸宿.md", "updated_at": "2026-11-29 21:01", "collectibles": ["be-40", "be-41", "be-5", "be-44", "be-42", "be-43", "be-45", "be-67", "end-16", "end-22", "be-46", "ach-1", "be-63"]}, {"slug": "3-05-2-雲裳訣別與谷底十日求生", "title": "葉雲裳訣別＆谷底十日求生（山道鐵冠戰 → 谷底十日養成 → 九轉療傷結緣）", "time": "第三年五月上旬～下旬（葉雲裳結緣核心主線）", "tags": ["葉雲裳", "鐵冠道人", "谷底十日", "九轉輪迴", "偕老誓", "唐門傳承小劍", "生死簿", "汗青書"], "source": "wiki_md/event/simple/3-05-1-雲裳訣別.md ＋ 3-05-2-谷底十日.md ＋ 3-05-3-九轉療傷.md", "updated_at": "2026-12-02 17:36", "collectibles": ["be-103", "be-20", "end-7", "be-104", "end-54"]}, {"slug": "3-06-1-夏侯蘭雪山行與雪山之約", "title": "夏侯蘭雪山行＆雪山之約（猴兒酒・樹屋 → 第三香 → 出浴傳功逆天結緣）", "time": "第三年三月上旬～七月中旬（奪魄門夏侯蘭結緣主線）", "tags": ["夏侯蘭", "雪山行", "雪山之約", "第三香", "猴兒酒", "雪山飛鴻爪", "千刀萬剮殺", "密密縫", "生死簿", "夏侯蘭的回憶", "崆峒秘辛"], "source": "wiki_md/event/simple/3-06-1-雪山行.md ＋ 3-07-2-雪山之約.md", "updated_at": "2026-12-02 17:36", "collectibles": ["be-2", "be-71", "be-72", "be-73", "be-74"]}, {"slug": "3-08-1-四師兄遠遊與武林大會邀約", "title": "四師兄遠遊經商（8月上月會要土產留人・11月回歸唯一前置）", "time": "第三年八月上旬（唐門月會）", "tags": ["四師兄遠遊", "唐惟元", "要土產"], "source": "wiki_md/event/simple/3-08-1-四師兄遠遊.md", "updated_at": "2026-12-25 15:20", "collectibles": []}, {"slug": "3-09-1-前往武林大會與錦香宮", "title": "武林大會前奏＆錦香宮作客全集（請帖邀請 → 旅途遭遇 → 錦香宮＆溫夫人託付）", "time": "第三年八月中旬～十月中旬（無縫銜接武林大會）", "tags": ["錦香宮", "溫夫人", "龍湘", "畫中仙", "瑞杏", "那由它劫指", "玄燭心經", "密密縫", "葉雲裳學琴", "生死簿51", "生死簿65", "生死簿66", "生死簿76", "生死簿77", "風雲史04", "郁竹妒忌", "武英殿修練"], "source": "wiki_md/event/simple/3-09-1-前往武林大會.md ＋ 3-09-3-錦香宮事件集.md ＋ 3-10-2-溫夫人託付.md", "updated_at": "2026-11-29 20:09", "collectibles": ["be-65", "be-51", "be-66", "be-77", "be-76", "ach-4"]}, {"slug": "3-10-2-武林大會", "title": "武林大會全集（📜 武林大會篇 ＋ 🏮 客棧歸途篇）", "time": "第三年十月中旬～十一月上旬（溫夫人託付後至返抵唐門全流程）", "tags": ["武林大會", "客棧歸途", "龍湘", "溫夫人", "上官隼", "南宮淺", "葉雲舟", "葉雲裳", "孟仙謠", "瀝泉小劍", "金葉子", "生死簿78", "生死簿79", "生死簿80", "生死簿81", "風雲史07", "風雲史19", "孟仙謠醉酒"], "source": "wiki_md/event/detailed_description/3-08-2-武林大會.md ＋ 3-10-2-客棧歸途.md", "updated_at": "2026-11-29 18:55", "collectibles": ["be-78", "be-79", "ach-7", "be-80", "be-81", "ach-19"]}, {"slug": "3-11-0-無可救藥Demo長夢線全集", "title": "無可救藥 Demo 長夢線全集（失魂醒轉・Demo唐門例會・後山之約＆獨善其身）", "time": "第三年十一月上旬～第四年一月中旬（由 1年6月上《掌門的安排》進入之平行番外）", "tags": ["無可救藥線", "Demo長夢線", "拈花指法", "酩酊玄劍掌", "八荒奪路逃", "切魚刀", "汗青書05", "獨善其身"], "source": "wiki_md/event/simple/1-06-1-掌門的安排.md ＋ 3-11-1-Demo失魂醒轉.md ～ 4-01-2-Demo唐門覆滅.md", "updated_at": "2026-12-25 15:10", "collectibles": ["end-5"]}, {"slug": "3-11-1-武林大會返唐與告別唐門退隱全集", "title": "武林大會返唐＆龍湘結緣（失魂醒轉・返唐接風 → 龍湘心事＆後山結緣）", "time": "第三年十一月上旬～第四年一月下旬（返唐過渡＆龍湘結緣）", "tags": ["返抵唐門", "失魂醒轉", "四師兄歸來", "龍湘", "龍淵", "酩酊玄劍掌", "龍淵七絕", "汗青書06"], "source": "wiki_md/event/simple/3-11-1-返抵唐門.md ＋ 3-11-2-龍湘心事.md ＋ 3-12-3-龍湘結緣.md", "updated_at": "2026-12-19 21:50", "collectibles": ["end-6"]}, {"slug": "3-12-1-武林盟對策與終章分歧", "title": "武林盟對策＆終章路線總分歧（🗣️ 集思廣益＆西武林門檻 → 🗳️ 投票巡禮 → 🚪 退隱全結局）", "time": "第三年十二月上旬（全路線共通終章總分歧：西武林線／滅門線／退隱全結局）", "tags": ["眾人的決策", "集思廣益", "告別唐門", "李富貴", "福韞", "唐陞", "同舟劍譜", "完竟劍", "汗青書24", "汗青書25", "汗青書26", "汗青書27", "汗青書28", "汗青書29", "汗青書31", "汗青書63", "汗青書64", "汗青書65", "風雲史00", "風雲史06"], "source": "wiki_md/event/detailed_description/3-12-1-眾人的決策.md ＋ simple/3-12-1-告別唐門.md", "updated_at": "2026-12-19 21:50", "collectibles": ["end-24", "end-64", "end-65", "ach-0", "end-25", "end-26", "end-27", "end-28", "end-63", "end-29", "end-31", "ach-6"]}, {"slug": "3-12-2-西武林盟成立與各派結盟", "title": "西武林盟成立＆各派結盟全流程（🚩 西武林成立 → ⛰️ 峨嵋＆掌門令 → 🏁 青城・崆峒結算）", "time": "第三年十二月中旬～第四年二月中旬（西武林盟線限定：丐幫／峨嵋／青城／崆峒說客）", "tags": ["西武林盟", "李富貴", "福韞", "唐惟元", "唐陞", "雷神腳", "飛石幫", "掌門令牌", "中小門派回音", "錦香宮支援", "赤腳神通"], "source": "wiki_md/event/detailed_description/3-12-1-眾人的決策.md", "updated_at": "2026-12-19 21:35", "collectibles": []}, {"slug": "4-01-1-蘭師講武與小師妹瑞笙回訪", "title": "終章決戰前夕・蘭師講武＆小師妹瑞笙回訪（蘭師講武 → 小師妹回訪 → 瑞笙生活雙俠）", "time": "第三年十二月上旬～第四年二月上旬（西武林＆滅門雙線共通前哨）", "tags": ["夏侯蘭", "蘭師講武", "小師妹回訪", "瑞笙來訪", "太白仙跡", "生活雙俠", "生死簿114", "生死簿115", "汗青書48"], "source": "wiki_md/event/simple/4-01-1-小師妹回訪.md ＋ 4-02-1-瑞笙來訪.md", "updated_at": "2026-12-19 21:50", "collectibles": ["be-114", "be-115"]}, {"slug": "4-01-2-大戰前夕與唐門圍攻戰", "title": "大戰前夕＆唐門圍攻戰全集（伴侶之約・修羅場・滅門線唐門保衛戰）", "time": "第四年一月中旬（滅門線）／二月中旬（西武林線）", "tags": ["大戰前夕", "伴侶之約", "修羅場", "唐門圍攻戰", "瑞笙", "生死簿82", "汗青書32", "汗青書35", "汗青書36", "汗青書37", "汗青書38", "汗青書40", "汗青書41", "汗青書43", "汗青書44", "汗青書45", "汗青書46"], "source": "wiki_md/event/detailed_description/4-01-2-唐門圍攻戰.md ＋ 4-01-2-修羅場.md", "updated_at": "2026-11-29 19:55", "collectibles": ["be-82", "end-34", "end-35", "end-32", "ach-10", "end-36", "end-37", "end-39", "end-42", "end-38", "end-40", "end-41", "end-43", "end-44", "end-46", "end-45", "ach-15", "ach-0"]}, {"slug": "4-02-2-東西武林盟會戰", "title": "東西武林盟會戰全流程（🛡️ 護衛三師兄大院線 ／ ⚔️ 唐門出擊外堡線）", "time": "第四年二月中旬剩二次行動時（西武林盟終局大戰）", "tags": ["東西武林盟會戰", "西武林盟", "南宮深", "上官隼", "向無憂", "無相祖師", "瑞笙", "飛俠歸來", "南溪", "生死簿68", "生死簿84", "生死簿105", "汗青書32", "汗青書33", "汗青書34", "汗青書35", "汗青書49"], "source": "wiki_md/event/detailed_description/4-02-2-東西武林盟會戰.md", "updated_at": "2026-11-29 19:45", "collectibles": ["be-83", "be-105", "end-32", "end-35", "end-49", "be-68", "be-84", "end-33", "end-34", "end-66"]}, {"slug": "4-02-2-飛俠歸來", "title": "大師兄「飛俠歸來」復活條件全集（臥雲崗下山線 / 留守救治線）", "time": "第二年九月下旬～第四年二月中旬（刺金前置 → 臥雲崗分流 → 第四年生還歸來）", "tags": ["唐布衣", "大師兄", "飛俠歸來", "瑞杏", "金烏上人", "無形箭", "楊家練兵操", "醉拳", "南宮護心訣", "生死簿12", "生死簿31", "生死簿32", "生死簿33", "生死簿37", "生死簿38", "生死簿39", "汗青書46"], "source": "wiki_md/event/detailed_description/4-02-2-飛俠歸來.md", "updated_at": "2026-11-29 19:39", "collectibles": ["be-31", "be-32", "be-33", "be-34", "be-36", "be-35", "be-37", "be-38", "ach-11", "ach-3", "be-12", "be-39", "end-9", "end-11", "end-10", "end-46", "ach-17"]}, {"slug": "4-02-3-西武林終章與眉山決戰全集", "title": "西武林終章＆眉山決戰全集（會戰殉情／青山仍在・劍聖傳承・眉山之巔）", "time": "4年2月中旬～3月上旬（西武林盟終章決戰全結局）", "tags": ["眉山決戰", "瑞笙", "劍聖傳承", "虞小梅", "郁竹", "葉雲裳", "武林傳奇", "生死簿83", "汗青書", "風雲史"], "source": "wiki_md/event/simple/4-02-3-劍聖傳承.md ＋ 4-03-1-眉山決戰.md", "updated_at": "2026-12-02 17:38", "collectibles": ["be-83", "end-32", "end-66", "end-47", "end-48", "ach-0", "ach-16", "ach-13", "ach-14", "ach-12", "ach-18", "ach-20", "ach-21"]}, {"slug": "girl0-唐默鈴結緣攻略", "title": "唐默鈴結緣攻略全流程", "time": "第三年五月上旬（小師妹招親：金烏鬧事 → 對決金烏 → 師妹的歸宿）", "tags": ["唐默鈴", "小師妹", "結緣", "金烏上人", "小師妹的香囊", "師門砥柱", "生死簿42", "生死簿43", "生死簿63", "汗青書16"], "source": "wiki_md/event/pursuit/girl0.md", "updated_at": "2026-11-29 18:46", "collectibles": ["be-42", "be-43", "be-44", "be-45", "end-16", "be-46", "ach-1", "be-63", "ach-13"]}, {"slug": "girl2-葉雲裳結緣攻略", "title": "葉雲裳結緣攻略全流程", "time": "第一年八月上旬～第三年五月上旬（條件1～8全收錄）", "tags": ["葉雲裳", "結緣", "葉雲舟", "青城留學", "九轉殘篇", "九轉輪迴", "偕老誓", "葉雲裳的梳子", "生死簿20", "生死簿103", "生死簿104", "汗青書07", "汗青書54", "兄妹對決"], "source": "wiki_md/event/pursuit/girl2.md", "updated_at": "2026-11-29 18:23", "collectibles": ["end-52", "be-103", "be-20", "end-7", "be-104", "end-54", "ach-18"]}, {"slug": "girl3-虞小梅結緣攻略", "title": "虞小梅結緣攻略全流程", "time": "第二年二月上旬～第三年五月上旬（條件1～7全收錄）", "tags": ["虞小梅", "結緣", "崆峒留學", "襄陽行", "崆峒爭奪戰", "小梅的髮帶", "生死簿108"], "source": "wiki_md/event/pursuit/girl3.md", "updated_at": "2026-11-29 18:46", "collectibles": ["be-108"]}, {"slug": "girl5-夏侯蘭結緣攻略", "title": "夏侯蘭結緣攻略全流程", "time": "第二年二月上旬～第三年七月中旬（條件1～6全收錄）", "tags": ["夏侯蘭", "結緣", "奪魄門", "雪山之約", "菊花酒", "夏侯蘭的髮帶", "生死簿73", "生死簿74", "雪山派大弟子"], "source": "wiki_md/event/pursuit/girl5.md", "updated_at": "2026-11-29 18:46", "collectibles": ["be-73", "be-74", "end-31", "end-34", "end-43", "ach-12"]}, {"slug": "girl6-郁竹結緣攻略", "title": "郁竹結緣攻略全流程", "time": "第二年二月上旬～第三年五月上旬（條件1～7全收錄＋老虎戰衣）", "tags": ["郁竹", "小竹", "結緣", "鐵拳門", "崆峒爭奪戰", "小竹的手帕", "老虎戰衣", "生死簿108"], "source": "wiki_md/event/pursuit/girl6.md", "updated_at": "2026-11-29 18:46", "collectibles": ["be-108"]}, {"slug": "girl8-龍湘結緣攻略", "title": "龍湘結緣攻略全流程", "time": "第三年九月下旬～第四年一月下旬（條件1～5全收錄）", "tags": ["龍湘", "結緣", "龍淵", "龍湘的髮簪", "酩酊玄劍掌", "龍淵七絕", "汗青書24", "忘憂俠侶"], "source": "wiki_md/event/pursuit/girl8.md", "updated_at": "2026-11-29 18:23", "collectibles": ["end-24", "ach-14"]}, {"slug": "sys-01-鍛冶與煉丹開發路線圖", "title": "鍛冶場＆煉丹房全開發路線圖（含完竟劍・老虎戰衣）", "time": "系統速查（鍛冶場武器防具暗器＆煉丹房毒藥靈丹）", "tags": ["系統速查", "鍛冶場", "煉丹房", "開發路線", "完竟劍", "老虎戰衣", "護心鏡", "雷火彈", "萬靈油"], "source": "wiki_md/system/forge-roadmap.md", "updated_at": "2026-11-30 20:00", "collectibles": ["be-83", "be-49"]}, {"slug": "sys-02-四師兄商店限時秘笈與入手路線全集", "title": "四師兄限時商店＆道具補給全表（各期絕版防漏・好感折扣模擬・茶酒藥膳＆變賣品）", "time": "系統速查（四師兄商店各期下架表＆全武學秘笈總覽）", "tags": ["系統速查", "四師兄商店", "限時秘笈", "武功秘笈", "十八種奇兵鍛法雜記", "同舟劍譜", "龍淵七絕", "生死簿"], "source": "wiki_md/system/shop.md, wiki_md/system/items/index.md", "updated_at": "2026-11-30 20:00", "collectibles": ["end-49"]}, {"slug": "sys-03-養成指令收益與隨機事件速查圖", "title": "養成指令＆隨機事件互動圖鑑（62組指令・333筆事件流程圖・心相模擬機率%）", "time": "系統圖鑑庫（唐門大院・大門五設施・崆峒・青城・離家・雪山全指令直覽）", "tags": ["系統速查", "養成指令", "心相模擬", "機率權重", "外堡", "藥鋪", "溫泉", "鐵拳巷", "雜匠", "奪魄森林", "上清宮", "生死簿", "風雲史"], "source": "wiki_md/system/training/index.md ＋ book_8004.md", "updated_at": "2026-12-05 17:27", "collectibles": ["be-8", "be-2", "be-9", "be-62", "be-86", "be-17", "be-88", "be-18", "be-69", "be-70", "be-14", "be-13", "be-106", "be-108", "be-16", "be-15", "be-121", "be-111", "be-122", "ach-2", "be-72", "be-66"]}, {"slug": "sys-04-隱藏參數與西武林各派結盟速查圖", "title": "隱藏參數＆西武林結盟速查圖（三大總點數・門派規模・公審轉盤・出使攻略）", "time": "系統速查（三大總點數・門派規模・公審轉盤・西武林出使攻略）", "tags": ["系統速查", "隱藏參數", "全武學點數", "門派規模", "公審唐門", "西武林盟", "四師兄出使", "錦香宮", "飛石幫"], "source": "wiki_md/system/hidden-params.md ＋ 3-10-2-公審唐門.md ＋ 3-12-1-眾人的決策.md", "updated_at": "2026-12-01 20:34", "collectibles": []}, {"slug": "sys-05-戰鬥指令相剋與全技能狀態圖鑑", "title": "單挑指令相剋＆性情氣量圖鑑（五大指令優先環・血毒麻痺爆發・性情五段氣量公式表）", "time": "系統速查（戰你娘親出招優先度・鎖血復活技・特殊劇情技能入手）", "tags": ["系統速查", "對戰指令", "血毒", "神經毒", "性情氣量", "九轉輪迴", "南宮護心訣", "讀勢", "戰術誘導", "折花手", "勇氣", "風雲史"], "source": "wiki_md/system/engagement/battle-commands.md ＋ status.md ＋ skill.md", "updated_at": "2026-12-02 15:45", "collectibles": []}, {"slug": "sys-06-夢境心上人與重要配角好感入隊全表", "title": "夢境心上人・配角入隊＆稱號全表（變心夢抽籤・9大配角好感門檻・全22稱號）", "time": "系統速查（變心夢選項對照・9大配角控分入隊・主角全外號總表）", "tags": ["系統速查", "夢境心上人", "變心夢", "瑞笙", "李富貴", "福韞", "龍淵", "申屠龍", "丹霞子", "稱號列表", "風雲史"], "source": "wiki_md/people/dream-sweetheart.md ＋ title-list.md ＋ special999.md", "updated_at": "2026-12-02 15:45", "collectibles": ["ach-5"]}, {"slug": "sys-07-全武學秘笈與技能互動圖鑑", "title": "全 97 本武學秘笈＆ 89 種技能互動圖鑑", "time": "系統圖鑑庫（支援種類／屬性／來源即時篩選・LV1～10逐級數值・雙向跳轉流程圖）", "tags": ["系統速查", "武學秘笈", "技能效果", "儒學", "道學", "佛學", "形意拳", "戰術", "醫術", "太白仙跡", "九轉殘篇", "同舟劍譜", "龍淵七絕"], "source": "wiki_md/system/books/book_*.md ＋ wiki_md/system/skill.md", "updated_at": "2026-12-03 10:09", "collectibles": []}];
+    const grid = document.getElementById('grid');
+    const timelineRoot = document.getElementById('lom-timeline-root');
+    const viewCardsBtn = document.getElementById('lom-view-cards-btn');
+    const viewTimelineBtn = document.getElementById('lom-view-timeline-btn');
+    const countUnit = document.getElementById('count-unit');
+    const catTabsEl = document.getElementById('cat-tabs');
+    const searchInput = document.getElementById('search');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const countNum = document.getElementById('count-num');
+    const FILTER_STORAGE_KEY = 'lom_index_filter_v1';
+
+    const KONGTONG_SLUGS = new Set([
+      '2-03-0-崆峒留學四門路線導覽',
+      '2-03-1-崆峒留學與季試全集', '2-03-2-崆峒窩居衝突與賭場搶劫',
+      '2-03-3-飛天霸凌大鐵鋪與鎮魂獄', '2-03-4-飛天門鶴崖與惡霸小梅',
+      '2-04-1-郁竹返家省親全集', '2-04-2-奪魄門衣服遭竊與奪魄森林',
+      '2-05-3-神兵帖系列事件全集'
+    ]);
+    const QINGCHENG_SLUGS = new Set([
+      '2-08-3-青城留學主線全集', '2-09-2-青城常風觀散步與申屠龍支線',
+      '2-10-3-青城段智秀與葉雲舟歸來'
+    ]);
+    const NOSTUDY_SLUGS = new Set([
+      '2-02-1-留學討論與不留學唐門支線全集', '2-06-1-離家出走與破廟迎敵',
+      '2-08-2-客棧巧遇龍淵與回歸唐門', '2-09-1-拷問南宮己全分支'
+    ]);
+    const SNOW_SLUGS = new Set([
+      '3-06-1-夏侯蘭雪山行與雪山之約'
+    ]);
+    const WEST_SLUGS = new Set([
+      '3-12-2-西武林盟成立與各派結盟', '4-01-1-蘭師講武與小師妹瑞笙回訪',
+      '4-01-2-大戰前夕與唐門圍攻戰', '4-02-2-東西武林盟會戰',
+      '4-02-2-飛俠歸來', '4-02-3-西武林終章與眉山決戰全集'
+    ]);
+    const SIEGE_SLUGS = new Set([
+      '3-12-1-武林盟對策與終章分歧', '3-11-1-武林大會返唐與告別唐門退隱全集',
+      '3-03-1-飛石幫解戰與和解助拳支線', '4-01-1-蘭師講武與小師妹瑞笙回訪',
+      '4-01-2-大戰前夕與唐門圍攻戰'
+    ]);
+    const RETIRE_SLUGS = new Set([
+      '3-12-1-武林盟對策與終章分歧'
+    ]);
+
+    const CATEGORIES = [
+      { id: 'all',       row: 1, label: '🗂️ 全部',       match: () => true },
+      { id: 'y1',        row: 1, label: '📅 第一年',     match: it => it.slug.startsWith('1-') || it.slug === '0-0-3-唐家大院日常與後山溫泉事件' },
+      { id: 'y2',        row: 1, label: '📅 第二年',     match: it => it.slug.startsWith('2-') },
+      { id: 'y3',        row: 1, label: '📅 第三年',     match: it => it.slug.startsWith('3-') },
+      { id: 'y4',        row: 1, label: '📅 第四年',     match: it => it.slug.startsWith('4-') },
+      { id: 'girl',      row: 1, label: '💕 女角結緣',   match: it => it.slug.startsWith('girl') },
+      { id: 'sys',       row: 1, label: '⚙️ 系統＆日常', match: it => it.slug.startsWith('sys-') || (it.slug.startsWith('0-') && it.slug !== '0-0-3-唐家大院日常與後山溫泉事件') },
+      { id: 'kongtong',  row: 2, label: '⛰️ 崆峒留學',   match: it => KONGTONG_SLUGS.has(it.slug) },
+      { id: 'qingcheng', row: 2, label: '☯️ 青城留學',   match: it => QINGCHENG_SLUGS.has(it.slug) },
+      { id: 'nostudy',   row: 2, label: '🏯 不留學',     match: it => NOSTUDY_SLUGS.has(it.slug) },
+      { id: 'snow',      row: 2, label: '❄️ 雪山行',     match: it => SNOW_SLUGS.has(it.slug) },
+      { id: 'west',      row: 2, label: '🚩 西武林盟',   match: it => WEST_SLUGS.has(it.slug) },
+      { id: 'siege',     row: 2, label: '🔥 滅門線',     match: it => SIEGE_SLUGS.has(it.slug) },
+      { id: 'retire',    row: 2, label: '🍃 歸隱線',     match: it => RETIRE_SLUGS.has(it.slug) },
+    ];
+    let activeCat = 'all';
+    let activeView = (window.LOM_Timeline && window.LOM_Timeline.getViewMode()) || 'cards';
+
+    function loadFilterState() {
+      try {
+        const hash = (location.hash || '').replace(/^#/, '');
+        if (hash && (hash.includes('cat=') || hash.includes('todo=') || hash.includes('q=') || hash.includes('view='))) {
+          const p = new URLSearchParams(hash);
+          const v = p.get('view');
+          if (v === 'timeline' || v === 'cards') {
+            activeView = v;
+            if (window.LOM_Timeline) window.LOM_Timeline.setViewMode(v);
+          }
+          const c = p.get('cat');
+          if (c && CATEGORIES.some(x => x.id === c)) activeCat = c;
+          window._lomOnlyTodoCharts = p.get('todo') === '1';
+          searchInput.value = p.get('q') || '';
+          return;
+        }
+        const raw = sessionStorage.getItem(FILTER_STORAGE_KEY) || localStorage.getItem(FILTER_STORAGE_KEY);
+        if (raw) {
+          const st = JSON.parse(raw) || {};
+          if (st.view === 'timeline' || st.view === 'cards') {
+            activeView = st.view;
+            if (window.LOM_Timeline) window.LOM_Timeline.setViewMode(st.view);
+          }
+          if (st.cat && CATEGORIES.some(x => x.id === st.cat)) activeCat = st.cat;
+          window._lomOnlyTodoCharts = !!st.onlyTodo;
+          searchInput.value = st.q || '';
+        }
+      } catch (_) {}
+    }
+
+    function saveFilterState() {
+      const payload = JSON.stringify({
+        view: activeView,
+        cat: activeCat,
+        q: searchInput.value || '',
+        onlyTodo: !!window._lomOnlyTodoCharts,
+      });
+      try { sessionStorage.setItem(FILTER_STORAGE_KEY, payload); } catch (_) {}
+      try { localStorage.setItem(FILTER_STORAGE_KEY, payload); } catch (_) {}
+      try {
+        const p = new URLSearchParams();
+        if (activeView && activeView !== 'cards') p.set('view', activeView);
+        if (activeCat && activeCat !== 'all') p.set('cat', activeCat);
+        if (window._lomOnlyTodoCharts) p.set('todo', '1');
+        if (searchInput.value.trim()) p.set('q', searchInput.value.trim());
+        const qs = p.toString();
+        history.replaceState(null, '', location.pathname + location.search + (qs ? '#' + qs : ''));
+      } catch (_) {}
+    }
+    window.saveIndexFilterState = saveFilterState;
+
+    function syncViewButtons() {
+      const isTl = activeView === 'timeline';
+      grid.classList.toggle('hidden', isTl);
+      timelineRoot.classList.toggle('hidden', !isTl);
+      const tlLinesWrap = document.getElementById('lom-tl-lines-wrap');
+      if (tlLinesWrap) tlLinesWrap.classList.toggle('hidden', !isTl);
+      if (countUnit) countUnit.textContent = isTl ? '筆時間軸事件' : '/ 70 份';
+      if (viewCardsBtn) {
+        viewCardsBtn.style.background = !isTl ? 'var(--primary)' : 'transparent';
+        viewCardsBtn.style.color = !isTl ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+      }
+      if (viewTimelineBtn) {
+        viewTimelineBtn.style.background = isTl ? 'var(--primary)' : 'transparent';
+        viewTimelineBtn.style.color = isTl ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+      }
+    }
+
+    function syncClearBtn() {
+      clearSearchBtn.classList.toggle('hidden', !searchInput.value);
+    }
+
+    function render(q = '') {
+      const kw = q.trim().toLowerCase();
+      const onlyTodo = !!window._lomOnlyTodoCharts;
+      const tracker = window.LOM_Tracker;
+
+      // 先依過濾關鍵字與「只顯示未刷」過濾，以即時計算各分類頁籤數量
+      const baseFiltered = items.filter(it => {
+        if (onlyTodo && tracker) {
+          const info = tracker.getChartBadgeInfo(it.collectibles || []);
+          if (!info || info.todoCount === 0) return false;
+        }
+        if (!kw) return true;
+        const hay = (it.title + ' ' + it.slug + ' ' + it.time + ' ' + (it.tags || []).join(' ')).toLowerCase();
+        return hay.includes(kw);
+      });
+
+      const isTl = activeView === 'timeline';
+      if (isTl) {
+        const tlYearItems = [
+          { id: 'all', label: '全部四年' },
+          { id: 'y1',  label: '📅 第一年' },
+          { id: 'y2',  label: '📅 第二年' },
+          { id: 'y3',  label: '📅 第三年' },
+          { id: 'y4',  label: '📅 第四年' },
+        ];
+        const tlRouteItems = CATEGORIES.filter(c => c.row === 2);
+        const renderTlPill = (it, isRoute) => {
+          const isActive = it.id === activeCat;
+          const style = isActive
+            ? 'background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);'
+            : (isRoute
+                ? 'background:var(--card);color:var(--foreground);'
+                : 'background:color-mix(in srgb, var(--primary) 10%, var(--card));color:var(--foreground);');
+          return `<button type="button" data-cat-id="${it.id}" style="${style}" class="px-3 py-1 rounded-full text-[12.8px] font-semibold border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors cursor-pointer select-none">${it.label}</button>`;
+        };
+        catTabsEl.innerHTML = `
+          ${tlYearItems.map(it => renderTlPill(it, false)).join('')}
+          <span class="inline-block w-px h-4 bg-[var(--card-border)] mx-1"></span>
+          ${tlRouteItems.map(it => renderTlPill(it, true)).join('')}
+        `;
+      } else {
+        const renderPill = cat => {
+          const cnt = baseFiltered.filter(cat.match).length;
+          const isActive = cat.id === activeCat;
+          const style = isActive
+            ? 'background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);'
+            : 'background:var(--card);color:var(--foreground);';
+          return `<button type="button" data-cat-id="${cat.id}" style="${style}" class="px-3 py-1 rounded-full text-[12.8px] font-semibold border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors cursor-pointer select-none">${cat.label} <span class="opacity-80 font-medium">(${cnt})</span></button>`;
+        };
+        const yearIds = new Set(['all', 'y1', 'y2', 'y3', 'y4']);
+        const specialIds = new Set(['girl', 'sys']);
+        const yearHtml = CATEGORIES.filter(c => yearIds.has(c.id)).map(renderPill).join('');
+        const routeHtml = CATEGORIES.filter(c => c.row === 2).map(renderPill).join('');
+        const specialHtml = CATEGORIES.filter(c => specialIds.has(c.id)).map(renderPill).join('');
+        catTabsEl.innerHTML = `
+          ${yearHtml}
+          <span class="inline-block w-px h-4 bg-[var(--card-border)] mx-1"></span>
+          ${routeHtml}
+          <span class="inline-block w-px h-4 bg-[var(--card-border)] mx-1"></span>
+          ${specialHtml}
+        `;
+      }
+
+      const catObj = CATEGORIES.find(c => c.id === activeCat) || CATEGORIES[0];
+      const filtered = baseFiltered.filter(catObj.match);
+
+      syncViewButtons();
+      if (activeView === 'timeline' && window.LOM_Timeline) {
+        window.LOM_Timeline.render({
+          kw,
+          onlyTodo,
+          activeCat,
+        });
+        return;
+      }
+
+      countNum.textContent = filtered.length;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 xl:col-span-3 py-12 px-4 rounded-xl border border-dashed border-[var(--card-border)] text-center text-[14px] text-[var(--muted-foreground)]">🎉 此分類下目前沒有待刷項目（或無符合搜尋關鍵字的流程圖）</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(it => {
+        let badgeHtml = '';
+        let subTodoHtml = '';
+        if (tracker) {
+          const info = tracker.getChartBadgeInfo(it.collectibles || []);
+          if (info) {
+            if (info.todoCount === 0) {
+              badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-[color-mix(in_srgb,var(--success)_16%,var(--card))] text-[var(--success)] border border-[color-mix(in_srgb,var(--success)_50%,var(--card-border))] shrink-0">✅ 全制霸 ${info.total}/${info.total}</span>`;
+            } else {
+              badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-[color-mix(in_srgb,var(--warning)_20%,var(--card))] text-[var(--warning)] border border-[var(--warning)] shrink-0">🎯 尚有 ${info.todoCount} 項未刷</span>`;
+              const more = info.todoCount > info.todoLabels.length ? ` 等 ${info.todoCount} 項` : '';
+              subTodoHtml = `<div class="text-[12.5px] text-[var(--warning)] font-medium">待收集：${info.todoLabels.join('、')}${more}</div>`;
+            }
+          }
+        }
+
+        const mTitle = String(it.title || '').match(/^([^（(]+?)\s*[（(](.+)[）)]\s*$/);
+        const mainTitle = mTitle ? mTitle[1].trim() : it.title;
+        const subTitle = mTitle ? mTitle[2].trim() : '';
+
+        return `
+          <a href="${it.slug}.html" class="block p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors space-y-2.5">
+            <div class="space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-[18px] font-bold leading-snug">${mainTitle}</h2>
+                ${badgeHtml || `<span class="text-xs text-[var(--muted-foreground)] shrink-0 pt-1">${it.slug}</span>`}
+              </div>
+              ${subTitle ? `<div class="text-[13.8px] font-medium leading-snug" style="color:color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));">${subTitle}</div>` : ''}
+            </div>
+            <div class="text-[12.8px] text-[var(--muted-foreground)] opacity-85">🕒 ${it.time}</div>
+            ${subTodoHtml}
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${(it.tags || []).map(t => `<span class="px-2.5 py-0.5 rounded-full text-[12.5px] border border-[var(--card-border)] text-[var(--muted-foreground)]">${t}</span>`).join('')}
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    catTabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat-id]');
+      if (!btn) return;
+      activeCat = btn.getAttribute('data-cat-id') || 'all';
+      let scrollTargetId = null;
+      if (activeView === 'timeline' && window.LOM_Timeline) {
+        scrollTargetId = window.LOM_Timeline.syncCapsuleToTimeline(activeCat);
+      }
+      saveFilterState();
+      render(searchInput.value);
+      if (scrollTargetId) {
+        requestAnimationFrame(() => {
+          if (scrollTargetId === 'TOP') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          const targetEl = document.getElementById(scrollTargetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    });
+
+    if (viewCardsBtn) {
+      viewCardsBtn.addEventListener('click', () => {
+        activeView = 'cards';
+        if (window.LOM_Timeline) window.LOM_Timeline.setViewMode('cards');
+        saveFilterState();
+        render(searchInput.value);
+      });
+    }
+    if (viewTimelineBtn) {
+      viewTimelineBtn.addEventListener('click', () => {
+        activeView = 'timeline';
+        if (window.LOM_Timeline) window.LOM_Timeline.setViewMode('timeline');
+        saveFilterState();
+        render(searchInput.value);
+      });
+    }
+    const jumpGirlsBtn = document.getElementById('lom-jump-girls-cat');
+    if (jumpGirlsBtn) {
+      jumpGirlsBtn.addEventListener('click', () => {
+        activeView = 'cards';
+        activeCat = 'girl';
+        if (window.LOM_Timeline) window.LOM_Timeline.setViewMode('cards');
+        saveFilterState();
+        render(searchInput.value);
+        const tb = document.getElementById('lom-sticky-toolbar');
+        if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    const jumpSysBtn = document.getElementById('lom-jump-sys-cat');
+    if (jumpSysBtn) {
+      jumpSysBtn.addEventListener('click', () => {
+        activeView = 'cards';
+        activeCat = 'sys';
+        if (window.LOM_Timeline) window.LOM_Timeline.setViewMode('cards');
+        saveFilterState();
+        render(searchInput.value);
+        const tb = document.getElementById('lom-sticky-toolbar');
+        if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    searchInput.addEventListener('input', e => {
+      syncClearBtn();
+      saveFilterState();
+      render(e.target.value);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      syncClearBtn();
+      saveFilterState();
+      render('');
+      searchInput.focus();
+    });
+
+    const onlyTodoChk = document.getElementById('lom-only-todo-charts');
+    if (onlyTodoChk) {
+      onlyTodoChk.addEventListener('change', e => {
+        window._lomOnlyTodoCharts = !!e.target.checked;
+        saveFilterState();
+        render(searchInput.value);
+      });
+    }
+
+    const SCROLL_STORAGE_KEY = 'lom_index_scroll_v1';
+    function saveScrollPos() {
+      const y = Math.round(window.scrollY || window.pageYOffset || 0);
+      const payload = JSON.stringify({ y, view: activeView, ts: Date.now() });
+      try { sessionStorage.setItem(SCROLL_STORAGE_KEY, payload); } catch (_) {}
+      try { localStorage.setItem(SCROLL_STORAGE_KEY, payload); } catch (_) {}
+    }
+    let _scrollSaveTimer = 0;
+    window.addEventListener('scroll', () => {
+      if (_scrollSaveTimer) return;
+      _scrollSaveTimer = setTimeout(() => {
+        _scrollSaveTimer = 0;
+        saveScrollPos();
+      }, 120);
+    }, { passive: true });
+    document.addEventListener('click', e => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a && a.getAttribute('href') && !a.getAttribute('href').startsWith('#')) {
+        saveScrollPos();
+      }
+    }, true);
+    window.addEventListener('pagehide', saveScrollPos);
+
+    function getPendingRestoreY() {
+      try {
+        const hash = (location.hash || '').replace(/^#/, '');
+        if (hash) {
+          const p = new URLSearchParams(hash);
+          const yParam = Number(p.get('y'));
+          if (yParam > 0) return yParam;
+        }
+      } catch (_) {}
+      return 0;
+    }
+
+    const _pendingRestoreY = getPendingRestoreY();
+    if (_pendingRestoreY > 0 && 'scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch (_) {}
+    }
+
+    window.renderIndexGrid = () => render(searchInput.value);
+    loadFilterState();
+    if (onlyTodoChk) onlyTodoChk.checked = !!window._lomOnlyTodoCharts;
+    syncClearBtn();
+    saveFilterState();
+    render(searchInput.value);
+
+    if (_pendingRestoreY > 0) {
+      const applyRestore = () => {
+        window.scrollTo(0, _pendingRestoreY);
+        if (window.LOM_Timeline && activeView === 'timeline') {
+          window.LOM_Timeline.redrawLines();
+        }
+      };
+      requestAnimationFrame(() => {
+        applyRestore();
+        setTimeout(applyRestore, 140);
+        setTimeout(() => {
+          applyRestore();
+          if ('scrollRestoration' in history) {
+            try { history.scrollRestoration = 'auto'; } catch (_) {}
+          }
+        }, 360);
+      });
+    }
+  </script>
+  <script src="collection_tracker.js"></script>
+</body>
+</html>

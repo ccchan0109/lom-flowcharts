@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單挑指令相剋＆性情氣量圖鑑（五大指令優先環・血毒麻痺爆發・性情五段氣量公式表） — 活俠傳互動事件流程圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --background: #111214;
+      --foreground: #f3f4f6;
+      --card: #1b1d21;
+      --card-border: #2e3138;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body.standalone-page {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    #lom-sticky-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--background) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 85%, transparent);
+    }
+    .lom-sticky-tabs {
+      position: sticky;
+      top: var(--lom-topbar-h, 48px);
+      z-index: 35;
+      background: color-mix(in srgb, var(--background) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem !important;
+      margin-top: -0.5rem;
+      box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      *::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--card) 55%, transparent);
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--muted-foreground) 40%, var(--card-border));
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--primary) 75%, var(--muted-foreground));
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 42%, var(--card-border)) transparent;
+      }
+    }
+    /* 同子事件跨階段跳轉按鈕 & 候選 1 金黃底色＋徽章點亮彈跳 */
+    .sec-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .sec-card > .sec-card-head {
+      margin: -0.85rem -1rem 0.7rem !important;
+      padding: 0.65rem 1rem 0.6rem !important;
+      border-radius: 0.8rem 0.8rem 0 0;
+      transition: background-color 0.2s ease;
+    }
+    .stage-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 52%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stage-jump-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 20%, var(--card));
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .stage-jump-btn:active {
+      transform: translateY(0);
+    }
+    .stage-jump-btn.stage-jump-sm {
+      padding: 1px 7px;
+      font-size: 12px;
+      border-radius: 0.4rem;
+      vertical-align: baseline;
+    }
+    @keyframes lom-hl-amber-card {
+      0% {
+        background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+        border-color: var(--warning);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 26%, transparent);
+      }
+      70% {
+        background-color: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 75%, var(--card-border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 16%, transparent);
+      }
+      100% {
+        background-color: color-mix(in srgb, var(--card) 58%, transparent);
+        border-color: var(--card-border);
+        box-shadow: none;
+      }
+    }
+    @keyframes lom-hl-amber-head {
+      0%, 100% { background-color: transparent; }
+      18%, 68% { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
+    }
+    @keyframes lom-hl-amber-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      22% {
+        transform: scale(1.1);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+      65% {
+        transform: scale(1.04);
+        background: var(--warning);
+        color: #111214;
+        border-color: var(--warning);
+      }
+    }
+    .lom-stage-hl-c {
+      animation: lom-hl-amber-card 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head {
+      animation: lom-hl-amber-head 1.85s ease-out forwards;
+    }
+    .lom-stage-hl-c > .sec-card-head > .sec-badge {
+      animation: lom-hl-amber-badge 1.65s ease forwards;
+    }
+
+
+    .lom-ui {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', 'Source Han Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: 14.2px;
+      line-height: 1.48;
+      letter-spacing: 0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    .combat-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.7rem;
+      padding: 0.8rem 1rem;
+    }
+    .node-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.55rem;
+      padding: 0.38rem 0.7rem;
+      line-height: 1.45;
+    }
+    .node-badend { border-color: var(--error); background: color-mix(in srgb, var(--error) 10%, var(--card)); }
+    .node-flag { border-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--card)); }
+    .node-dice { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 10%, var(--card)); }
+    .node-battle { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); }
+    .lom-portal-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3.5px 11px; border-radius: 9999px; font-size: 13px; font-weight: 600;
+      border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--card-border));
+      background: color-mix(in srgb, var(--primary) 13%, var(--card));
+      color: var(--primary); text-decoration: none; white-space: nowrap; transition: all 0.14s ease;
+    }
+    .lom-portal-btn:hover { background: var(--primary); color: var(--primary-foreground); }
+    .qi-table th {
+      text-align: center; font-size: 12.6px; font-weight: 700; color: var(--muted-foreground);
+      padding: 7px 8px; border-bottom: 1px solid var(--card-border);
+      background: color-mix(in srgb, var(--foreground) 4%, var(--card));
+    }
+    .qi-table th:first-child, .qi-table td:first-child { text-align: left; }
+    .qi-table td {
+      text-align: center; padding: 7px 8px; font-size: 13.5px;
+      border-bottom: 1px solid color-mix(in srgb, var(--card-border) 60%, transparent);
+    }
+    .qi-table tr:last-child td { border-bottom: none; }
+  
+  </style>
+  <script>
+    try { if (localStorage.getItem('lom_theme_v1') === 'light') document.documentElement.classList.add('light'); } catch (_) {}
+    function toggleLomTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('lom_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
+    }
+  </script>
+</head>
+<body class="standalone-page antialiased m-0 p-0">
+  <!-- Sticky Top Breadcrumb & Theme Bar -->
+  <div id="lom-sticky-topbar" class="px-4 md:px-7 py-2">
+    <div class="max-w-[96vw] xl:max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-[13px] text-[var(--muted-foreground)] flex-wrap flex-1 min-w-0">
+        <a id="lom-back-index" href="index.html" class="hover:underline text-[var(--primary)] font-semibold shrink-0">← 返回互動流程圖總覽</a>
+        <a id="lom-back-books" href="sys-07-全武學秘笈與技能互動圖鑑.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📖 ← 返回武學秘笈圖鑑</a>
+        <a id="lom-back-train" href="sys-03-養成指令收益與隨機事件速查圖.html" class="hidden px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--primary)_55%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">📅 ← 返回養成指令圖鑑</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-lom-open-search title="全域全文搜尋 (Ctrl+K)" aria-label="全域全文搜尋 (Ctrl+K)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🔍
+        </button>
+        <button onclick="toggleLomTheme()" title="切換深色／淺色主題" aria-label="切換深色／淺色主題" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[15px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+          🌗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[96vw] xl:max-w-7xl mx-auto px-4 md:px-7 pt-4 pb-7 space-y-4">
+    <!-- Standalone Header -->
+    <div class="pb-3.5 border-b border-[var(--card-border)] space-y-1.5">
+      <h1 class="text-xl md:text-2xl font-bold tracking-tight">單挑指令相剋＆性情氣量圖鑑</h1>
+      <div class="text-[14.5px] font-medium leading-snug" style="color:color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));">五大指令優先環・血毒麻痺爆發・性情五段氣量公式表</div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <span class="text-[13.5px] font-medium text-[var(--muted-foreground)] mr-1.5">🕒 系統速查（戰你娘親出招優先度・鎖血復活技・特殊劇情技能入手）</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">系統速查</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">對戰指令</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">血毒</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">神經毒</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">性情氣量</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">九轉輪迴</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">南宮護心訣</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">讀勢</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">戰術誘導</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">折花手</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">勇氣</span><span class="px-2.5 py-0.5 rounded-full text-[13px] font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">風雲史</span>
+      </div>
+    </div>
+
+    <!-- Flowchart Card Wrapper -->
+    <div class="p-4 md:p-6 rounded-xl border border-[var(--card-border)] bg-[var(--background)] shadow-sm">
+<div class="lom-ui py-2 space-y-3">
+    <!-- Top Stepper & Portal to sys-07 Skill Tab -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-1.5 flex-wrap" id="tabs">
+        <button data-step="0" class="step-btn px-3 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer">① ⚔️ 單挑五大指令相剋環＆雙毒異常機制</button>
+        <button data-step="1" class="step-btn px-3 py-1.5 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer">② 🔥 性情五段氣量公式全表＆流派配裝</button>
+      </div>
+      <a href="sys-07-全武學秘笈與技能互動圖鑑.html" class="lom-portal-btn">⚡ 前往全 86 種技能・絕招反查庫 →</a>
+    </div>
+
+    <!-- Stage 0: 五大指令優先度相剋環 + 憤怒/膽怯/備揍 + 雙毒 LV1~3 -->
+    <div id="stage-0" class="stage-panel space-y-3">
+      <div class="combat-card space-y-2.5">
+        <div class="font-bold text-[14.5px]">⚔️ 「戰你娘親」五大指令出招優先度猜拳循環</div>
+        <div class="flex flex-wrap items-center justify-center gap-2 py-2 px-3 rounded-lg border border-[color-mix(in_srgb,var(--primary)_45%,var(--card-border))] bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))] text-[14.5px] font-bold">
+          <span class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--card-border)]">💥 絕招</span>
+          <span class="text-[var(--primary)]">＞</span>
+          <span class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--card-border)]">🎯 暗器</span>
+          <span class="text-[var(--primary)]">＞</span>
+          <span class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--card-border)]">🗡️ 捅人</span>
+          <span class="text-[var(--primary)]">＞</span>
+          <span class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--card-border)]">🗣️ 嘴攻</span>
+          <span class="text-[var(--primary)]">＞</span>
+          <span class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--card-border)]">💥 絕招 ／ 🛡️ 備揍</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[13.3px]">
+          <div class="node-box node-battle">
+            <div><b>💥 絕招壓制捅人・暗器</b></div>
+            <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+              <div>• 只要對手當回不是出「嘴攻」，絕招必定優先施放！</div>
+              <div>• 註：任一方開絕招之回合，雙方皆無受擊回氣</div>
+            </div>
+          </div>
+          <div class="node-box node-dice">
+            <div><b>🎯 暗器斷招＆疊毒</b></div>
+            <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+              <div>• 命中：直接打斷對手「捅人／嘴攻」並累積血毒與神經毒</div>
+              <div>• 未命中（被閃避）：對手照常出招！</div>
+            </div>
+          </div>
+          <div class="node-box node-flag">
+            <div><b>🗡️ 捅人必斷嘴攻</b></div>
+            <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+              <div>• <b>就算捅人揮空未命中，也 100% 強制打斷對方嘴攻！</b></div>
+              <div>• 命中時依對手性情機率附加【膽怯】</div>
+            </div>
+          </div>
+          <div class="node-box">
+            <div><b>🗣️ 嘴攻專廢絕招</b></div>
+            <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+              <div>• 成功吸取對手 <b>4～13 氣</b>（對手 0 氣照吸！）</div>
+              <div>• 大幅廢除敵方絕招命中與傷害，並依對手修養逼出【憤怒】！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="combat-card space-y-2">
+          <div class="font-bold text-[14px] text-[var(--error)]">🩸 血毒 ＆ ⚡ 神經毒（麻痺）三階段爆發閾值</div>
+          <div class="space-y-1.5 text-[13.2px]">
+            <div class="node-box node-badend">
+              <div><b>🩸 血毒</b><span class="text-[12px] text-[var(--muted-foreground)]">（累積達 50 / 100 / 150）</span></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• <b>LV1 (50)</b>：每回合結束扣當下 5% 血量</div>
+                <div>• <b>LV2 (100)</b>：每回合扣當下 10% 血量 ＋ 3% 氣力</div>
+                <div>• <b>LV3 (150)</b>：<b>回合末直接炸掉當下 50% 血量</b>，隨後血毒歸 0 重新計算！</div>
+              </div>
+            </div>
+            <div class="node-box node-dice">
+              <div><b>⚡ 神經毒／麻痺</b><span class="text-[12px] text-[var(--muted-foreground)]">（累積達 50 / 100 / 150）</span></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• <b>LV1 (50)</b>：嘴力・輕功 -10%，20% 機率行動失手</div>
+                <div>• <b>LV2 (100)</b>：四維 -15%，40% 機率行動失手</div>
+                <div>• <b>LV3 (150)</b>：<b>100% 行動失敗 ＋ 承受 3 倍傷害</b>，隨後麻痺歸 0！</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="combat-card space-y-2">
+          <div class="font-bold text-[14px]">🌀 關鍵戰鬥狀態＆「🛡️ 備揍」隱藏觸發</div>
+          <div class="space-y-1.5 text-[13.2px]">
+            <div class="node-box">
+              <div><b>😡 憤怒</b><span class="text-[12px] text-[var(--muted-foreground)]">（修養越暴躁越易中）</span></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• 下回合<b>強制只能選「捅人」</b>，氣不夠則呆立閒置（回 15 氣但陷入虛脫）</div>
+                <div>• 若有 📖《戰神語錄》【孟子曰】，可直接嘴攻廢除並造內傷！</div>
+              </div>
+            </div>
+            <div class="node-box">
+              <div><b>😨 膽怯 ／ 💫 失衡</b></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• <b>膽怯</b>：降低攻擊與回氣（莽夫免疫）</div>
+                <div>• <b>失衡</b>（如《雪山飛鴻爪》《逐浪訣》）：輕功 -50% 持續 2 回合，極易被連擊命中</div>
+              </div>
+            </div>
+            <div class="node-box node-flag">
+              <div><b>🛡️ 備揍三大神效</b></div>
+              <div class="text-[12px] text-[var(--muted-foreground)] mt-0.5 space-y-0.5">
+                <div>• 減傷 ＋ 受擊回氣 ＋ 保留閃避率</div>
+                <div>• 觸發 <b>【醫術 LV1~7】</b>每回回血 2%～10%、<b>【折花手】</b>25% 接鏢反致膽怯、<b>【鐵琵琶功】</b>震扣敵氣</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 1: 性情五段氣量公式完整比較表 -->
+    <div id="stage-1" class="stage-panel hidden space-y-3">
+      <div class="combat-card overflow-x-auto">
+        <div class="font-bold text-[14.5px] mb-2">🔥 性情五段（莽夫 ～ 懦夫）氣量消耗・回氣＆專屬被動完整對照表</div>
+        <table class="qi-table w-full">
+          <thead>
+            <tr>
+              <th>項目 ＼ 性情區間</th>
+              <th class="text-[var(--error)]">🦁 莽夫 (80~100)</th>
+              <th class="text-[var(--warning)]">🐯 勇敢 (60~79)</th>
+              <th class="text-[var(--success)]">⚖️ 中庸 (40~59)</th>
+              <th class="text-[var(--primary)]">🦊 謹慎 (20~39)</th>
+              <th>🐢 懦夫 (0~19)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>每回自然回氣</b></td><td><b>+7</b></td><td><b>+6</b></td><td>+5</td><td>+4</td><td>+3</td></tr>
+            <tr><td><b>🗡️ 捅人耗氣</b></td><td><b class="text-[var(--success)]">-5</b></td><td><b class="text-[var(--success)]">-6</b></td><td>-7</td><td>-7</td><td>-8</td></tr>
+            <tr><td><b>🗣️ 嘴攻耗氣</b></td><td>-3</td><td>-1</td><td><b>0 耗氣</b></td><td><b class="text-[var(--success)]">反回 +2 氣</b></td><td><b class="text-[var(--success)]">反回 +3 氣</b></td></tr>
+            <tr><td><b>🎯 暗器耗氣</b></td><td><span class="text-[var(--error)]">-10</span></td><td>-7</td><td>-7</td><td><b class="text-[var(--success)]">-5</b></td><td><b class="text-[var(--success)]">-3</b></td></tr>
+            <tr><td><b>🛡️ 備揍耗氣</b></td><td>-6</td><td>-4</td><td>-3</td><td>-3</td><td><b class="text-[var(--success)]">-2</b></td></tr>
+            <tr><td><b>💥 絕招耗氣 (境一/二/三)</b></td><td><b>-30</b> / -50 / -72</td><td>-32 / <b>-48</b> / -60</td><td>-36 / -50 / -60</td><td>-38 / -50 / <b>-58</b></td><td>-40 / -52 / -60</td></tr>
+            <tr><td><b>受擊回氣（被捅 / 被暗器 / 備揍挨打）</b></td><td><b>+4</b> / <span class="text-[var(--error)]">-3</span> / +1</td><td>+3 / +2 / +2</td><td>+2 / 0 / +3</td><td>+1 / +1 / <b>+5</b></td><td>0 / +1 / <b>+5</b></td></tr>
+            <tr><td><b>被暗器命中專屬被動</b></td><td colspan="2"><b class="text-[var(--warning)]">【迎難而上】</b>下回捅人免疫暗器打斷！</td><td><b>【提防暗器 LV1】</b><br>60% 零傷擋鏢</td><td><b>【提防暗器 LV2】</b><br>70% 零傷擋鏢</td><td><b>【提防暗器 LV3】</b><br><b>80% 零傷擋鏢</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[13.2px]">
+        <div class="combat-card space-y-1">
+          <div class="font-bold text-[var(--error)]">🦁 莽夫／勇敢：近戰捅人永動機</div>
+          <p class="text-[var(--muted-foreground)]">自然回氣 +7 加上捅人僅耗 5 氣，相當於<b>每回合無限捅人還倒賺 +2 氣</b>！不怕膽怯且被射中暗器後直接頂著暗器硬捅，最適合刀劍／拳掌強攻流（搭配📖《流星劍譜》或📖《酩酊玄劍掌》）。</p>
+        </div>
+        <div class="combat-card space-y-1">
+          <div class="font-bold text-[var(--success)]">⚖️ 中庸：君子風攻防一體</div>
+          <p class="text-[var(--muted-foreground)]">0 耗氣嘴攻進可攻退可守；將性情・處世・修養皆控在 40～59 中庸區間，搭配📖《孔夫子劍》或📖《君子論劍》技能<b>【君子風】直接常駐增傷 20% ＋ 減傷 20%</b>！</p>
+        </div>
+        <div class="combat-card space-y-1">
+          <div class="font-bold text-[var(--primary)]">🦊 謹慎／🐢 懦夫：暗器毒爆＆鐵龜醫仙</div>
+          <p class="text-[var(--muted-foreground)]">嘴攻自回氣＋吸乾敵氣，3 氣連發暗器光速疊滿 LV3 血毒／麻痺，沒血就按 2 氣備揍（挨打反回 +5 氣＋【醫術】回 10% 血＋80% 擋暗器），單挑高難 Boss 最穩逃課流派！</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Controls -->
+    <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-[var(--card-border)]">
+      <div id="tip-box" class="text-[13.5px] text-[var(--muted-foreground)] leading-snug"></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="prev-btn" onclick="moveStep(-1)" class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer">← 上一階段</button>
+        <button id="next-btn" onclick="moveStep(1)" class="px-3 py-1 rounded-md text-[13.5px] font-medium border border-[var(--card-border)] hover:bg-[var(--card)] disabled:opacity-40 cursor-pointer">下一階段 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tips = [
+      '💡 對付愛開絕招的強敵（如瑞笙、金烏、申屠龍），看準敵方氣滿時出「🗣️ 嘴攻」可直接廢掉絕招並倒吸 4～13 氣！',
+      '💡 想查全部 86 種技能（九轉輪迴、風林火山、讀勢、戰術誘導等）的入手條件與對應秘笈，請點右上角按鈕前往《全 97 本武學秘笈＆ 86 種技能互動圖鑑》！'
+    ];
+    let currentStep = 0;
+    const maxStep = tips.length - 1;
+    function setStep(idx) {
+      currentStep = Math.max(0, Math.min(maxStep, idx));
+      document.querySelectorAll('.stage-panel').forEach((el, i) => el.classList.toggle('hidden', i !== currentStep));
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const active = Number(btn.dataset.step) === currentStep;
+        btn.style.background = active ? 'var(--primary)' : 'var(--card)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+      });
+      document.getElementById('tip-box').textContent = tips[currentStep];
+      document.getElementById('prev-btn').disabled = currentStep === 0;
+      document.getElementById('next-btn').disabled = currentStep === maxStep;
+    }
+    function moveStep(d) { setStep(currentStep + d); }
+    document.querySelectorAll('.step-btn').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.step))));
+    setStep(0);
+  </script>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        const ref = document.referrer ? decodeURIComponent(document.referrer) : '';
+        const backBooks = document.getElementById('lom-back-books');
+        if (backBooks && ref.includes('sys-07-')) backBooks.classList.remove('hidden');
+        const backTrain = document.getElementById('lom-back-train');
+        if (backTrain && ref.includes('sys-03-')) backTrain.classList.remove('hidden');
+      } catch (_) {}
+      const backEl = document.getElementById('lom-back-index');
+      if (!backEl) return;
+      try {
+        let backHash = '';
+        if (document.referrer && document.referrer.includes('index.html') && document.referrer.includes('#')) {
+          backHash = document.referrer.split('#')[1];
+        } else {
+          const raw = sessionStorage.getItem('lom_index_filter_v1') || localStorage.getItem('lom_index_filter_v1');
+          if (raw) {
+            const st = JSON.parse(raw) || {};
+            const p = new URLSearchParams();
+            if (st.view && st.view !== 'cards') p.set('view', st.view);
+            if (st.cat && st.cat !== 'all') p.set('cat', st.cat);
+            if (st.onlyTodo) p.set('todo', '1');
+            if (st.q) p.set('q', st.q);
+            backHash = p.toString();
+          }
+        }
+        const p = new URLSearchParams(backHash);
+        const sraw = sessionStorage.getItem('lom_index_scroll_v1') || localStorage.getItem('lom_index_scroll_v1');
+        if (sraw) {
+          const sc = JSON.parse(sraw) || {};
+          if (sc.y && sc.y > 0) p.set('y', String(Math.round(sc.y)));
+        }
+        const qs = p.toString();
+        if (qs) backEl.href = 'index.html#' + qs;
+      } catch (_) {}
+    })();
+    (function setupStickyBanners() {
+      const topbar = document.getElementById('lom-sticky-topbar');
+      const tabsEl = document.getElementById('tabs');
+      if (tabsEl) {
+        const banner = (tabsEl.parentElement && tabsEl.parentElement.classList.contains('lom-ui'))
+          ? tabsEl
+          : tabsEl.parentElement;
+        if (banner) banner.classList.add('lom-sticky-tabs');
+      }
+      function syncTopbarHeight() {
+        if (!topbar) return;
+        document.documentElement.style.setProperty('--lom-topbar-h', topbar.offsetHeight + 'px');
+      }
+      syncTopbarHeight();
+      window.addEventListener('resize', syncTopbarHeight);
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarHeight).observe(topbar);
+      }
+    })();
+    (function setupStageJump() {
+      let hlTimer = null;
+      let clearTimer = null;
+      function findSecCardByStageNum(root, stageNum) {
+        const numStr = String(stageNum).trim();
+        const re = new RegExp('階段' + numStr + '(?![0-9])');
+        const cards = root.querySelectorAll('.sec-card');
+        for (const card of cards) {
+          const badge = card.querySelector('.sec-badge');
+          if (!badge) continue;
+          const txt = (badge.textContent || '').replace(/[ 　]+/g, '');
+          if (re.test(txt)) return card;
+        }
+        return null;
+      }
+      window.jumpToStage = function(stageNum, triggerEl) {
+        const currentPanel = (triggerEl && triggerEl.closest('.stage-panel'))
+          || document.querySelector('.stage-panel:not(.hidden)')
+          || document;
+        let target = findSecCardByStageNum(currentPanel, stageNum);
+        if (!target) {
+          target = findSecCardByStageNum(document, stageNum);
+          if (target) {
+            const ownerPanel = target.closest('.stage-panel');
+            if (ownerPanel && ownerPanel.classList.contains('hidden') && typeof window.setStep === 'function') {
+              const panels = Array.from(document.querySelectorAll('.stage-panel'));
+              const idx = panels.indexOf(ownerPanel);
+              if (idx >= 0) window.setStep(idx);
+            }
+          }
+        }
+        if (!target) return;
+        const topbar = document.getElementById('lom-sticky-topbar');
+        const stickyTabs = document.querySelector('.lom-sticky-tabs');
+        const stickyBottom = stickyTabs
+          ? stickyTabs.getBoundingClientRect().bottom
+          : (topbar ? topbar.getBoundingClientRect().bottom : 0);
+        const viewTop = stickyBottom + 8;
+        const viewBottom = window.innerHeight - 8;
+        const rect = target.getBoundingClientRect();
+        const isFullyVisible = rect.top >= viewTop && rect.bottom <= viewBottom;
+        const isTallCardAligned = rect.height > (viewBottom - viewTop)
+          && rect.top >= viewTop && rect.top <= viewTop + 48;
+        const needScroll = !(isFullyVisible || isTallCardAligned);
+        if (needScroll) {
+          const targetY = Math.max(0, rect.top + window.scrollY - (stickyBottom + 16));
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.lom-stage-hl-c').forEach(el => el.classList.remove('lom-stage-hl-c'));
+        void target.offsetWidth;
+        clearTimeout(hlTimer);
+        clearTimeout(clearTimer);
+        const triggerHl = () => {
+          target.classList.add('lom-stage-hl-c');
+          clearTimer = setTimeout(() => target.classList.remove('lom-stage-hl-c'), 1850);
+        };
+        if (needScroll) {
+          hlTimer = setTimeout(triggerHl, 220);
+        } else {
+          triggerHl();
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-jump-stage]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        window.jumpToStage(btn.getAttribute('data-jump-stage'), btn);
+      });
+    })();
+  </script>
+  <script src="collection_db.js"></script>
+  <script src="progress_seed.js"></script>
+  <script src="collection_tracker.js"></script>
+  <script src="search_index.js"></script>
+  <script src="global_search.js"></script>
+</body>
+</html>
